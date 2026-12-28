@@ -2182,7 +2182,7 @@ html.reduce-motion .stamp { transform: none; }
     underwater: { ground: "#c8b88a", deep: "#8a7a5a", veg: "#3f8a6a", far: "#2f6a7a", shape: "hills", deco: 0.6, map: "#a8d0dc", mapDark: "#80b4c8" },
     moon:     { ground: "#8a8a88", deep: "#5a5a58", veg: "#a8a8a4", far: "#5e5e66", shape: "craters", deco: 0.35, map: "#d8d8d8", mapDark: "#bcbcbc" },
     mars:     { ground: "#a8583a", deep: "#6a3020", veg: "#c07a50", far: "#a8604a", shape: "mesas", deco: 0.3, map: "#e8b8a0", mapDark: "#d49878" },
-    // 1.4.0: terrain of the routes on commit-hike.dev
+    // 2.0.0: terrain of the routes on commit-hike.dev
     basalt:   { ground: "#4f5f3c", deep: "#2a2d31", veg: "#6f8f4a", far: "#5a6a66", shape: "bluffs", deco: 0.55, map: "#c2ccb4", mapDark: "#9aa890" },
     redsand:  { ground: "#c8794a", deep: "#7e4226", veg: "#9a7a4a", far: "#c07a52", shape: "jebels", deco: 0.26, map: "#efc4a0", mapDark: "#dba078" },
     cloudforest: { ground: "#3f5c30", deep: "#20301c", veg: "#4a8038", far: "#4f7860", shape: "peaks", deco: 0.85, map: "#a4ca94", mapDark: "#74a46c" },
@@ -5700,6 +5700,20 @@ html.reduce-motion .stamp { transform: none; }
       for (const k of WATER) { const v = w[k] || 0; total += v; if (v > bw) { best = k; bw = v; } }
       return { total, best, w };
     }
+    // One vessel from bank to bank: where a river widens into a lake, the
+    // hiker doesn't change boats halfway. The largest water of the stretch
+    // decides: sea, then lake, then river.
+    function vesselAt(m) {
+      const bs = rm.biomes, wet = b2 => b2 && WATER.includes(b2.type);
+      let i = 0;
+      while (i + 1 < bs.length && bs[i + 1].at_m <= m) i++;
+      if (!wet(bs[i])) i += wet(bs[i + 1]) ? 1 : -1; // the water already reaches over the bank here
+      let from = i, to = i;
+      while (wet(bs[from - 1])) from--;
+      while (wet(bs[to + 1])) to++;
+      const kinds = bs.slice(Math.max(0, from), to + 1).map(b2 => b2.type);
+      return ["sea", "lake", "river"].find(k => kinds.includes(k)) || waterAt(m).best;
+    }
     function drawWater(horizon) {
       const step = 3, cols = [];
       let top = H, any = false;
@@ -6513,7 +6527,7 @@ frost = snowy(best); festive = false;
         if (me && turn !== 1) { f.translate(x, 0); f.scale(Math.abs(turn) < 0.12 ? 0.12 : turn, 1); f.translate(-x, 0); } // turned round on the way back
         if (afloat) { f.translate(x, y); f.rotate(Math.atan((swell(wx - 14, wa) - swell(wx + 14, wa)) / 28) * (me ? Math.sign(turn) || 1 : 1)); f.translate(-x, -y); }
         if (afloat) {
-          boat = vessel(f, wa.best, x, y - 1, hgt / 50, now / 600, horizon);
+          boat = vessel(f, vesselAt(m), x, y - 1, hgt / 50, now / 600, horizon);
           y -= boat.lift;
         } else {
           f.fillStyle = "rgba(0,0,0,0.25)"; f.beginPath(); f.ellipse(x, y - 1, w2 * 0.35, 2.5, 0, 0, 7); f.fill();

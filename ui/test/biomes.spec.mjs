@@ -4,7 +4,7 @@ import { data, expect, openPanel, status, test } from "./panel.mjs";
 // without errors, its own way, and has a name on the map legend.
 const NEW = ["jungle", "savanna", "canyon", "glacier", "heath", "bamboo", "sakura", "tropical", "wasteland", "enchanted", "city", "ruins",
   "birch", "lavender", "vineyard", "rice", "mangrove", "saltflat", "reef", "seaice", "taiga", "underwater", "moon", "mars",
-  "basalt", "redsand", "cloudforest", "cavern", "poppies", "geothermal", "prairie", "mediterranean", "darkwood"]; // 1.4.0
+  "basalt", "redsand", "cloudforest", "cavern", "poppies", "geothermal", "prairie", "mediterranean", "darkwood"]; // 2.0.0
 // On the water (1.3.0): the hiker crosses on a raft, a rowing boat, a ship.
 const WATER = ["river", "lake", "sea"];
 const ALL = ["forest", "grove", "meadow", "fields", "steppe", "desert", "rock", "snow", "tundra", "water", "swamp", "coast", "volcanic", "village", ...NEW, ...WATER];
@@ -123,6 +123,31 @@ test("at sea the hiker stands on the deck of a ship, its sails high over the wat
     expect(p.errors, type).toEqual([]);
   }
   expect(ink.sea).toBeGreaterThan(ink.meadow * 1.5);
+});
+
+test("a river that widens into a lake is crossed in one boat, not on a raft and then a boat", async ({ page }) => {
+  /** Ink of the raft's pole: left of the hiker, above the side of a rowing boat. */
+  const pole = () => page.evaluate(() => {
+    const c = document.querySelectorAll(".scene canvas")[1], k = c.width / c.getBoundingClientRect().width, w = c.width / k;
+    const px = c.getContext("2d").getImageData((w * 0.42 - 25) * k, 165 * k, 9 * k, 18 * k).data;
+    let ink = 0;
+    for (let i = 3; i < px.length; i += 4) if (px[i] > 200) ink++;
+    return ink;
+  });
+  const at = async biomes => {
+    const st = status("en"), g = st.global, r = g.route;
+    Object.assign(r, { biomes, facts: [], dangers: [], objects: [], profile: [{ at_m: 0, elevation_m: 100 }, { at_m: r.length_m, elevation_m: 100 }] });
+    r.waypoints = r.waypoints.slice(0, 1);
+    g.distance_m = 12000;
+    st.settings = { ...st.settings, reduce_motion: "on" };
+    const p = await openPanel(page, data(st));
+    await page.waitForTimeout(200);
+    expect(p.errors).toEqual([]);
+    return pole();
+  };
+  expect(await at([{ at_m: 0, type: "river" }])).toBeGreaterThan(5);
+  expect(await at([{ at_m: 0, type: "meadow" }, { at_m: 9000, type: "river" }, { at_m: 14000, type: "lake" }])).toBe(0);
+  expect(await at([{ at_m: 0, type: "river" }, { at_m: 14000, type: "meadow" }, { at_m: 16000, type: "lake" }])).toBeGreaterThan(5); // land between them: two crossings
 });
 
 test("the map legend names the water in Czech", async ({ page }) => {

@@ -64,6 +64,9 @@ elevation profile, `elevation_m`, `ascent_m`, `max_elevation_m` and
 while the walker is in a tunnel.
 
 A route carries its texts and `waypoints` (`kind`, `elevation_m`), `biomes`,
+`story_time` (`[{at_m, hour, season, weather}]`, sorted; absent when the device's
+clock and calendar set the scene; a season or a weather holds until a later mark
+names another one),
 `profile` (waypoint heights merged with extra points, sorted), `ascent_m`,
 `min_elevation_m`, `max_elevation_m`, `facts` (`{id, at_m, text}`), `objects`
 (`{id, at_m, asset, height_px, lift_px, offset_m, fade_m, layer, caption}`,

@@ -1,6 +1,6 @@
 {
   "id": "molfar-path",
-  "version": 3,
+  "version": 4,
   "default_locale": "en",
   "length_m": 36000,
   "waypoints": [
@@ -167,6 +167,64 @@
     {
       "at_m": 33000,
       "type": "snow"
+    }
+  ],
+  "story_time": [
+    {
+      "at_m": 0,
+      "hour": 7,
+      "season": "summer",
+      "weather": "clear"
+    },
+    {
+      "at_m": 5800.0,
+      "hour": 10
+    },
+    {
+      "at_m": 9500.0,
+      "hour": 20.5
+    },
+    {
+      "at_m": 15600.0,
+      "hour": 6
+    },
+    {
+      "at_m": 17600.0,
+      "hour": 12
+    },
+    {
+      "at_m": 21500.0,
+      "hour": 15
+    },
+    {
+      "at_m": 25400.0,
+      "hour": 20
+    },
+    {
+      "at_m": 27800.0,
+      "hour": 6.5
+    },
+    {
+      "at_m": 29600.0,
+      "hour": 9
+    },
+    {
+      "at_m": 31500.0,
+      "hour": 9,
+      "weather": "cloudy"
+    },
+    {
+      "at_m": 32600.0,
+      "hour": 14
+    },
+    {
+      "at_m": 35200.0,
+      "hour": 17.5
+    },
+    {
+      "at_m": 35400.0,
+      "hour": 17.5,
+      "weather": "storm"
     }
   ],
   "story": [

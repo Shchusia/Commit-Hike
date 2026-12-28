@@ -10,6 +10,30 @@ turns them into the section of the new version; the JetBrains Marketplace
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-28
+
+### Added
+- The land behind the trail is 3D: mountains, dunes, mesas, karst towers and volcanoes generated from noise for each biome, painted with triplanar textures so cliffs don't smear, with trees and far castles standing on them. Open water rolls with Gerstner waves, and boats ride them. The sky and the haze are computed from the way air scatters light, so distances turn blue at noon and red at sunset. It needs WebGL 2; without it the panel draws the flat layers it had before.
+- What stands near the trail is painted by the same light as the land behind it: crowns of leaves, needles, bark, faceted stones and crystals, tiled roofs. The ground shows turf over earth with stones in it, grass grows along the trail, and in winter snow lies on branches, roofs and the ground while other trees stand bare.
+- The holidays are painted anew in the same style: trees wear garlands with glowing lamps, baubles, painted eggs, lanterns or ribbons; decorated firs, snowmen, carved pumpkins, bonfires, lamps and lanterns stand by the trail and light it at night; Santa's team gallops across the sky, a witch passes the moon, fireworks burst and fall. Castles, towers, windmills, pagodas and lighthouses on the horizon have walls, roofs and lit windows instead of grey outlines.
+- Three more holidays: 8 March with tulips, mimosa and an 8 made of flowers; Mother's Day with carnations and a child's drawing (the second Sunday of May, 26 May in Polish, the first Sunday of May in Spanish); Programmers' Day on 7 January and 24 October with keycaps in the trees, a laptop on a stump, a rubber duck and headphones for the hiker. A holiday of up to three days goes before a longer one on the same date.
+- Nine kinds of terrain: `basalt`, `redsand`, `cloudforest`, `cavern`, `poppies`, `geothermal`, `prairie`, `mediterranean` and `darkwood`, each with its own land, plants, animals and places. Cores before 2.0.0 reject routes with them.
+- A route can bring its own time of day (`story_time`): where its hero walked at night, the scene is dark at noon too, and a chip shows the hour of the story. Routes without it are lit by your clock, as before.
+- The same marks can name the story's season and weather: autumn leaves where the hero set out in September, a blizzard on the pass, fog on the marshes. On real routes the season is the one the place has today, by its latitude, height and month, and the weather is random but fits it: no winter and no snow at sea level on the equator, July is winter in Patagonia.
+- New weather: fog that drifts along the trail and hides the distance, overcast days and blizzards. Storms are darker and have lightning.
+
+### Changed
+- Pictures that a route brings along are painted with the scene instead of over it: they darken at night, fade in fog, carry snow in winter and stay in sight as long as their place does. A tall one is made to fit the scene. A picture at a stop replaces the panel's own small landmark, and the stop's name moves under it.
+- Going back along the trail, the hiker walks back too, facing the other way, instead of staying behind. The distance you've walked doesn't change; *Back to today's spot* returns to it.
+- The panel watches how smoothly a walk goes, with the graphics card's own time counted in. Where it stutters, the scene takes fewer pixels, then a coarser 3D land, then flat layers; words stay sharp, and after a few minutes the better picture gets another try. Without a graphics card, on two slow cores, a frame takes about 30 ms instead of 110.
+- `molfar-path`, `alchemist-road` and `seven-lighthouses` follow their stories' own time of day, season and weather: the shepherd dreams at night, the lighthouses are lit after dusk, the last of them in snow, and the storm the molfar calls breaks over the peak. `alchemist-road` starts on a Mediterranean shore, `tongariro-crossing` passes hot springs.
+
+### Fixed
+- A river that widens into a lake is crossed in one boat; the hiker no longer changes from a raft to a boat halfway.
+- No snow lies in tunnels, and the sky no longer shows through a crack under their roof.
+- Presents, snowmen and other holiday things no longer stand on open water, and garlands stay on the same trees while you walk.
+- The core is built with Go 1.27.5, which closes four vulnerabilities in the standard library's HTTP and JSON code.
+
 ## [1.3.1] - 2026-11-23
 
 ### Fixed

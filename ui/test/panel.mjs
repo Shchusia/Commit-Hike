@@ -40,8 +40,12 @@ export function data(st, extra = {}) {
   return { type: "update", state: "ok", repo: "/work/repo", locale: st.locale || "en", status: st, build: { version: "0.4.0", flavor: "prod" }, ...extra };
 }
 
-/** Opens the panel with the given data; fails the test on any page error. */
-export async function openPanel(page, d, { width = 380, height = 900 } = {}) {
+/**
+ * Opens the panel with the given data; fails the test on any page error.
+ * webgl: let the hike view draw its 3D backdrop. The test browser has no
+ * graphics card, so it's slow: only scene3d.spec.mjs asks for it.
+ */
+export async function openPanel(page, d, { width = 380, height = 900, webgl = false } = {}) {
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
@@ -49,10 +53,12 @@ export async function openPanel(page, d, { width = 380, height = 900 } = {}) {
   await page.clock.setFixedTime(new Date("2026-09-28T13:00:00Z"));
   const html = fs.readFileSync(PANEL, "utf8").replace("{{CSP}}", CSP).replace(/\{\{NONCE\}\}/g, "test");
   await page.setContent(html);
-  await page.evaluate(() => {
+  await page.evaluate(gl => {
     window.__msgs = [];
     window.commitHikeHost = { send: m => window.__msgs.push(JSON.parse(m)) };
-  });
+    const proto = HTMLCanvasElement.prototype, real = proto.getContext;
+    proto.getContext = function (type, ...a) { return type !== "webgl2" ? real.call(this, type, ...a) : gl ? (window.__gl = real.call(this, type, ...a)) : null; };
+  }, webgl);
   await page.evaluate(x => window.commitHike.update(x), d);
   return {
     errors,

@@ -30,6 +30,18 @@
       "type": "rock"
     }
   ],
+  "story_time": [
+    {
+      "at_m": 6000,
+      "hour": 23.5,
+      "weather": "fog"
+    },
+    {
+      "at_m": 0,
+      "hour": 9,
+      "season": "autumn"
+    }
+  ],
   "underground": [
     {
       "from_m": 3000,

@@ -3163,16 +3163,41 @@ html.reduce-motion .stamp { transform: none; }
     const footY = it => groundY(it.wx) + 3 - (it.o.lift_px || 0);
     /** Does a picture stand at the stop, in the place of the panel's own landmark? */
     const pictured = w => objects.find(it => it.pic && !isFar(it) && !(it.o.lift_px > 0) && Math.abs(it.o.at_m - w.at_m) * pxPerM < 30);
+    /** How far the nearest of the route's pictures by the trail is, in px. */
+    const toPicture = wx => Math.min(...objects.filter(it => it.pic && !isFar(it)).map(it => Math.abs(it.wx - wx)));
+    const shining = new WeakMap();
+    /** What shines in a picture by itself, fires and windows: its author painted it at 99 % opacity (an alpha of 250 to 253). Null without any. */
+    function lightsOf(im) {
+      if (!shining.has(im)) {
+        let cv = null;
+        try {
+          const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+          c.width = w; c.height = h; g.drawImage(im, 0, 0);
+          const d = g.getImageData(0, 0, w, h), px = d.data, lit = new Uint8Array(w * h + 1);
+          let n = 0;
+          for (let i = 0; i < w * h; i++) lit[i] = px[i * 4 + 3] >= 250 && px[i * 4 + 3] <= 253 ? 1 : 0;
+          for (let i = 0; i < w * h; i++) if (lit[i] && lit[i + 1] && i && lit[i - 1]) n++; else px[i * 4 + 3] = 0; // a lone pixel is only a soft edge
+          if (n > 20) { g.putImageData(d, 0, 0); cv = c; }
+        } catch { /* a picture that can't be read has no lights */ }
+        shining.set(im, cv);
+      }
+      return shining.get(im);
+    }
     /** A route's picture with its foot at (x, y), in the light of the scene. */
     function picture(c, it, x, y, haze) {
       const iw = it.pic.naturalWidth, h = Math.min(it.size, H * 0.72 - (it.o.lift_px || 0)), w = iw && h * iw / it.pic.naturalHeight; // a tall one fits the scene
       if (!w) return; // still loading, or broken
-      frost = snowy(mainType(it.wx)) && !inTunnel(it.o.at_m);
+      const cave = inTunnel(it.wx / pxPerM), night = cave ? 0 : sky.night, lit = night > 0 && lightsOf(it.pic);
+      frost = snowy(mainType(it.wx)) && !cave;
       stamp(c, `object ${it.o.id}`, x, y, w / 2 + 2, h + 2, (k, px, py) => {
         k.imageSmoothingQuality = "high"; k.drawImage(it.pic, px - w / 2, py - h, w, h);
         k.globalCompositeOperation = "source-atop"; // the same dusk and night as tint()
-        for (const [col, a] of [["#8a5a5a", 0.14 * sky.warm], ["#0a1330", 0.58 * sky.night]]) { k.globalAlpha = a; k.fillStyle = col; k.fillRect(0, 0, w + 4, h + 14); }
+        for (const [col, a] of [["#8a5a5a", cave ? 0 : 0.14 * sky.warm], ["#0a1330", 0.44 * night]]) { k.globalAlpha = a; k.fillStyle = col; k.fillRect(0, 0, w + 4, h + 14); }
         k.globalAlpha = 1; k.globalCompositeOperation = "source-over";
+        if (lit) glows(() => { // the night doesn't reach them, and they light the air around
+          k.save(); k.globalAlpha = night; k.drawImage(lit, px - w / 2, py - h, w, h);
+          k.globalCompositeOperation = "lighter"; k.globalAlpha = 0.5 * night; k.filter = `blur(${6 * dpr}px)`; k.drawImage(lit, px - w / 2, py - h, w, h); k.restore();
+        });
       }, { haze, picture: true }); // a brush of its own: no grain over it
     }
 
@@ -3272,7 +3297,7 @@ html.reduce-motion .stamp { transform: none; }
       edge(lightX * 1.5, -1.1, "#0a1030", 0.32); edge(-lightX * 1.1, 1, sunny, 0.34);
       if (frost) edge(0, 2, tint("#f4f8fc"), 0.92);
       const g = c.createLinearGradient(0, ground - 9, 0, ground + 1); g.addColorStop(0, "rgba(8,12,30,0)"); g.addColorStop(1, "rgba(8,12,30,0.3)"); c.fillStyle = g; c.fillRect(0, ground - 9, w, 20);
-      if (haze) { c.fillStyle = alpha(haze, 0.34); c.fillRect(0, 0, w, h); }
+      if (haze) { c.fillStyle = alpha(haze, grainy ? 0.34 : 0.2); c.fillRect(0, 0, w, h); } // a route's picture is what one came to see
       c.restore();
     }
     /** Draws a thing standing at (x, y), at most half px wide to each side, up px high and low px deep. */
@@ -4953,7 +4978,8 @@ html.reduce-motion .stamp { transform: none; }
     }
     /** Fog and driving snow in the air: most of it behind the hiker and the words (drawFront), a thin veil before them (drawFx). */
     function drift(c, we, tt, before) {
-      const white = we.wind > 0.3 ? 0.55 * we.wind * we.snow : 0, thick = Math.max(we.fog, white); if (thick < 0.02) return;
+      const white = we.wind > 0.3 ? 0.55 * we.wind * we.snow : 0, near = toPicture(camX + W * 0.42);
+      const thick = Math.max(we.fog, white) * (1 - 0.45 * clamp(1.5 - near / W * 2, 0, 1)); if (thick < 0.02) return; // thinner where a route's picture stands
       const tone = mix(horizon, sky.night > 0.5 ? "#4a5468" : "#eef1f2", 0.55), im = fogBank(tone);
       if (!before) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, alpha(tone, 0.3 * thick)); g.addColorStop(0.45, alpha(tone, 0.5 * thick)); g.addColorStop(1, alpha(tone, 0.2 * thick)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
       c.save();
@@ -4990,7 +5016,7 @@ html.reduce-motion .stamp { transform: none; }
         const oc = c.createLinearGradient(0, 0, 0, H * 0.6); // overcast: the sun hides behind the rain clouds
         oc.addColorStop(0, `rgba(88,96,108,${(0.62 * we.rain).toFixed(3)})`); oc.addColorStop(1, `rgba(88,96,108,${(0.12 * we.rain).toFixed(3)})`);
         c.fillStyle = oc; c.fillRect(0, 0, W, H * 0.6);
-        c.fillStyle = `rgba(${we.storm > 0.5 ? "22,28,44" : "50,60,72"},${(0.14 * we.rain + 0.2 * we.storm).toFixed(3)})`; c.fillRect(0, 0, W, H);
+        c.fillStyle = `rgba(${we.storm > 0.5 ? "22,28,44" : "50,60,72"},${(0.14 * we.rain + 0.12 * we.storm).toFixed(3)})`; c.fillRect(0, 0, W, H);
         c.strokeStyle = alpha("#d2dce6", 0.35 + 0.3 * we.rain); c.lineWidth = 1; c.beginPath();
         const n = Math.round(50 + 110 * we.rain), len = 9 + 7 * we.rain;
         for (let k = 0; k < n; k++) { const x = (hash(k, 21) * W * 1.2 + tt * 60) % (W * 1.2) - W * 0.1, y = (hash(k, 22) * H + tt * (300 + hash(k, 23) * 120)) % H; c.moveTo(x, y); c.lineTo(x - len * (0.3 + we.wind * 0.5), y + len); }
@@ -5101,6 +5127,7 @@ html.reduce-motion .stamp { transform: none; }
           const per = 44, n = Math.floor(tt / per), ph = (tt % per) / per;
           if (ph < 0.55 && hash(n, seed + 130) < 0.7) {
             const dir = hash(n, seed + 131) < 0.5 ? 1 : -1, k = ph / 0.55, sx = dir > 0 ? -60 + k * (W + 120) : W + 60 - k * (W + 120);
+            c.globalAlpha *= clamp((toPicture(camX + sx) - 150) / 50, 0, 1); // it passes behind the route's pictures
             walker(c, kind, sx, groundY(camX + sx) + 2, dir, tt);
           }
         }
@@ -5571,10 +5598,14 @@ html.reduce-motion .stamp { transform: none; }
       c.restore();
     }
     const FONT = getComputedStyle(document.body).fontFamily || "sans-serif";
-    function chip(c, text, x, y, color) {
+    /** Where a chip around x begins and ends: whole in the scene. */
+    function chipSpan(c, text, x) {
       c.font = "12px " + FONT;
-      const w = c.measureText(text).width + 16;
-      const bx = Math.max(4, Math.min(W - w - 4, x - w / 2));
+      const w = c.measureText(text).width + 16, bx = Math.max(4, Math.min(W - w - 4, x - w / 2));
+      return [bx, bx + w];
+    }
+    function chip(c, text, x, y, color) {
+      const [bx, end] = chipSpan(c, text, x), w = end - bx;
       c.fillStyle = "rgba(12, 16, 20, 0.72)"; c.strokeStyle = color || "rgba(255,255,255,0.14)";
       c.beginPath(); c.roundRect(bx, y - 22, w, 22, 11); c.fill(); c.stroke();
       c.fillStyle = "#ece8de"; c.fillText(text, bx + 8, y - 7);
@@ -5760,9 +5791,10 @@ html.reduce-motion .stamp { transform: none; }
     }
 
     // What carries the hiker over the water: a raft on a river, a rowing boat
-    // on a lake, a sailing ship at sea. Drawn around the hiker at (x, y), the
-    // water line; returns how high the deck lifts the hiker.
-    function vessel(c, kind, x, y, s, phase, horizon) {
+    // on a lake, a sailing ship at sea, which takes in its sails (furl 0 to 1)
+    // so as not to hide a picture. Drawn around the hiker at (x, y), the water
+    // line; returns how high the deck lifts the hiker.
+    function vessel(c, kind, x, y, s, phase, horizon, furl) {
       const wood = tint("#8a5a32"), dark = tint("#5a3a1e"), light = tint("#b07a46");
       c.save(); c.translate(x, y); c.scale(s, s);
       if (kind === "river") { // logs lashed together, a pole into the water
@@ -5787,11 +5819,11 @@ html.reduce-motion .stamp { transform: none; }
       }
       // a two-masted ship: sails behind the hiker, the hull under the deck
       c.strokeStyle = dark; c.lineWidth = 2.2; c.beginPath(); c.moveTo(10, -18); c.lineTo(10, -96); c.moveTo(-22, -18); c.lineTo(-22, -74); c.stroke();
-      const sail = tint(mix("#f2ead6", horizon, 0.15)), billow = Math.sin(phase) * 1.5;
+      const sail = tint(mix("#f2ead6", horizon, 0.15)), billow = Math.sin(phase) * 1.5, out = 1 - 0.9 * furl;
       c.fillStyle = sail;
-      c.beginPath(); c.moveTo(-4, -90); c.lineTo(24, -90); c.quadraticCurveTo(30 + billow, -64, 26, -40); c.lineTo(-6, -40); c.quadraticCurveTo(-2 + billow, -64, -4, -90); c.fill();
-      c.beginPath(); c.moveTo(-34, -70); c.lineTo(-10, -70); c.quadraticCurveTo(-5 + billow, -52, -9, -34); c.lineTo(-35, -34); c.quadraticCurveTo(-31 + billow, -52, -34, -70); c.fill();
-      c.beginPath(); c.moveTo(12, -92); c.lineTo(52, -22); c.lineTo(14, -24); c.fill();
+      c.beginPath(); c.moveTo(-4, -90); c.lineTo(24, -90); c.quadraticCurveTo(30 + billow, -90 + 26 * out, 26, -90 + 50 * out); c.lineTo(-6, -90 + 50 * out); c.quadraticCurveTo(-2 + billow, -90 + 26 * out, -4, -90); c.fill();
+      c.beginPath(); c.moveTo(-34, -70); c.lineTo(-10, -70); c.quadraticCurveTo(-5 + billow, -70 + 18 * out, -9, -70 + 36 * out); c.lineTo(-35, -70 + 36 * out); c.quadraticCurveTo(-31 + billow, -70 + 18 * out, -34, -70); c.fill();
+      c.beginPath(); c.moveTo(12, -92); c.lineTo(52, -22); c.lineTo(14 + 36 * furl, -24); c.fill();
       c.fillStyle = tint("#c8342a"); c.beginPath(); c.moveTo(10, -96); c.lineTo(22 + billow, -93); c.lineTo(10, -90); c.fill();
       c.fillStyle = tint("#3a2a1e"); c.beginPath(); c.moveTo(-50, -20); c.lineTo(48, -20); c.lineTo(58, -24); c.quadraticCurveTo(50, 0, 36, 4); c.lineTo(-40, 4); c.quadraticCurveTo(-50, -4, -50, -20); c.fill();
       c.fillStyle = tint("#e8dcc0"); c.fillRect(-48, -14, 98, 2.6);
@@ -6452,6 +6484,7 @@ frost = snowy(best); festive = false;
       if (misty) drift(f, air, performance.now() / 1000, false);
       const hxS = hikerM * pxPerM - camX, hyS = groundY(hikerM * pxPerM) - 26;
       const ugAt = rm.ugWeight(hikerM, ugRamp * 0.5);
+      const caps = objects.filter(it => it.cap && it.cap.style.opacity === "1").map(it => [it.wx - camX, (it.capW ||= it.cap.offsetWidth) / 2 + 4, groundY(it.wx) + 7 - Math.max(0, it.o.lift_px || 0)]); // middle, half a width, top
       if (ugAt > 0.01) { // deep in the mountain: only the hiker's light
         f.save();
         f.fillStyle = `rgba(0,0,0,${(0.66 * ugAt).toFixed(3)})`; f.fillRect(0, 0, W, H);
@@ -6464,7 +6497,9 @@ frost = snowy(best); festive = false;
         warm.addColorStop(0, `rgba(255,190,110,${(0.22 * ugAt).toFixed(3)})`); warm.addColorStop(1, "rgba(255,190,110,0)");
         f.fillStyle = warm; f.fillRect(0, 0, W, H);
         f.globalCompositeOperation = "source-over"; f.globalAlpha = ugAt; // the route's pictures bring their own light down here
-        for (const it of objects) if (it.pic && !isFar(it) && inTunnel(it.o.at_m) && Math.abs(it.wx - camX - W / 2) < W / 2 + 800) picture(f, it, onPixel(it.wx), footY(it));
+        for (const it of objects) if (it.pic && !isFar(it) && inTunnel(it.wx / pxPerM) && Math.abs(it.wx - camX - W / 2) < W / 2 + 800) picture(f, it, onPixel(it.wx), footY(it));
+        f.globalCompositeOperation = "destination-out"; f.globalAlpha = 1; f.fillStyle = "#000"; // and their captions, which stand behind this canvas, stay readable
+        for (const [x, half, y] of caps) { f.beginPath(); f.roundRect(x - half + 4, y, half * 2 - 8, 17, 9); f.fill(); }
         f.restore();
       }
       const dw = rm.dangerWeight(hikerM, dangerR) * (1 - 0.65 * sky.night); // the night is dim enough already
@@ -6481,13 +6516,14 @@ frost = snowy(best); festive = false;
       }
       const nextFilter = dw > 0.02 ? `saturate(${(1 - 0.6 * dw).toFixed(2)}) brightness(${(1 - 0.18 * dw).toFixed(2)})` : "";
       if (nextFilter !== bgFilter) { bgFilter = nextFilter; bg.style.filter = nextFilter; objLayer.style.filter = nextFilter; }
-      let lastChipX = -1e9, row = 0;
+      const over = [-1e9, -1e9, -1e9], under = [-1e9, -1e9]; // where the last name of each row ends
       for (const w of wps) {
-        const wx = w.at_m * pxPerM, x = wx - camX;
+        const pic = pictured(w), wx = pic ? pic.wx : w.at_m * pxPerM, x = wx - camX; // the name goes under a picture
         if (x < -100 || x > W + 100) continue;
-        row = x - lastChipX < 130 ? (row + 1) % 2 : 0; lastChipX = x;
-        const passed = w.at_m <= walkedM + 0.5, pic = pictured(w); // the name goes under a picture, and under its caption
-        chip(f, w.name + (w.elevation_m ? " · " + fmtInt(w.elevation_m) : ""), x, groundY(wx) + (!pic ? -44 - row * 26 : pic.cap ? 60 : 34), passed ? "rgba(232,181,61,0.7)" : null);
+        const name = w.name + (w.elevation_m ? " · " + fmtInt(w.elevation_m) : ""), [from, to] = chipSpan(f, name, x), ends = pic ? under : over;
+        const free = ends.findIndex(end => from > end), row = free < 0 ? ends.indexOf(Math.min(...ends)) : free; ends[row] = to + 4;
+        const low = pic && (pic.cap || caps.some(([at, half]) => from < at + half && to > at - half)) ? 60 : 34; // below a caption that's shown
+        chip(f, name, x, pic ? Math.min(H - 4, groundY(wx) + low + row * 24) : groundY(wx) - 44 - row * 26, w.at_m <= walkedM + 0.5 ? "rgba(232,181,61,0.7)" : null);
       }
       // A camp on a day without commits: a tent behind the hiker, a fire in front.
       const drawCamp = wx => {
@@ -6527,7 +6563,7 @@ frost = snowy(best); festive = false;
         if (me && turn !== 1) { f.translate(x, 0); f.scale(Math.abs(turn) < 0.12 ? 0.12 : turn, 1); f.translate(-x, 0); } // turned round on the way back
         if (afloat) { f.translate(x, y); f.rotate(Math.atan((swell(wx - 14, wa) - swell(wx + 14, wa)) / 28) * (me ? Math.sign(turn) || 1 : 1)); f.translate(-x, -y); }
         if (afloat) {
-          boat = vessel(f, vesselAt(m), x, y - 1, hgt / 50, now / 600, horizon);
+          boat = vessel(f, vesselAt(m), x, y - 1, hgt / 50, now / 600, horizon, clamp((290 - toPicture(wx)) / 90, 0, 1));
           y -= boat.lift;
         } else {
           f.fillStyle = "rgba(0,0,0,0.25)"; f.beginPath(); f.ellipse(x, y - 1, w2 * 0.35, 2.5, 0, 0, 7); f.fill();

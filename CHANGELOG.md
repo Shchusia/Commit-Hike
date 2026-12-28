@@ -10,6 +10,8 @@ turns them into the section of the new version; the JetBrains Marketplace
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-28
+
 ### Added
 - The land behind the trail is 3D: mountains, dunes, mesas, karst towers and volcanoes generated from noise for each biome, painted with triplanar textures so cliffs don't smear, with trees and far castles standing on them. Open water rolls with Gerstner waves, and boats ride them. The sky and the haze are computed from the way air scatters light, so distances turn blue at noon and red at sunset. It needs WebGL 2; without it the panel draws the flat layers it had before.
 - Nine kinds of terrain: `basalt`, `redsand`, `cloudforest`, `cavern`, `poppies`, `geothermal`, `prairie`, `mediterranean` and `darkwood`, each with its own land, plants, animals and places. Cores before 1.4.0 reject routes with them.

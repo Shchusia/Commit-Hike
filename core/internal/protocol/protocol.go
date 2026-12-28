@@ -72,7 +72,7 @@ type Waypoint struct {
 type Biome struct {
 	AtM  float64 `json:"at_m"`
 	Type string  `json:"type"` // one of routes.BiomeTypes: forest, grove, meadow, fields, steppe, desert, rock, snow, tundra, water, swamp, coast, volcanic, village,
-	// jungle, savanna, canyon, glacier, heath, bamboo, sakura, tropical, wasteland, enchanted, city, ruins… since 1.3.0 river, lake, sea and since 1.4.0 basalt, redsand, cloudforest, cavern, poppies, geothermal, prairie, mediterranean, darkwood
+	// jungle, savanna, canyon, glacier, heath, bamboo, sakura, tropical, wasteland, enchanted, city, ruins… since 1.3.0 river, lake, sea and since 2.0.0 basalt, redsand, cloudforest, cavern, poppies, geothermal, prairie, mediterranean, darkwood
 }
 
 // TimeMark is the story's time of day from AtM until the next mark; a season or

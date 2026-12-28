@@ -104,7 +104,7 @@ var BiomeTypes = []string{
 	"river", // a raft between reeds and lily pads
 	"lake",  // a rowing boat, ducks, a jetty
 	"sea",   // a sailing ship, whitecaps, buoys
-	// added in 1.4.0
+	// added in 2.0.0
 	"basalt",        // hexagonal basalt columns stepping into the sea
 	"redsand",       // red sand between sandstone towers and arches
 	"cloudforest",   // steep green peaks in the mist, orchids, llamas

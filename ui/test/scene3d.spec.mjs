@@ -218,3 +218,38 @@ test("nobody leaves presents or snowmen on the water at Christmas", async ({ pag
   expect([found.river, found.lake]).toEqual([0, 0]); // only the red boat by the jetty, all year round
   expect(p.errors).toEqual([]);
 });
+
+// A slow computer gets fewer pixels and, if that is not enough, flat layers
+// instead of the 3D land. Frames are made slow by hand here.
+test.describe("on a slow computer", () => {
+  test.use({ deviceScaleFactor: 2 });
+  const slowable = page => page.evaluate(() => {
+    const frame = window.requestAnimationFrame.bind(window), now = performance.now.bind(performance);
+    window.__busy = 0; window.__later = 0; performance.now = () => now() + window.__later;
+    window.requestAnimationFrame = f => frame(t => { const end = now() + window.__busy; while (now() < end); f(t); });
+  });
+  const pixels = (page, n) => page.locator(".scene > canvas").nth(n).evaluate(c => c.width / c.clientWidth); // per CSS pixel
+  const walk = async page => { await page.locator(".scene").focus(); for (const key of ["Shift+ArrowLeft", "Shift+ArrowRight"]) { await page.keyboard.press(key); await page.waitForTimeout(700); } };
+
+  test("the picture gets coarser, the words stay sharp, and later it tries again", async ({ page }) => {
+    const p = await openPanel(page, { type: "update", state: "loading", locale: "en" });
+    await slowable(page); await p.update(data(route([[0, "forest"]])));
+    expect(await pixels(page, 0)).toBeCloseTo(2, 1);
+    await page.evaluate(() => { window.__busy = 90; });
+    await expect.poll(async () => { await walk(page); return pixels(page, 0); }, { timeout: 20000 }).toBeCloseTo(1, 1);
+    expect(await pixels(page, 1)).toBeCloseTo(2, 1);
+    await page.evaluate(() => { window.__busy = 0; window.__later = 6 * 60000; });
+    await page.locator(".scene").focus(); await page.keyboard.press("ArrowLeft");
+    await expect.poll(() => pixels(page, 0)).toBeGreaterThan(1.2);
+    expect(p.errors).toEqual([]);
+  });
+
+  test("the 3D land gives way to flat layers", async ({ page }) => {
+    const p = await openPanel(page, { type: "update", state: "loading", locale: "en" }, { webgl: true });
+    await slowable(page); await p.update(data(route([[0, "forest"]])));
+    await ready(page);
+    await page.evaluate(() => { window.__busy = 150; });
+    await expect.poll(async () => { await walk(page); return view(page); }, { timeout: 25000 }).toBe("flat");
+    expect(p.errors).toEqual([]);
+  });
+});

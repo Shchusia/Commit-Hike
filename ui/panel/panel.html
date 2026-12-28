@@ -2523,15 +2523,15 @@ html.reduce-motion .stamp { transform: none; }
   // where the far shore starts, where the near beach ends, the height of the
   // waves] (depth 1 is the trail, 60 the horizon); dust: haze in the air.
   const LOOK = {
-    forest: { tree: ["conifer", 0.9, 46] }, grove: { tree: ["round", 0.75, 44] }, meadow: { tree: ["round", 0.12, 42] }, fields: { tree: ["round", 0.06, 42], flat: [0, 0.5, 0.3, 0.4] },
+    forest: { tree: ["conifer", 0.9, 46] }, grove: { tree: ["round", 0.75, 44] }, meadow: { tree: ["round", 0.12, 42] }, fields: { turf: 0.8, soil: "#54432c", tree: ["round", 0.06, 42], flat: [0, 0.5, 0.3, 0.4] },
     steppe: { tree: ["bush", 0.08, 18], dust: 1.6 }, desert: { flat: [0, 0, 0, 1], steep: [0, 0.2, 0, 0.8], rock: "#b98650", dust: 3.4 }, rock: { tree: ["conifer", 0.06, 36], flat: [0.8, 0, 0.2, 0], snow: 0.35 },
     snow: { tree: ["conifer", 0.08, 40], flat: [0.15, 0, 0, 0.6], rock: "#7f8b98", snow: 1 }, tundra: { flat: [0.35, 0, 0.6, 0], snow: 0.3 }, water: { tree: ["round", 0.35, 42], wet: [1, 4.5, 0, 0.16] },
     swamp: { tree: ["dead", 0.3, 38], wet: [0.9, 3.4, 0, 0.05], dust: 2.6 }, coast: { flat: [0, 0, 0.1, 0.8], wet: [1, 3.2, 2.35, 0.75] }, volcanic: { flat: [0.8, 0, 0, 0.2], rock: "#3d2f2e", dust: 2.4 },
-    village: { tree: ["house", 0.22, 26] }, jungle: { tree: ["broad", 0.95, 52], dust: 2.2 }, savanna: { tree: ["acacia", 0.12, 40], dust: 2 }, canyon: { flat: [0.3, 0.2, 0, 0.5], steep: [0.2, 0.9, 0, 0], rock: "#b8623c", dust: 1.8 },
+    village: { tree: ["house", 0.22, 26] }, jungle: { tree: ["broad", 0.95, 52], dust: 2.2, soil: "#573826" }, savanna: { tree: ["acacia", 0.12, 40], dust: 2 }, canyon: { flat: [0.3, 0.2, 0, 0.5], steep: [0.2, 0.9, 0, 0], rock: "#b8623c", dust: 1.8 },
     glacier: { tree: ["ice", 0.1, 22], flat: [0.3, 0, 0, 0.5], rock: "#7fa9c4", snow: 0.9 }, heath: { tree: ["bush", 0.12, 14], flat: [0.2, 0, 0.8, 0] }, bamboo: { tree: ["bamboo", 0.8, 46], dust: 1.8 },
     sakura: { tree: ["blossom", 0.6, 42] }, tropical: { tree: ["palm", 0.3, 44], flat: [0, 0, 0.1, 0.8], wet: [1, 3.2, 2.3, 0.5] }, wasteland: { tree: ["dead", 0.08, 34], flat: [0.6, 0, 0, 0.4], dust: 3.6 },
-    enchanted: { tree: ["enchanted", 0.8, 46], dust: 1.6 }, city: { tree: ["building", 0.95, 62], flat: [0.5, 0, 0.2, 0], dust: 2.4 }, ruins: { tree: ["ruin", 0.1, 30] }, birch: { tree: ["birch", 0.75, 46] },
-    lavender: { tree: ["cypress", 0.1, 42], flat: [0, 0.9, 0.2, 0] }, vineyard: { tree: ["cypress", 0.14, 42], flat: [0, 0.8, 0.4, 0] }, rice: { tree: ["round", 0.12, 32], flat: [0, 0.2, 0.5, 0.2], steep: [0.1, 0.8, 0.3, 0] },
+    enchanted: { tree: ["enchanted", 0.8, 46], dust: 1.6, soil: "#3d3444" }, city: { tree: ["building", 0.95, 62], flat: [0.5, 0, 0.2, 0], dust: 2.4 }, ruins: { tree: ["ruin", 0.1, 30] }, birch: { tree: ["birch", 0.75, 46] },
+    lavender: { turf: 0.7, soil: "#5c4a38", tree: ["cypress", 0.1, 42], flat: [0, 0.9, 0.2, 0] }, vineyard: { tree: ["cypress", 0.14, 42], flat: [0, 0.8, 0.4, 0] }, rice: { tree: ["round", 0.12, 32], flat: [0, 0.2, 0.5, 0.2], steep: [0.1, 0.8, 0.3, 0] },
     mangrove: { tree: ["mangrove", 0.7, 38], wet: [1, 3.1, 0, 0.08] }, saltflat: { flat: [0.35, 0, 0, 0.4], dust: 1.8 }, reef: { tree: ["palm", 0.25, 42], flat: [0, 0, 0.1, 0.8], wet: [1, 3.2, 2.3, 0.4] },
     seaice: { tree: ["ice", 0.25, 18], flat: [0.2, 0, 0, 0.5], wet: [1, 3.2, 2.6, 0.14] }, taiga: { tree: ["taiga", 0.95, 50], snow: 0.2 }, underwater: { tree: ["kelp", 0.4, 40], flat: [0, 0, 0, 1], dust: 1 },
     moon: { flat: [0.6, 0, 0, 0.3], rock: "#6e6e72" }, mars: { flat: [0.4, 0, 0, 0.7], steep: [0.3, 0.8, 0, 0], rock: "#9c4c30", dust: 3 },
@@ -2750,10 +2750,29 @@ html.reduce-motion .stamp { transform: none; }
     void main() { vTop = aTop; vDeep = aDeep; vTex = aTex; vWat = aWat; vWatDeep = aWatDeep; vP = vec3(aPos.x + uCam.x, -(aPos.y + uCam.y), aPos.w);
       gl_Position = vec4(aPos.x / uView.x * 2. - 1., 1. - aPos.y / uView.y * 2., 0., 1.); }`;
   const SOIL_FS = `#version 300 es
-    precision highp float; precision highp int; in vec4 vTop, vDeep, vTex, vWat, vWatDeep; in vec3 vP; out vec4 o; uniform float uT;` + GLSL_AIR + GLSL_TRI + `
+    precision highp float; precision highp int; in vec4 vTop, vDeep, vTex, vWat, vWatDeep; in vec3 vP; out vec4 o; uniform float uT; uniform vec3 uLight;` + GLSL_AIR + GLSL_TRI + `
+    float rnd(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    // a stone in some of the cells S wide: its light, its cover, the dark rim round it, its shade of grey
+    vec4 stone(vec2 p, float S, float dens) {
+      vec2 c = floor(p / S); float k = rnd(c); if (k > dens) return vec4(0.);
+      vec2 m = (c + .5 + (vec2(rnd(c + 7.), rnd(c + 13.)) - .5) * .4) * S; if (m.y < 15. + S * .3) return vec4(0.); // none in the turf
+      vec2 q = (p - m) / (S * (.16 + .16 * rnd(c + 21.)) * vec2(1.3, .85)); float a = atan(q.y, q.x), l = length(q) * (1. + .12 * sin(a * 3. + k * 80.) + .06 * sin(a * 5. + k * 190.));
+      return vec4(dot(normalize(vec3(q.x, -q.y, sqrt(max(.04, 1. - l * l)))), normalize(vec3(uLight.x, .9, .45))), smoothstep(1., .84, l), smoothstep(1.45, .95, l), rnd(c + 31.)); }
     void main() {
-      float d = vP.z, turf = smoothstep(9., 1., d); vec3 n = normalize(vec3(.12, turf * 1.6, 1.)); vec4 t = tri(vec3(vP.xy, 40. + d), n, .62, vDeep.w > .5) - .5;
-      vec3 c = mix(vTop.rgb, vDeep.rgb, smoothstep(0., 78., d)) * (1. + dot(t, vTex) * mix(.75, .4, turf)); c *= 1. - .3 * smoothstep(10., 110., d);
+      float d = vP.z, grass = vTop.a, snow = vWatDeep.a; bool cols = vDeep.w > .5;
+      vec4 t = tri(vec3(vP.xy, 40.), normalize(vec3(.12, .1, 1.)), .62, cols) - .5, e = texture(uTex, vec2(vP.x / 340., .37)) - .5, f = texture(uTex, vec2(vP.x / 90., .71)) - .5;
+      float lum = dot(vDeep.rgb, vec3(.333)), ragged = e.r * 11. + f.b * 7., pat = dot(t, vTex); // the lower edge of the turf and of the snow
+      vec3 c = mix(vDeep.rgb * 1.32, vDeep.rgb * .9, smoothstep(4., 80., d)) * (1. + pat * .75);
+      if (!cols) { c *= 1. + .1 * sin(d * .2 + e.g * 7. + t.r * 1.6) * smoothstep(8., 24., d);
+        for (int i = 0; i < 2; i++) { vec4 s = i == 0 ? stone(vec2(vP.x, d + ragged * .3), 30., .36) : stone(vec2(vP.x + 9., d), 12., .3);
+          c *= 1. - .4 * s.z; c = mix(c, mix(vDeep.rgb, vec3(lum), .5) * mix(1.75, .74, smoothstep(.12, .55, lum)) * (.62 + .85 * max(0., s.x)) * (.8 + .4 * s.w) * (1. + t.r * .5), s.y); } }
+      float th = mix(24., 8.5 + ragged, grass), soft = mix(20., 1.4, grass);
+      c *= 1. - .45 * grass * smoothstep(th + 13., th - 1., d);
+      vec3 turf = vTop.rgb * (1. + pat * mix(.75, .35, grass)) * mix(1., .72 + .62 * texture(uTex, vec2(vP.x / 41., d / 230. + .2)).b, grass) * (1.16 - .02 * d);
+      c = mix(c, turf, smoothstep(th + soft, th - soft, d));
+      if (snow > .01) { float sh = 3. + snow * 17. + (e.r * 13. + e.b * 8. + f.g * 3.) * (.3 + snow * .6), on = smoothstep(.02, .15, snow);
+        c *= 1. - .4 * on * smoothstep(sh + 8., sh, d); c = mix(c, dusk(mix(vec3(.96, .975, 1.), vec3(.70, .78, .89), smoothstep(-3., sh, d)) * (1. + t.a * .1 + t.r * .07)), on * smoothstep(sh + 1.2, sh - 1.2, d)); }
+      c *= (1. + .2 * smoothstep(2.4, 0., d) * (1. - uSun.w * .6)) * (1. - .42 * smoothstep(14., 112., d));
       if (vWat.a > .003) { // light fades with depth and dances under the surface
         float ray = sin(vP.x * .05 + d * .035 + uT * .5) * sin(vP.x * .021 - d * .05 - uT * .33);
         vec3 w = mix(vWat.rgb, vWatDeep.rgb, 1. - exp(-d / 34.)) * (1. + .16 * ray * exp(-d / 40.)); w += vec3(.5) * smoothstep(2.4, .4, d) * (1. - uSun.w * .6);
@@ -3067,25 +3086,176 @@ html.reduce-motion .stamp { transform: none; }
       return { o, box, cap: box.querySelector(".cap") };
     }).filter(Boolean);
 
+    // ================================================================ the brush
+    // What stands near the trail is painted the way the land behind it is: by
+    // its light. Every colour runs in five steps from a cool shade to a warm
+    // light, and leaves, needles and stones take a step by where they face.
+    let lightX = 0.6, sunny = "#ffeca8", frost = false, festive = true; // light from the left (-1) or the right (1), its colour; snow lies on things; garlands hang on trees, but not on far ones
+    const ramps = new Map();
+    function ramp(col) {
+      let r = ramps.get(col);
+      if (!r) { r = [mix(col, "#0c1232", 0.55), mix(col, "#141c44", 0.3), col, mix(col, sunny, 0.17), mix(col, sunny, 0.36)]; if (ramps.size > 3000) ramps.clear(); ramps.set(col, r); }
+      return r;
+    }
+    const toneOf = l => clamp(Math.floor(l * 2.5 + 2.5), 0, 4); // -1 in the shade … 1 in full light
+    const SNOWY = () => ["#b9c8dc", "#dbe5ef", "#f6f9fc"].map(tint);
+    function leafAt(c, x, y, r, a) {
+      const dx = Math.cos(a) * r, dy = Math.sin(a) * r;
+      c.moveTo(x - dx, y - dy); c.quadraticCurveTo(x + dy * 0.9, y - dx * 0.9, x + dx, y + dy); c.quadraticCurveTo(x - dy * 0.9, y + dx * 0.9, x - dx, y - dy);
+    }
+    const line = (c, x0, y0, x1, y1) => { c.moveTo(x0, y0); c.lineTo(x1, y1); };
+    const fillPath = (c, col, pts) => { c.fillStyle = col; c.beginPath(); pts.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); };
+    /** A crown of leaves: round masses [x, y, r], the upper ones behind, each lit from above and from the sun's side. */
+    function foliage(c, masses, col, i, o = {}) {
+      const leaf = o.leaf || 1.9, t5 = ramp(col), snow = frost && !o.bare ? SNOWY() : null;
+      let top = 1e9, low = -1e9, left = 1e9, right = -1e9;
+      for (const [x, y, r] of masses) { top = Math.min(top, y - r); low = Math.max(low, y + r); left = Math.min(left, x - r); right = Math.max(right, x + r); }
+      const cx0 = (left + right) / 2, half = Math.max(1, (right - left) / 2), tall = Math.max(1, low - top);
+      masses.slice().sort((p, q) => p[1] - q[1]).forEach(([x, y, r, flat = 1], k) => {
+        const n = Math.round(clamp(Math.PI * r * r * flat / (leaf * leaf) * 0.75 * (o.dens || 1), 6, 130)), tones = [[], [], [], [], []], white = [[], [], []];
+        c.fillStyle = t5[y > top + tall * 0.45 ? 0 : 1]; c.beginPath(); c.ellipse(x, y, r * 0.88, r * 0.88 * flat, 0, 0, 7); c.fill();
+        for (let q = 0; q < n; q++) {
+          const a = hash(q, i + k * 31) * 6.283, d = Math.sqrt(hash(q + 500, i + k * 31)) * 1.05, ux = Math.cos(a) * d, uy = Math.sin(a) * d, rnd = hash(q + 900, i + k * 31);
+          const px = x + ux * r, py = y + uy * r * flat, high = 1 - 2 * (py - top) / tall;
+          const l = ux * lightX * 0.5 - uy * 0.55 + high * 0.3 + ((px - cx0) / half) * lightX * 0.25 + (rnd - 0.5) * 0.7 - 0.05;
+          const to = snow && -uy + high * 0.35 + (rnd - 0.5) * 0.5 > 0.62 ? white[clamp(Math.floor(l * 1.5 + 1), 0, 2)] : tones[toneOf(l)];
+          to.push([px, py, leaf * (0.75 + rnd * 0.6), o.hang ? 1.57 + (rnd - 0.5) * 0.9 : a + 1.57 + (rnd - 0.5) * 1.4]);
+        }
+        const lay = (list, fill) => { if (!list.length) return; c.fillStyle = fill; c.beginPath(); for (const p of list) leafAt(c, ...p); c.fill(); };
+        tones.forEach((list, q) => lay(list, t5[q])); if (snow) white.forEach((list, q) => lay(list, snow[q]));
+        if (o.dots) o.dots.forEach((dot, q) => { c.fillStyle = dot; c.beginPath(); for (let w = 0; w < (o.many || 3); w++) { const a = hash(w + q * 9, i + k) * 6.283, d = Math.sqrt(hash(w + q * 9 + 40, i + k)) * 0.9, dx = x + Math.cos(a) * d * r, dy = y + Math.sin(a) * d * r * flat; c.moveTo(dx + 1.2, dy); c.arc(dx, dy, o.dot || 1.2, 0, 7); } c.fill(); });
+      });
+    }
+    /** A trunk or a branch from (x0, y0) to (x1, y1): w0 wide at the foot, w1 at the top, one side in the light. */
+    function limb(c, x0, y0, x1, y1, w0, w1, col, foot = 1.5) {
+      const t5 = ramp(col), len = Math.hypot(x1 - x0, y1 - y0) || 1, nx = (y0 - y1) / len, ny = (x1 - x0) / len, side = nx * lightX - ny * 0.8 < 0 ? -1 : 1, mx = lerp(x0, x1, 0.22), my = lerp(y0, y1, 0.22);
+      const part = (a, b2, fill) => {
+        const f0 = w0 * foot, m0 = w0 * 0.9; c.fillStyle = fill; c.beginPath(); c.moveTo(x0 + nx * f0 * a, y0 + ny * f0 * a); c.quadraticCurveTo(mx + nx * m0 * a, my + ny * m0 * a, x1 + nx * w1 * a, y1 + ny * w1 * a);
+        c.lineTo(x1 + nx * w1 * b2, y1 + ny * w1 * b2); c.quadraticCurveTo(mx + nx * m0 * b2, my + ny * m0 * b2, x0 + nx * f0 * b2, y0 + ny * f0 * b2); c.fill();
+      };
+      part(-0.5, 0.5, t5[1]); part(side > 0 ? -0.12 : -0.5, side > 0 ? 0.5 : 0.12, t5[2]); part(side > 0 ? 0.16 : -0.38, side > 0 ? 0.38 : -0.16, t5[4]);
+    }
+    /** Grass: tapering blades, the ones behind in the shade. lean bends them all to one side. */
+    function blades(c, x, y, col, n, h, i, lean = 0) {
+      const t5 = ramp(col), all = n * 2 + 2;
+      for (let row = 0; row < 3; row++) {
+        c.fillStyle = t5[row + 1 + (row === 2 ? 1 : 0)]; c.beginPath();
+        for (let k = row; k < all; k += 3) {
+          const dx = (k / all - 0.5) * n * 2.6 + (hash(k, i + 3) - 0.5) * 2, hh = h * (1.05 - row * 0.12) * (0.6 + hash(k + 5, i) * 0.65), to = (hash(k, i) - 0.5) * hh * 0.7 + dx * 0.25 + lean * hh, w = 0.55 + hash(k + 9, i) * 0.4;
+          c.moveTo(x + dx - w, y); c.quadraticCurveTo(x + dx + to * 0.2 - w * 0.6, y - hh * 0.6, x + dx + to, y - hh); c.quadraticCurveTo(x + dx + to * 0.2 + w, y - hh * 0.55, x + dx + w, y);
+        }
+        c.fill();
+      }
+    }
+    function flower(c, x, y, r, col, eye = "#f2c83a") {
+      const t5 = ramp(col);
+      for (let k = 0; k < 5; k++) { const a = k * 1.257 - 1.57; c.fillStyle = t5[Math.sin(a) < 0 ? 3 : 2]; c.beginPath(); c.arc(x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.5, r * 0.52, 0, 7); c.fill(); }
+      c.fillStyle = tint(eye); c.beginPath(); c.arc(x, y, r * 0.36, 0, 7); c.fill();
+    }
+    /** A low dome: a snowdrift, a dune, a molehill. */
+    function mound(c, x, y, w, h, col) {
+      const t5 = ramp(col), g = c.createLinearGradient(x - w * (lightX < 0 ? -1 : 1), 0, x + w * (lightX < 0 ? -1 : 1), 0);
+      g.addColorStop(0, t5[1]); g.addColorStop(0.45, t5[2]); g.addColorStop(1, t5[3]);
+      c.fillStyle = g; c.beginPath(); c.moveTo(x - w, y + 1); c.bezierCurveTo(x - w * 0.6, y - h * 0.3, x - w * 0.45, y - h, x + w * 0.05, y - h); c.bezierCurveTo(x + w * 0.5, y - h, x + w * 0.65, y - h * 0.2, x + w, y + 1); c.fill();
+    }
+    // Things near the trail don't change while the light doesn't: each is painted
+    // once, on a small canvas of its own, and finished there with the grain of
+    // the brush, a lit and a dark edge, and the snow that lies on it.
+    const stamps = new Map(), scratch = document.createElement("canvas"), sc = scratch.getContext("2d");
+    let lamps = null, light5 = "", grain = null, fresh = 0, stale = false;
+    const glows = fn => { if (lamps) lamps.push(fn); else fn(); }; // light and vapour have no edges: they go on last
+    function grainOf(c) {
+      if (grain) return grain;
+      const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.width = cv.height = 96; g.lineCap = "round";
+      for (let k = 0; k < 420; k++) { const x = hash(k, 1) * 96, y = hash(k, 2) * 96, l = 3 + hash(k, 3) * 7; g.strokeStyle = hash(k, 4) < 0.5 ? "rgba(255,250,230,0.07)" : "rgba(10,14,40,0.09)"; g.lineWidth = 0.8 + hash(k, 5) * 1.6; g.beginPath(); line(g, x, y, x + l, y - l * 0.35 + hash(k, 6) * 2); g.stroke(); }
+      return (grain = c.createPattern(cv, "repeat"));
+    }
+    function finish(cv, c, w, h, ground, haze) {
+      scratch.width = cv.width; scratch.height = cv.height; sc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const edge = (dx, dy, col, a) => { // the part of the picture's edge that faces (-dx, -dy)
+        sc.globalCompositeOperation = "copy"; sc.drawImage(cv, 0, 0, w, h); sc.globalCompositeOperation = "destination-out"; sc.drawImage(cv, dx, dy, w, h);
+        sc.globalCompositeOperation = "source-in"; sc.fillStyle = col; sc.fillRect(0, 0, w, h);
+        c.globalAlpha = a; c.drawImage(scratch, 0, 0, w, h); c.globalAlpha = 1;
+      };
+      c.save(); c.globalCompositeOperation = "source-atop";
+      c.fillStyle = grainOf(c); c.fillRect(0, 0, w, h);
+      edge(lightX * 1.5, -1.1, "#0a1030", 0.32); edge(-lightX * 1.1, 1, sunny, 0.34);
+      if (frost) edge(0, 2, tint("#f4f8fc"), 0.92);
+      const g = c.createLinearGradient(0, ground - 9, 0, ground + 1); g.addColorStop(0, "rgba(8,12,30,0)"); g.addColorStop(1, "rgba(8,12,30,0.3)"); c.fillStyle = g; c.fillRect(0, ground - 9, w, 20);
+      if (haze) { c.fillStyle = alpha(haze, 0.34); c.fillRect(0, 0, w, h); }
+      c.restore();
+    }
+    /** Draws a thing standing at (x, y), at most half px wide to each side and up px high. */
+    function stamp(c, key, x, y, half, up, paint, o = {}) {
+      let [cv, light] = stamps.get(key) || [];
+      if (cv && light !== light5 && fresh <= 0) stale = true; // its turn comes in one of the next frames
+      if (!cv || (light !== light5 && fresh-- > 0)) {
+        light = light5;
+        const w = half * 2, h = up + 12; cv = document.createElement("canvas"); cv.width = Math.ceil(w * dpr); cv.height = Math.ceil(h * dpr);
+        const k = cv.getContext("2d"); k.setTransform(dpr, 0, 0, dpr, 0, 0); lamps = [];
+        paint(k, half, up); const last = lamps; lamps = null;
+        if (!o.raw) finish(cv, k, w, h, up, o.haze);
+        if (o.foot) { const g = k.createRadialGradient(half, up * 7, 0, half, up * 7, o.foot); g.addColorStop(0, "rgba(6,10,26,0.42)"); g.addColorStop(1, "rgba(6,10,26,0)"); k.save(); k.globalCompositeOperation = "destination-over"; k.scale(1, 1 / 7); k.fillStyle = g; k.fillRect(half - o.foot, up * 7 - o.foot, o.foot * 2, o.foot * 2); k.restore(); }
+        for (const fn of last) fn();
+        if (stamps.size > 420) stamps.delete(stamps.keys().next().value);
+      }
+      stamps.delete(key); stamps.set(key, [cv, light]); // the longest unused one is the first to go
+      c.drawImage(cv, Math.round((x - half) * dpr) / dpr, Math.round((y - up) * dpr) / dpr, cv.width / dpr, cv.height / dpr);
+    }
+    function lightBrush() { // the light on things near the trail follows the sky in small steps
+      const at = sunAt(sky.hour), night = Math.round(sky.night * 8) / 8, warm = Math.round(sky.warm * 4) / 4;
+      lightX = night > 0.5 ? 0.8 : Math.round(Math.tanh((at.x - 0.4) * 5) * 2) / 2 || 0.25;
+      sunny = mix(mix("#ffeca8", "#ffb070", warm * 0.8), "#6a84c0", night * 0.9);
+      const key = [night, warm, lightX].join(); fresh = 10; stale = false;
+      if (key !== light5) { light5 = key; ramps.clear(); }
+    }
+
     // ================================================================ drawing helpers
     function spruce(c, x, y, h, col, light) {
-      c.fillStyle = col; c.beginPath();
-      const w = h * 0.36;
-      for (let i = 0; i < 4; i++) {
-        const ty = y - h * (0.16 + i * 0.2), tw2 = w * (1 - i * 0.2);
-        c.moveTo(x - tw2, ty + h * 0.2); c.lineTo(x, ty - h * 0.22); c.lineTo(x + tw2, ty + h * 0.2);
+      const i = Math.round(h * 97), t5 = ramp(light ? mix(col, light, 0.35) : col), n = clamp(Math.round(h / 6), 4, 9), snow = frost ? SNOWY() : null;
+      limb(c, x, y, x, y - h * 0.3, h * 0.07, h * 0.05, tint("#4a3626"), 1.3);
+      for (let k = 0; k < n; k++) { // boughs from the lowest up: each hangs over the one below
+        const q = k / n, ty = y - h * (0.12 + 0.8 * q), w = h * 0.29 * Math.pow(1 - q, 0.85) + h * 0.03, th = h * 1.5 / n, m = 5 + Math.round((1 - q) * h / 6), rows = [[], [], [], [], []], white = [];
+        c.fillStyle = t5[0]; c.beginPath(); c.moveTo(x, ty - th); c.lineTo(x + w * 0.86, ty + th * 0.06); c.quadraticCurveTo(x, ty - th * 0.1, x - w * 0.86, ty + th * 0.06); c.fill();
+        for (let j2 = 0; j2 < m; j2++) {
+          const rnd = hash(j2 + k * 17, i), u = (j2 + rnd * 0.8) / m * 2 - 1, au = Math.abs(u), sx = x + u * w * 0.22, sy = ty - th * (0.72 - au * 0.25), ex = x + u * w * (0.9 + rnd * 0.16), ey = ty + th * (0.16 - au * 0.12 + (rnd - 0.5) * 0.16);
+          rows[toneOf(u * lightX * 0.75 + (rnd - 0.5) * 0.9 + q * 0.3 + 0.1)].push([sx, sy, ex, ey]);
+          if (snow && rnd < 0.72) white.push([lerp(sx, ex, 0.4), lerp(sy, ey, 0.4) - h * 0.012, ex, ey - h * 0.016]);
+        }
+        const fronds = (list, col2, wide) => { if (!list.length) return; c.strokeStyle = col2; c.lineWidth = wide; c.beginPath(); for (const [a0, b0, a1, b1] of list) { c.moveTo(a0, b0); c.quadraticCurveTo(lerp(a0, a1, 0.7), lerp(b0, b1, 0.35), a1, b1); } c.stroke(); };
+        c.lineCap = "round"; rows.forEach((list, q2) => fronds(list, t5[q2], Math.max(1, h * 0.036))); if (snow) fronds(white, snow[1 + (k % 2)], Math.max(1, h * 0.032)); c.lineCap = "butt";
       }
-      c.fill();
-      if (light) { c.fillStyle = light; c.beginPath(); for (let i = 0; i < 4; i++) { const ty = y - h * (0.16 + i * 0.2), tw2 = w * (1 - i * 0.2); c.moveTo(x, ty - h * 0.22); c.lineTo(x + tw2, ty + h * 0.2); c.lineTo(x + tw2 * 0.35, ty + h * 0.17); } c.fill(); }
-      c.fillStyle = shade(col, -0.3); c.fillRect(x - 1.2, y - h * 0.16, 2.4, h * 0.16);
+      c.strokeStyle = t5[3]; c.lineWidth = Math.max(0.8, h * 0.02); c.beginPath(); line(c, x, y - h * 0.92, x, y - h * 1.02); c.stroke();
     }
+    // canopy null: a tree that has dropped its leaves
     function leafy(c, x, y, h, canopy, trunk, i) {
-      c.fillStyle = trunk; c.fillRect(x - 1.6, y - h * 0.48, 3.2, h * 0.48);
-      c.fillStyle = canopy;
-      for (let k = 0; k < 6; k++) { c.beginPath(); c.arc(x + (hash(k, i) - 0.5) * h * 0.5, y - h * (0.55 + hash(k + 9, i) * 0.33), h * (0.16 + hash(k + 3, i) * 0.06), 0, 7); c.fill(); }
-      c.fillStyle = alpha("#ffffff", 0.08); c.beginPath(); c.arc(x + h * 0.1, y - h * 0.78, h * 0.14, 0, 7); c.fill();
+      if (!canopy) { bareTree(c, x, y, h * 0.96, i, trunk); return; }
+      const lean = (hash(i, 14) - 0.5) * h * 0.08, w = h * (0.23 + hash(i, 15) * 0.07);
+      limb(c, x, y, x + lean, y - h * 0.62, h * 0.085, h * 0.045, trunk);
+      for (const d of [-1, 1]) limb(c, x + lean * 0.7, y - h * (0.38 + hash(i, 16 + d) * 0.08), x + d * w * 0.8, y - h * 0.62, h * 0.035, h * 0.018, trunk, 1);
+      const masses = [[x + lean, y - h * 0.72, h * 0.2], [x + lean * 0.8, y - h * 0.57, h * 0.13]];
+      for (let k = 0; k < 6; k++) { const a = -2.9 + k * 1.05 + (hash(k, i) - 0.5) * 0.5; masses.push([x + lean + Math.cos(a) * w, y - h * 0.7 + Math.sin(a) * h * 0.16, h * (0.12 + hash(k + 3, i) * 0.055)]); }
+      foliage(c, masses, canopy, i);
     }
-    function bush(c, x, y, s, col) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y - s * 0.45, s, s * 0.6, 0, Math.PI, 0); c.fill(); }
+    function bareTree(c, x, y, h, i, col) {
+      const t5 = ramp(col), tips = [];
+      const grow = (bx, by, a, len, w, d) => {
+        const ex = bx + Math.cos(a) * len, ey = by + Math.sin(a) * len;
+        if (w > 1.3) limb(c, bx, by, ex, ey, w, w * 0.68, col, d ? 1 : 1.6);
+        else { c.strokeStyle = t5[hash(d + len, i) < 0.5 ? 1 : 2]; c.lineWidth = Math.max(0.5, w); c.beginPath(); line(c, bx, by, ex, ey); c.stroke(); }
+        if (d > 4 || len < 2.4) { tips.push([ex, ey]); return; }
+        const s0 = Math.round(ex * 3 + ey * 7);
+        grow(ex, ey, a - 0.32 - hash(s0, i) * 0.4, len * (0.62 + hash(s0 + 1, i) * 0.16), w * 0.62, d + 1);
+        grow(ex, ey, a + 0.3 + hash(s0 + 2, i) * 0.42, len * (0.6 + hash(s0 + 3, i) * 0.16), w * 0.6, d + 1);
+        if (d && hash(s0 + 4, i) < 0.4) grow(lerp(bx, ex, 0.6), lerp(by, ey, 0.6), a + (hash(s0 + 5, i) < 0.5 ? -0.9 : 0.9), len * 0.5, w * 0.4, d + 2);
+      };
+      grow(x, y, -Math.PI / 2 + (hash(i, 9) - 0.5) * 0.16, h * 0.34, h * 0.075, 0);
+      return tips;
+    }
+    function bush(c, x, y, s, col) {
+      const i = Math.round(s * 97 + col.charCodeAt(2));
+      foliage(c, [[x - s * 0.5, y - s * 0.38, s * 0.48], [x + s * 0.5, y - s * 0.36, s * 0.46], [x + s * 0.05, y - s * 0.62, s * 0.52], [x - s * 0.1, y - s * 0.24, s * 0.4]], col, i, { leaf: clamp(s * 0.24, 1.1, 1.9) });
+    }
     // on the water
     function ripple(c, x, y, w) {
       c.strokeStyle = alpha("#ffffff", 0.35); c.lineWidth = 1; c.beginPath();
@@ -3118,129 +3288,133 @@ html.reduce-motion .stamp { transform: none; }
       if (sky.night > 0.4) { c.fillStyle = alpha("#fff0a0", 0.9); c.beginPath(); c.arc(x, y - 15 * s, 1.6, 0, 7); c.fill(); }
       ripple(c, x, y + 2, 8 * s);
     }
-    function blades(c, x, y, col, n, h, i) {
-      c.strokeStyle = col; c.lineWidth = 1.1; c.beginPath();
-      for (let k = 0; k < n; k++) { const dx = (k - n / 2) * 1.8; c.moveTo(x + dx, y); c.quadraticCurveTo(x + dx, y - h * 0.6, x + dx + (hash(k, i) - 0.5) * 5, y - h * (0.7 + hash(k + 5, i) * 0.5)); }
-      c.stroke();
-    }
     function boulder(c, x, y, s, col, i) {
-      c.fillStyle = col; c.beginPath();
-      c.moveTo(x - s, y); c.lineTo(x - s * 0.7, y - s * (0.6 + hash(i, 3) * 0.4)); c.lineTo(x + s * 0.1, y - s * (0.9 + hash(i, 4) * 0.4));
-      c.lineTo(x + s * 0.8, y - s * 0.5); c.lineTo(x + s, y); c.fill();
-      c.fillStyle = alpha("#ffffff", 0.12); c.beginPath(); c.moveTo(x - s * 0.7, y - s * 0.6); c.lineTo(x + s * 0.1, y - s * 0.9); c.lineTo(x - s * 0.1, y - s * 0.3); c.fill();
+      const t5 = ramp(col), side = lightX < 0 ? -1 : 1, r = k => hash(i, k + 20), P = (u, v) => [x + u * side * s, y - v * s];
+      const foot0 = P(-1.05, -0.08), foot1 = P(1.05, -0.08), a = P(-0.95 + r(1) * 0.1, 0.35 + r(2) * 0.2), b2 = P(-0.5 + r(3) * 0.2, 0.8 + r(4) * 0.3), top = P(0.05 + r(5) * 0.25, 1 + r(6) * 0.3), d = P(0.72 + r(7) * 0.14, 0.66 + r(8) * 0.2), e = P(1, 0.25 + r(9) * 0.15);
+      const mid = P(-0.12 + r(10) * 0.2, 0.52 + r(11) * 0.14), low = P(0.05 + r(12) * 0.2, -0.08);
+      fillPath(c, t5[2], [foot0, a, b2, top, d, e, foot1]); // the front
+      fillPath(c, t5[1], [foot0, a, b2, mid, low]); fillPath(c, t5[0], [foot0, a, [lerp(a[0], mid[0], 0.6), lerp(a[1], mid[1], 0.5)], low]);
+      fillPath(c, t5[3], [b2, top, d, mid]); fillPath(c, t5[4], [top, d, [lerp(mid[0], d[0], 0.65), lerp(mid[1], d[1], 0.5)]]);
+      c.strokeStyle = alpha(t5[0], 0.6); c.lineWidth = Math.max(0.5, s * 0.05); c.beginPath(); c.moveTo(...mid); c.lineTo(lerp(mid[0], e[0], 0.5), lerp(mid[1], e[1], 0.9)); c.lineTo(...P(0.55, -0.02)); c.moveTo(...mid); c.lineTo(...low); c.stroke();
+      if (s > 4) for (let k = 0; k < 7; k++) { c.fillStyle = alpha(t5[k % 2 ? 4 : 0], 0.35); const q = P((hash(k, i) - 0.5) * 1.5, 0.08 + hash(k + 7, i) * 0.5); c.fillRect(q[0], q[1], s * 0.12, s * 0.06); }
     }
     function house(c, x, y, s, i) {
-      const walls = ["#e8dcc4", "#d9c7a6", "#f1ece2", "#cdb89a", "#c9d6d9"], roofs = ["#7a3b2e", "#4d3a2a", "#6b4e3a", "#39485a", "#8a5a2b"];
-      const roof = tint(roofs[Math.floor(hash(i, 2) * roofs.length)]);
-      c.fillStyle = tint(walls[Math.floor(hash(i, 1) * walls.length)]); c.fillRect(x - s, y - s * 1.1, s * 2, s * 1.1);
-      c.fillStyle = roof; c.beginPath(); c.moveTo(x - s * 1.25, y - s * 1.05); c.lineTo(x, y - s * 2); c.lineTo(x + s * 1.25, y - s * 1.05); c.fill();
-      c.fillStyle = sky.night > 0.4 ? "#ffd27a" : tint("#48606e"); c.fillRect(x - s * 0.55, y - s * 0.8, s * 0.4, s * 0.35);
-      c.fillStyle = tint("#5a4030"); c.fillRect(x + s * 0.2, y - s * 0.65, s * 0.4, s * 0.65);
+      const walls = ["#e8dcc4", "#d9c7a6", "#f1ece2", "#cdb89a", "#c9d6d9"], roofs = ["#7a3b2e", "#4d3a2a", "#6b4e3a", "#39485a", "#8a5a2b"], side = lightX < 0 ? -1 : 1;
+      const wall = ramp(tint(walls[Math.floor(hash(i, 1) * walls.length)])), roof = ramp(tint(roofs[Math.floor(hash(i, 2) * roofs.length)])), wood = ramp(tint("#5a4030")), stone = ramp(tint("#8d877c")), lit = sky.night > 0.4;
+      const face = c.createLinearGradient(x - s * side, 0, x + s * side, 0); face.addColorStop(0, wall[1]); face.addColorStop(0.55, wall[2]); face.addColorStop(1, wall[3]);
+      c.fillStyle = stone[2]; c.fillRect(x + s * 0.5, y - s * 2.15, s * 0.32, s * 0.9); c.fillStyle = stone[1]; c.fillRect(x + s * 0.46, y - s * 2.2, s * 0.4, s * 0.12); // chimney
+      c.fillStyle = face; c.fillRect(x - s, y - s * 1.12, s * 2, s * 1.12);
+      c.fillStyle = stone[1]; for (let k = 0; k < 7; k++) c.fillRect(x - s + k * s * 0.29, y - s * (0.13 + (k % 2) * 0.04), s * 0.26, s * 0.18); // footing
+      c.fillStyle = alpha("#0c1230", 0.3); c.fillRect(x - s, y - s * 1.12, s * 2, s * 0.17); // the eaves' shadow
+      fillPath(c, roof[1], [[x - s * 1.24, y - s * 1.02], [x - s * 0.72, y - s * 1.9], [x + s * 0.72, y - s * 1.9], [x + s * 1.24, y - s * 1.02]]);
+      for (let r = 0; r < 5; r++) { // rows of tiles
+        const v = r / 5, yy = y - s * lerp(1.9, 1.02, v), hw = s * lerp(0.72, 1.24, v), n = 9;
+        for (let k = 0; k < n; k++) { c.fillStyle = roof[clamp(2 + (hash(k + r * 11, i) < 0.35 ? 1 : 0) - (hash(k + r * 13, i + 1) < 0.25 ? 1 : 0) + (side * (k / n - 0.5) > 0.2 ? 1 : 0), 0, 4)]; c.fillRect(x - hw + k * hw * 2 / n + (r % 2) * 0.5, yy, hw * 2 / n - 0.35, s * 0.155); }
+      }
+      c.fillStyle = roof[0]; c.fillRect(x - s * 0.74, y - s * 1.95, s * 1.48, s * 0.09); c.fillRect(x - s * 1.24, y - s * 1.04, s * 2.48, s * 0.06);
+      const pane = wx => { c.fillStyle = wood[3]; c.fillRect(wx - s * 0.23, y - s * 0.86, s * 0.46, s * 0.44); c.fillStyle = lit ? "#ffd27a" : ramp(tint("#48606e"))[1]; c.fillRect(wx - s * 0.17, y - s * 0.8, s * 0.34, s * 0.32); c.fillStyle = wood[2]; c.fillRect(wx - s * 0.025, y - s * 0.8, s * 0.05, s * 0.32); c.fillRect(wx - s * 0.17, y - s * 0.66, s * 0.34, s * 0.05); };
+      pane(x - s * 0.5); if (s > 8) pane(x + s * 0.72);
+      c.fillStyle = wood[1]; c.fillRect(x + s * 0.06, y - s * 0.72, s * 0.4, s * 0.72); c.fillStyle = wood[3]; c.fillRect(x + s * 0.1, y - s * 0.68, s * 0.14, s * 0.66); c.fillRect(x + s * 0.27, y - s * 0.68, s * 0.14, s * 0.66);
     }
     function reeds(c, x, y, h, col, i) {
-      c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath();
-      for (let k = 0; k < 4; k++) { const dx = (k - 1.5) * 2.5; c.moveTo(x + dx, y); c.lineTo(x + dx + (hash(k, i) - 0.5) * 4, y - h * (0.7 + hash(k + 2, i) * 0.4)); }
-      c.stroke();
-      c.fillStyle = tint("#5a3a22");
-      for (let k = 0; k < 2; k++) { const dx = (k - 0.5) * 5; c.fillRect(x + dx - 1.4, y - h * (0.85 + hash(k, i) * 0.2), 2.8, 6); }
+      blades(c, x, y, col, 4, h * 0.85, i);
+      const brown = ramp(tint("#5a3a22")), stem = ramp(col);
+      for (let k = 0; k < 3; k++) {
+        const dx = (k - 1) * 3.4, lean = (hash(k, i) - 0.5) * 4, top = y - h * (0.85 + hash(k + 2, i) * 0.3);
+        c.strokeStyle = stem[3]; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x + dx, y); c.quadraticCurveTo(x + dx, y - h * 0.5, x + dx + lean, top - 3); c.stroke();
+        c.lineCap = "round"; c.strokeStyle = brown[1]; c.lineWidth = 2.6; c.beginPath(); line(c, x + dx + lean * 0.94, top + 5, x + dx + lean, top); c.stroke(); c.strokeStyle = brown[3]; c.lineWidth = 0.8; c.beginPath(); line(c, x + dx + lean * 0.94 + lightX * 0.6, top + 5, x + dx + lean + lightX * 0.6, top); c.stroke(); c.lineCap = "butt";
+      }
     }
     function cactus(c, x, y, h, col) {
-      c.fillStyle = col; c.beginPath(); c.roundRect(x - 2.5, y - h, 5, h, 2.5); c.fill();
-      c.beginPath(); c.roundRect(x - 8, y - h * 0.65, 3.5, h * 0.35, 2); c.fill(); c.fillRect(x - 8, y - h * 0.35, 6, 3);
-      c.beginPath(); c.roundRect(x + 4.5, y - h * 0.8, 3.5, h * 0.3, 2); c.fill(); c.fillRect(x + 2, y - h * 0.52, 6, 3);
+      const t5 = ramp(col), arm = (pts, w) => { // a ribbed column: strokes from the shade to the light
+        c.lineCap = c.lineJoin = "round";
+        [[0, w, t5[0]], [0.1, w * 0.78, t5[1]], [0.18, w * 0.5, t5[2]], [0.28, w * 0.2, t5[4]]].forEach(([off, wide, fill]) => { c.strokeStyle = fill; c.lineWidth = wide; c.beginPath(); pts.forEach(([px, py], k) => (k ? c.lineTo(px + off * w * Math.sign(lightX), py) : c.moveTo(px + off * w * Math.sign(lightX), py))); c.stroke(); });
+        c.lineCap = "butt"; c.lineJoin = "miter";
+      };
+      arm([[x - 0.5, y - h * 0.38], [x - 6.5, y - h * 0.4], [x - 7, y - h * 0.68]], 3.6); arm([[x + 0.5, y - h * 0.5], [x + 6, y - h * 0.52], [x + 6.5, y - h * 0.8]], 3.4); arm([[x, y], [x, y - h + 2]], 5.6);
+      if (hash(Math.round(h * 9), 3) < 0.4) flower(c, x, y - h, 1.8, tint("#e86a9a"));
+      c.fillStyle = alpha(tint("#fff6d8"), 0.6); for (let k = 0; k < h / 3; k++) c.fillRect(x - 1.8 + (k % 3) * 1.6, y - 2 - k * 2.9, 0.6, 0.6);
     }
     function steam(c, x, y, s, i) {
-      c.fillStyle = alpha("#f0f0f0", 0.35 * (1 - sky.night * 0.5));
-      for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(x + (hash(k, i) - 0.3) * s, y - s * (0.6 + k * 0.7), s * (0.4 + k * 0.15), 0, 7); c.fill(); }
+      glows(() => { for (let k = 0; k < 6; k++) { const px = x + (hash(k, i) - 0.3) * s * (0.5 + k * 0.16), py = y - s * (0.4 + k * 0.6), r = s * (0.5 + k * 0.2), g = c.createRadialGradient(px, py, 0, px, py, r), a = 0.42 * (1 - sky.night * 0.5) * (1 - k / 8); g.addColorStop(0, alpha("#f4f6f6", a)); g.addColorStop(1, alpha("#f4f6f6", 0)); c.fillStyle = g; c.fillRect(px - r, py - r, r * 2, r * 2); } });
     }
     function palm(c, x, y, h, i, lean) {
-      const tx = x + lean * h * 0.35, ty = y - h;
-      c.strokeStyle = tint("#7a5a3a"); c.lineWidth = Math.max(2, h * 0.06); c.beginPath();
-      c.moveTo(x, y); c.quadraticCurveTo(x + lean * h * 0.05, y - h * 0.6, tx, ty); c.stroke();
-      c.strokeStyle = tint("#5e4429"); c.lineWidth = 0.8; c.beginPath();
-      for (let k = 1; k < 7; k++) { const q = k / 7, px = lerp(x, tx, q * q), py = lerp(y, ty, q); c.moveTo(px - 2, py); c.lineTo(px + 2, py - 1); }
-      c.stroke();
-      const leaf = tint(winter ? "#4f7a46" : "#3f8a3a");
-      c.strokeStyle = leaf; c.lineCap = "round";
-      for (let k = 0; k < 7; k++) {
-        const a = -Math.PI / 2 + (k - 3) * 0.5 + (hash(k, i) - 0.5) * 0.3, len = h * (0.38 + hash(k + 4, i) * 0.12);
-        const ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len * 0.6 + len * 0.35;
-        c.lineWidth = Math.max(1.6, h * 0.05); c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo(tx + Math.cos(a) * len * 0.6, ty + Math.sin(a) * len * 0.7, ex, ey); c.stroke();
+      const tx = x + lean * h * 0.35, ty = y - h, bark = ramp(tint("#8a6a48")), leaf = ramp(tint(winter ? "#4f7a46" : "#3f8a3a")), w = Math.max(2, h * 0.065);
+      const at = q => [lerp(lerp(x, x + lean * h * 0.05, q), lerp(x + lean * h * 0.05, tx, q), q), lerp(lerp(y, y - h * 0.6, q), lerp(y - h * 0.6, ty, q), q)];
+      for (let k = 0; k < 14; k++) { const [px, py] = at(k / 14), [qx, qy] = at((k + 1.15) / 14), ww = w * (1.25 - k * 0.04); limb(c, px, py, qx, qy, ww, ww * 0.86, tint("#8a6a48"), 1.12); c.strokeStyle = bark[0]; c.lineWidth = 0.5; c.beginPath(); line(c, px - ww * 0.55, py, px + ww * 0.55, py - 0.6); c.stroke(); }
+      for (let k = 0; k < 9; k++) { // the fronds behind first; leaflets hang from each rib
+        const o = [0, 8, 1, 7, 2, 6, 3, 5, 4][k], a = -Math.PI / 2 + (o - 4) * 0.42 + (hash(o, i) - 0.5) * 0.25, len = h * (0.4 + hash(o + 4, i) * 0.12), mx = tx + Math.cos(a) * len * 0.6, my = ty + Math.sin(a) * len * 0.8, ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len * 0.5 + len * 0.42;
+        const tone = toneOf(Math.cos(a) * lightX * 0.8 - Math.sin(a) * 0.5 - 0.1);
+        c.strokeStyle = leaf[Math.max(0, tone - 1)]; c.lineWidth = Math.max(0.9, h * 0.022); c.beginPath();
+        for (let q = 1; q <= 9; q++) { const v = q / 9, px = lerp(lerp(tx, mx, v), lerp(mx, ex, v), v), py = lerp(lerp(ty, my, v), lerp(my, ey, v), v), hang = len * 0.26 * (1 - v * 0.55); line(c, px, py, px + Math.cos(a) * hang * 0.6 - hang * 0.12, py + hang); line(c, px, py, px + Math.cos(a) * hang * 0.75 + hang * 0.14, py + hang * 0.72); }
+        c.stroke(); c.strokeStyle = leaf[Math.min(4, tone + 1)]; c.lineWidth = Math.max(1, h * 0.026); c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo(mx, my, ex, ey); c.stroke();
       }
-      c.lineCap = "butt";
-      c.fillStyle = tint("#5a3f22"); for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(tx - 2 + k * 2, ty + 3, 1.8, 0, 7); c.fill(); }
+      const nut = ramp(tint("#5a3f22")); for (let k = 0; k < 3; k++) { c.fillStyle = nut[1 + k]; c.beginPath(); c.arc(tx - 2 + k * 2, ty + 3 + (k % 2), h * 0.032 + 0.4, 0, 7); c.fill(); }
     }
     function acacia(c, x, y, h, col, i) {
-      c.strokeStyle = tint("#4a3423"); c.lineWidth = 2.2; c.beginPath();
-      c.moveTo(x, y); c.lineTo(x, y - h * 0.45); c.lineTo(x - h * 0.25, y - h * 0.82); c.moveTo(x, y - h * 0.45); c.lineTo(x + h * 0.3, y - h * 0.8); c.stroke();
-      c.fillStyle = col; c.beginPath(); c.ellipse(x + h * 0.02, y - h * 0.86, h * 0.55, h * 0.13, 0, 0, 7); c.fill();
-      c.fillStyle = shade(col, -0.18); c.beginPath(); c.ellipse(x + h * 0.05, y - h * 0.8, h * 0.48, h * 0.07, 0, 0, Math.PI); c.fill();
-      c.fillStyle = shade(col, 0.08); c.beginPath(); c.ellipse(x - h * 0.2 + hash(i, 3) * h * 0.2, y - h * 0.95, h * 0.22, h * 0.07, 0, 0, 7); c.fill();
+      const wood = tint("#5a4230"), tip = [[-0.36, 0.8], [-0.1, 0.84], [0.16, 0.85], [0.4, 0.79]];
+      limb(c, x, y, x + h * 0.02, y - h * 0.44, h * 0.075, h * 0.05, wood);
+      for (const [dx, hy] of tip) limb(c, x + h * 0.02, y - h * 0.42, x + dx * h, y - h * hy, h * 0.042, h * 0.016, wood, 1);
+      foliage(c, [[x - h * 0.34, y - h * 0.84, h * 0.2, 0.36], [x + h * 0.38, y - h * 0.83, h * 0.2, 0.34], [x + h * 0.08, y - h * 0.86, h * 0.26, 0.34], [x - h * 0.12, y - h * 0.94, h * 0.24, 0.36], [x + h * 0.2, y - h * 0.95, h * 0.2, 0.36]], col, i, { leaf: 1.6, dens: 1.5 });
     }
     function fern(c, x, y, h, col, i) {
-      c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath();
-      for (let k = 0; k < 6; k++) {
-        const a = Math.PI + 0.25 + k * 0.53 + (hash(k, i) - 0.5) * 0.2, len = h * (0.7 + hash(k + 2, i) * 0.4);
-        c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * len * 0.5, y - len * 0.9, x + Math.cos(a) * len, y - len * 0.45 + Math.abs(Math.cos(a)) * len * 0.2);
-      }
-      c.stroke();
-    }
-    function bigTree(c, x, y, h, canopy, i) {
-      c.fillStyle = tint("#3e2d20"); c.beginPath(); c.moveTo(x - 6, y); c.quadraticCurveTo(x - 2, y - h * 0.2, x - 2, y - h * 0.62);
-      c.lineTo(x + 2, y - h * 0.62); c.quadraticCurveTo(x + 2, y - h * 0.2, x + 6, y); c.fill();
-      for (let k = 0; k < 9; k++) {
-        c.fillStyle = k < 4 ? shade(canopy, -0.15) : canopy;
-        c.beginPath(); c.arc(x + (hash(k, i) - 0.5) * h * 0.7, y - h * (0.62 + hash(k + 9, i) * 0.32), h * (0.13 + hash(k + 3, i) * 0.08), 0, 7); c.fill();
-      }
-      c.strokeStyle = shade(canopy, -0.3); c.lineWidth = 1; c.beginPath(); // lianas
-      for (let k = 0; k < 2; k++) { const lx = x + (hash(k, i + 5) - 0.5) * h * 0.5; c.moveTo(lx, y - h * 0.6); c.quadraticCurveTo(lx + 4, y - h * 0.35, lx - 1, y - h * 0.15); }
-      c.stroke();
-    }
-    function hoodoo(c, x, y, h, i) {
-      const col = tint("#b8673e"), band = tint("#d38b5c");
-      c.fillStyle = col; c.beginPath(); c.moveTo(x - h * 0.16, y);
-      for (let k = 1; k <= 4; k++) { const yy = y - h * k / 4.4, ww = h * (0.1 + 0.05 * Math.sin(k * 2.1 + i)); c.lineTo(x - ww, yy); }
-      c.lineTo(x + h * 0.08, y - h * 0.92);
-      for (let k = 4; k >= 1; k--) { const yy = y - h * k / 4.4, ww = h * (0.1 + 0.05 * Math.cos(k * 1.7 + i)); c.lineTo(x + ww, yy); }
-      c.lineTo(x + h * 0.16, y); c.fill();
-      c.fillStyle = band; for (let k = 1; k < 4; k++) c.fillRect(x - h * 0.1, y - h * k / 4.4, h * 0.2, 1.4);
-      c.fillStyle = tint("#6b4a3a"); c.beginPath(); c.ellipse(x, y - h * 0.94, h * 0.17, h * 0.06, 0, 0, 7); c.fill(); // cap rock
-    }
-    function serac(c, x, y, s, i) {
-      c.fillStyle = tint("#d9eef8"); c.beginPath();
-      c.moveTo(x - s, y); c.lineTo(x - s * 0.8, y - s * (1.1 + hash(i, 2))); c.lineTo(x + s * 0.1, y - s * (1.6 + hash(i, 3))); c.lineTo(x + s * 0.9, y - s * 0.9); c.lineTo(x + s, y); c.fill();
-      c.fillStyle = alpha(tint("#7fb6d6"), 0.7); c.beginPath(); c.moveTo(x + s * 0.1, y - s * (1.6 + hash(i, 3))); c.lineTo(x + s * 0.9, y - s * 0.9); c.lineTo(x + s, y); c.lineTo(x + s * 0.2, y); c.fill();
-      c.fillStyle = alpha("#ffffff", 0.6); c.fillRect(x - s * 0.6, y - s * 1.0, s * 0.15, s * 0.6);
-    }
-    function heather(c, x, y, s, col, i) {
-      bush(c, x, y, s, shade(col, -0.35));
-      c.fillStyle = col;
-      for (let k = 0; k < 9; k++) { c.beginPath(); c.arc(x + (hash(k, i) - 0.5) * s * 1.8, y - s * (0.2 + hash(k + 3, i) * 0.55), 1.3, 0, 7); c.fill(); }
-    }
-    function stalks(c, x, y, h, i) {
-      const n = 3 + Math.floor(hash(i, 4) * 3);
-      for (let k = 0; k < n; k++) {
-        const bx = x + (k - n / 2) * 4.5, hh = h * (0.7 + hash(k, i) * 0.4), lean = (hash(k + 3, i) - 0.5) * 6;
-        c.strokeStyle = tint(k % 2 ? "#8db04a" : "#77a03c"); c.lineWidth = 2.6; c.beginPath(); c.moveTo(bx, y); c.lineTo(bx + lean, y - hh); c.stroke();
-        c.fillStyle = tint("#5e7f2c"); for (let q = 1; q < 6; q++) c.fillRect(bx + lean * q / 6 - 1.6, y - hh * q / 6, 3.2, 1.1);
-        c.strokeStyle = tint(winter ? "#7d9a6a" : "#5f9a34"); c.lineWidth = 1.6; c.beginPath();
-        for (let q = 0; q < 3; q++) { const ly = y - hh * (0.6 + q * 0.14), lx = bx + lean * (0.6 + q * 0.14); const d = (q + k) % 2 ? 1 : -1; c.moveTo(lx, ly); c.quadraticCurveTo(lx + d * 6, ly - 4, lx + d * 11, ly + 1); }
+      const t5 = ramp(col);
+      for (let k = 0; k < 8; k++) { // the outer fronds behind, leaflets along each
+        const o = [0, 7, 1, 6, 2, 5, 3, 4][k], a = Math.PI + 0.2 + o * 0.39 + (hash(o, i) - 0.5) * 0.2, len = h * (0.8 + hash(o + 2, i) * 0.4), mx = x + Math.cos(a) * len * 0.45, my = y - len * 0.85, ex = x + Math.cos(a) * len, ey = y - len * 0.5 + Math.abs(Math.cos(a)) * len * 0.25;
+        const tone = toneOf(Math.cos(a) * lightX * 0.6 + (k / 8 - 0.5) * 1.2);
+        c.strokeStyle = t5[tone]; c.lineWidth = 0.9; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(mx, my, ex, ey);
+        for (let q = 2; q <= 8; q++) { const v = q / 8.6, px = lerp(lerp(x, mx, v), lerp(mx, ex, v), v), py = lerp(lerp(y, my, v), lerp(my, ey, v), v), l = h * 0.24 * (1.15 - v); line(c, px, py, px + Math.cos(a) * l - l * 0.3, py + l * 0.8); line(c, px, py, px + Math.cos(a) * l * 0.9 + l * 0.3, py - l * 0.55); }
         c.stroke();
       }
     }
-    function blossom(c, x, y, h, i) {
-      const petals = spring || (!autumn && !winter && hash(i, 8) < 0.25)
-        ? ["#f6c6d4", "#f0b0c4", "#fbe0e8"] : autumn ? ["#d9774a", "#c95a3a", "#e3a04a"] : winter ? null : ["#6f9a48", "#5e8a3c", "#7aa850"];
-      c.strokeStyle = tint("#3a2a24"); c.lineWidth = 3; c.lineCap = "round"; c.beginPath();
-      c.moveTo(x, y); c.quadraticCurveTo(x - 4, y - h * 0.3, x + 2, y - h * 0.5);
-      c.moveTo(x + 1, y - h * 0.45); c.quadraticCurveTo(x - h * 0.2, y - h * 0.6, x - h * 0.3, y - h * 0.7);
-      c.moveTo(x + 1, y - h * 0.48); c.quadraticCurveTo(x + h * 0.2, y - h * 0.62, x + h * 0.32, y - h * 0.66); c.stroke(); c.lineCap = "butt";
-      if (!petals) return;
-      for (let k = 0; k < 11; k++) {
-        c.fillStyle = tint(petals[k % 3]);
-        c.beginPath(); c.arc(x + (hash(k, i) - 0.5) * h * 0.9, y - h * (0.6 + hash(k + 9, i) * 0.32), h * (0.1 + hash(k + 3, i) * 0.06), 0, 7); c.fill();
+    function bigTree(c, x, y, h, canopy, i) {
+      const wood = tint("#4a3626");
+      for (const d of [-1, 1]) limb(c, x + d * h * 0.06, y + 1, x + d * h * 0.01, y - h * 0.24, h * 0.07, h * 0.03, wood, 1.6); // buttress roots
+      limb(c, x, y, x, y - h * 0.64, h * 0.1, h * 0.055, wood, 1.4);
+      for (const d of [-1, 1]) limb(c, x, y - h * 0.42, x + d * h * 0.24, y - h * 0.66, h * 0.045, h * 0.02, wood, 1);
+      const masses = [[x, y - h * 0.78, h * 0.19]];
+      for (let k = 0; k < 9; k++) masses.push([x + (k / 8 - 0.5) * h * 0.72 + (hash(k, i) - 0.5) * h * 0.1, y - h * (0.62 + hash(k + 9, i) * 0.14 + Math.sin(k / 8 * Math.PI) * 0.18), h * (0.11 + hash(k + 3, i) * 0.06)]);
+      foliage(c, masses, canopy, i, { leaf: 2.1 });
+      const t5 = ramp(canopy); c.strokeStyle = t5[1]; c.lineWidth = 0.9; c.beginPath(); const at = []; // lianas
+      for (let k = 0; k < 3; k++) { const lx = x + (hash(k, i + 5) - 0.5) * h * 0.55, ly = y - h * (0.18 + hash(k, i + 6) * 0.16); c.moveTo(lx, y - h * 0.58); c.quadraticCurveTo(lx + 4, y - h * 0.38, lx - 1, ly); for (let q = 0; q < 5; q++) at.push([lx + 1.5 - Math.abs(q - 2) * 0.6, lerp(y - h * 0.5, ly, q / 4)]); }
+      c.stroke(); c.fillStyle = t5[3]; c.beginPath(); at.forEach(([lx, ly], k) => leafAt(c, lx, ly, 1.5, 1 + (k % 2))); c.fill();
+    }
+    function hoodoo(c, x, y, h, i) {
+      const rock = ramp(tint("#b8673e")), pale = ramp(tint("#dd9c6a")), cap = ramp(tint("#7a5542")), side = lightX < 0 ? -1 : 1, wide = v => h * (0.17 - v * 0.09 + 0.035 * Math.sin(v * 11 + i) + (hash(Math.round(v * 9), i) - 0.5) * 0.03);
+      for (let k = 0; k < 14; k++) { // layer on layer of soft and hard stone
+        const v = k / 14, ww = wide(v), yy = y - h * 0.92 * v, t5 = hash(k, i + 3) < 0.38 ? pale : rock, hh = h * 0.92 / 14 + 0.5;
+        c.fillStyle = t5[1]; c.fillRect(x - ww, yy - hh, ww * 2, hh); c.fillStyle = t5[2]; c.fillRect(side > 0 ? x - ww * 0.35 : x - ww, yy - hh, ww * 1.35, hh); c.fillStyle = t5[4]; c.fillRect(side > 0 ? x + ww * 0.42 : x - ww * 0.82, yy - hh, ww * 0.4, hh);
       }
-      if (petals[0] === "#f6c6d4") { c.fillStyle = tint("#f6c6d4"); for (let k = 0; k < 5; k++) c.fillRect(x + (hash(k, i + 7) - 0.5) * h * 1.2, y - 1 - hash(k, i + 3) * 2, 2, 1.2); }
+      boulder(c, x, y - h * 0.9, h * 0.15, cap[2], i);
+    }
+    function serac(c, x, y, s, i) {
+      const ice = ramp(tint("#cfe8f5")), deep = ramp(tint("#7fb6d6")), side = lightX < 0 ? -1 : 1, P = (u, v) => [x + u * side * s, y - v * s], h1 = 1.1 + hash(i, 2), h2 = 1.6 + hash(i, 3), mid = P(0.02, h2 * 0.55);
+      fillPath(c, ice[2], [P(-1, -0.05), P(-0.82, h1), P(0.1, h2), P(0.88, 0.95), P(1, -0.05)]);
+      fillPath(c, deep[2], [P(-1, -0.05), P(-0.82, h1), mid, P(-0.1, -0.05)]); fillPath(c, deep[3], [P(-0.82, h1), P(0.1, h2), mid]);
+      fillPath(c, ice[4], [P(0.1, h2), P(0.88, 0.95), P(0.5, 0.7), mid]);
+      c.strokeStyle = alpha(deep[1], 0.55); c.lineWidth = 0.7; c.beginPath(); for (let k = 0; k < 4; k++) line(c, ...P(-0.7 + k * 0.42, 0.1 + hash(k, i) * 0.4), ...P(-0.6 + k * 0.42, 0.5 + hash(k + 4, i) * 0.6)); c.stroke();
+      c.fillStyle = tint("#ffffff"); c.beginPath(); c.ellipse(x, y, s * 1.2, s * 0.2, 0, Math.PI, 0); c.fill();
+    }
+    function heather(c, x, y, s, col, i) {
+      foliage(c, [[x - s * 0.5, y - s * 0.3, s * 0.42], [x + s * 0.5, y - s * 0.3, s * 0.42], [x, y - s * 0.48, s * 0.5]], mix(col, "#46543a", 0.6), i, { leaf: 1.2, hang: true, dots: [ramp(col)[1], col, ramp(col)[4]], many: Math.round(s * 1.3), dot: 0.85 });
+    }
+    function stalks(c, x, y, h, i) {
+      const n = 4 + Math.floor(hash(i, 4) * 3), leaf = ramp(tint(winter ? "#7d9a6a" : "#5f9a34"));
+      for (let k = 0; k < n; k++) {
+        const bx = x + (k - n / 2) * 4 + hash(k, i + 2) * 2, hh = h * (0.7 + hash(k, i) * 0.4), lean = (hash(k + 3, i) - 0.5) * 8, cane = tint(k % 2 ? "#93b64e" : "#77a03c"), t5 = ramp(cane), sets = [[], [], []];
+        for (let q = 0; q < 8; q++) { const v = q / 8, v2 = (q + 1) / 8, w = 2.9 - q * 0.15; limb(c, bx + lean * v * v, y - hh * v, bx + lean * v2 * v2, y - hh * v2, w, w * 0.92, cane, 1.06); c.fillStyle = t5[0]; c.fillRect(bx + lean * v2 * v2 - w * 0.6, y - hh * v2, w * 1.2, 0.6); }
+        for (let q = 0; q < 9; q++) { const v = 0.5 + q * 0.06, lx = bx + lean * v * v, ly = y - hh * v, d = (q + k) % 2 ? 1 : -1, r = 3.4 + hash(q, i + k) * 2.4; sets[(q + k) % 3].push([lx + d * r * 0.95, ly + r * 0.25, r, d > 0 ? 0.35 + hash(q + 5, i) * 0.4 : 2.8 - hash(q + 5, i) * 0.4]); }
+        sets.forEach((list, q) => { c.fillStyle = leaf[q + 1]; c.beginPath(); for (const [lx, ly, r, a] of list) { const dx = Math.cos(a) * r, dy = Math.sin(a) * r; c.moveTo(lx - dx, ly - dy); c.quadraticCurveTo(lx + dy * 0.35, ly - dx * 0.35, lx + dx, ly + dy); c.quadraticCurveTo(lx - dy * 0.35, ly + dx * 0.35, lx - dx, ly - dy); } c.fill(); });
+      }
+    }
+    function blossom(c, x, y, h, i) {
+      const bloom = spring || (!autumn && !winter && hash(i, 8) < 0.25), crown = bloom ? "#f2b6c8" : autumn ? ["#d9774a", "#c95a3a", "#d8944a"][i % 3] : winter ? null : ["#6f9a48", "#5e8a3c", "#7aa850"][i % 3], wood = tint("#4a342c");
+      if (!crown) { bareTree(c, x, y, h * 0.9, i, wood); return; }
+      limb(c, x, y, x - 1, y - h * 0.3, h * 0.09, h * 0.06, wood); limb(c, x - 1, y - h * 0.28, x + 2, y - h * 0.56, h * 0.06, h * 0.035, wood, 1);
+      limb(c, x, y - h * 0.4, x - h * 0.3, y - h * 0.66, h * 0.045, h * 0.018, wood, 1); limb(c, x + 1, y - h * 0.44, x + h * 0.32, y - h * 0.64, h * 0.045, h * 0.018, wood, 1);
+      const masses = [[x, y - h * 0.78, h * 0.18]]; for (let k = 0; k < 8; k++) masses.push([x + (k / 7 - 0.5) * h * 0.8, y - h * (0.6 + Math.sin(k / 7 * Math.PI) * 0.18 + (hash(k + 9, i) - 0.5) * 0.1), h * (0.1 + hash(k + 3, i) * 0.05)]);
+      foliage(c, masses, tint(crown), i, bloom ? { leaf: 1.7, dots: [tint("#fff2f6"), tint("#e88aa8")], many: 4, dot: 0.8 } : {});
+      if (bloom) { c.fillStyle = tint("#f6c6d4"); for (let k = 0; k < 9; k++) c.fillRect(x + (hash(k, i + 7) - 0.5) * h * 1.2, y - 1 - hash(k, i + 3) * 2, 1.8, 1); }
     }
     function lantern(c, x, y, s) {
       const st = tint("#8d8a80");
@@ -3248,46 +3422,40 @@ html.reduce-motion .stamp { transform: none; }
       c.fillStyle = sky.night > 0.3 ? alpha("#ffcf6a", 0.9) : st; c.fillRect(x - s * 0.4, y - s * 1.75, s * 0.8, s * 0.45);
       c.fillStyle = st; c.beginPath(); c.moveTo(x - s * 0.8, y - s * 1.75); c.lineTo(x, y - s * 2.2); c.lineTo(x + s * 0.8, y - s * 1.75); c.fill();
     }
-    function deadTree(c, x, y, h, i) {
-      c.strokeStyle = tint("#4a4038"); c.lineCap = "round";
-      const branch = (bx, by, a, len, w, d) => {
-        if (d > 3 || len < 3) return;
-        const ex = bx + Math.cos(a) * len, ey = by + Math.sin(a) * len;
-        c.lineWidth = w; c.beginPath(); c.moveTo(bx, by); c.lineTo(ex, ey); c.stroke();
-        branch(ex, ey, a - 0.5 - hash(d, i) * 0.3, len * 0.62, w * 0.6, d + 1);
-        if (hash(d + 5, i) < 0.75) branch(ex, ey, a + 0.45 + hash(d + 2, i) * 0.3, len * 0.55, w * 0.6, d + 1);
-      };
-      branch(x, y, -Math.PI / 2 + (hash(i, 9) - 0.5) * 0.3, h * 0.45, 3, 0);
-      c.lineCap = "butt";
-    }
+    function deadTree(c, x, y, h, i) { bareTree(c, x, y, h, i, tint("#5a4e44")); }
     function barrel(c, x, y, s, i) {
       const tipped = hash(i, 4) < 0.4;
       c.fillStyle = tint(["#7a4a2a", "#6a5a3a", "#8a3a22"][Math.floor(hash(i, 5) * 3)]);
       if (tipped) { c.beginPath(); c.roundRect(x - s, y - s * 0.9, s * 2, s * 0.9, 2); c.fill(); }
       else { c.beginPath(); c.roundRect(x - s * 0.5, y - s * 1.3, s, s * 1.3, 2); c.fill(); c.fillStyle = alpha("#000000", 0.25); c.fillRect(x - s * 0.5, y - s * 0.95, s, 1.2); c.fillRect(x - s * 0.5, y - s * 0.4, s, 1.2); }
     }
+    function halo(c, x, y, r, col, a) { glows(() => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, alpha(col, a)); g.addColorStop(1, alpha(col, 0)); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }); }
     function mushroom(c, x, y, s, i) {
-      const caps = ["#c94a6a", "#7a5ac9", "#3fb8c9", "#e8a23a"], cap = caps[Math.floor(hash(i, 6) * caps.length)];
-      const glow = 0.25 + sky.night * 0.6;
-      const g = c.createRadialGradient(x, y - s * 1.2, 1, x, y - s * 1.2, s * 3);
-      g.addColorStop(0, alpha(cap, glow * 0.6)); g.addColorStop(1, alpha(cap, 0));
-      c.fillStyle = g; c.fillRect(x - s * 3, y - s * 4.2, s * 6, s * 6);
-      c.fillStyle = tint("#e8e0d0"); c.fillRect(x - s * 0.18, y - s, s * 0.36, s);
-      c.fillStyle = mix(tint(cap), cap, sky.night * 0.8); c.beginPath(); c.ellipse(x, y - s, s * 0.8, s * 0.55, 0, Math.PI, 0); c.fill();
-      c.fillStyle = alpha("#ffffff", 0.75); for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(x + (k - 1) * s * 0.35, y - s * (1.2 + (k % 2) * 0.15), s * 0.09, 0, 7); c.fill(); }
+      const caps = ["#c94a6a", "#7a5ac9", "#3fb8c9", "#e8a23a"], cap = caps[Math.floor(hash(i, 6) * caps.length)], lean = (hash(i, 7) - 0.5) * s * 0.4;
+      const one = (mx, my, r, bend) => {
+        const top = my - r * 1.15, t5 = ramp(mix(tint(cap), cap, sky.night * 0.8)), stem = tint("#e8e0d0");
+        limb(c, mx, my, mx + bend, top + r * 0.1, r * 0.42, r * 0.3, stem, 1.35);
+        c.fillStyle = ramp(stem)[1]; c.beginPath(); c.ellipse(mx + bend, top, r * 0.82, r * 0.2, 0, 0, 7); c.fill(); // gills
+        c.strokeStyle = ramp(stem)[0]; c.lineWidth = 0.4; c.beginPath(); for (let k = -3; k <= 3; k++) line(c, mx + bend + k * r * 0.1, top - r * 0.04, mx + bend + k * r * 0.22, top + r * 0.13); c.stroke();
+        const g = c.createRadialGradient(mx + bend + lightX * r * 0.35, top - r * 0.5, r * 0.05, mx + bend, top, r * 1.05); g.addColorStop(0, t5[4]); g.addColorStop(0.45, t5[2]); g.addColorStop(1, t5[1]);
+        c.fillStyle = g; c.beginPath(); c.moveTo(mx + bend - r * 0.9, top + r * 0.02); c.bezierCurveTo(mx + bend - r * 0.85, top - r * 0.75, mx + bend - r * 0.35, top - r * 0.86, mx + bend, top - r * 0.86); c.bezierCurveTo(mx + bend + r * 0.35, top - r * 0.86, mx + bend + r * 0.85, top - r * 0.75, mx + bend + r * 0.9, top + r * 0.02); c.quadraticCurveTo(mx + bend, top - r * 0.2, mx + bend - r * 0.9, top + r * 0.02); c.fill();
+        c.fillStyle = alpha("#ffffff", 0.85); for (const [u, v, w] of [[-0.5, 0.32, 0.09], [-0.12, 0.6, 0.12], [0.3, 0.42, 0.1], [0.62, 0.2, 0.07], [0.08, 0.28, 0.07]]) { c.beginPath(); c.ellipse(mx + bend + u * r, top - v * r, w * r, w * r * 0.72, 0, 0, 7); c.fill(); }
+        halo(c, mx + bend, top - r * 0.3, r * 2.6, cap, 0.1 + sky.night * 0.4);
+      };
+      one(x + s * 0.75, y + 0.5, s * 0.5, -lean * 0.5); one(x, y, s, lean);
     }
     function crystal(c, x, y, s, i) {
-      const col = ["#8fe3f0", "#c39af2", "#9af2c3"][Math.floor(hash(i, 2) * 3)];
-      const g = c.createRadialGradient(x, y - s, 1, x, y - s, s * 2.6);
-      g.addColorStop(0, alpha(col, 0.2 + sky.night * 0.45)); g.addColorStop(1, alpha(col, 0));
-      c.fillStyle = g; c.fillRect(x - s * 2.6, y - s * 3.6, s * 5.2, s * 5.2);
-      for (let k = 0; k < 3; k++) {
-        const a = (k - 1) * 0.35, hh = s * (1.4 + hash(k, i) * 1.2), bx = x + (k - 1) * s * 0.45;
-        c.fillStyle = mix(tint(col), col, 0.5 + sky.night * 0.4);
-        c.beginPath(); c.moveTo(bx - s * 0.22, y); c.lineTo(bx - s * 0.22 + Math.sin(a) * hh, y - hh); c.lineTo(bx + Math.sin(a) * hh, y - hh - s * 0.35);
-        c.lineTo(bx + s * 0.22 + Math.sin(a) * hh, y - hh); c.lineTo(bx + s * 0.22, y); c.fill();
-        c.fillStyle = alpha("#ffffff", 0.45); c.fillRect(bx - s * 0.12 + Math.sin(a) * hh * 0.5, y - hh * 0.8, 1.2, hh * 0.5);
+      const col = ["#7fdcf0", "#b88af0", "#84ecb8"][Math.floor(hash(i, 2) * 3)], t5 = ramp(mix(tint(col), col, 0.5 + sky.night * 0.4)), side = lightX < 0 ? -1 : 1;
+      halo(c, x, y - s, s * 3, col, 0.14 + sky.night * 0.4);
+      for (const [off, a, tall, w] of [[-0.55, -0.42, 1.2, 0.2], [0.6, 0.46, 1.1, 0.2], [-0.2, -0.16, 1.9, 0.26], [0.3, 0.2, 1.6, 0.24], [0.02, 0.03, 1.1, 0.2]]) { // six-sided points, a lit face, a front and a dark one
+        const hh = s * tall * (0.85 + hash(Math.round(off * 10), i) * 0.45), bx = x + off * s, ww = w * s, P = (u, v) => { const px = u * ww, py = -v * hh; return [bx + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)]; };
+        const tip = P(0.1 * side, 1.12);
+        fillPath(c, t5[1], [P(-1, 0), P(-1, 0.86), P(-0.3, 0.8), P(-0.3, 0)]); fillPath(c, t5[2], [P(-0.35, 0), P(-0.35, 0.8), P(0.4, 0.8), P(0.4, 0)]); fillPath(c, t5[side > 0 ? 4 : 0], [P(0.4, 0), P(0.4, 0.8), P(1, 0.86), P(1, 0)]);
+        if (side < 0) fillPath(c, t5[4], [P(-1, 0), P(-1, 0.86), P(-0.3, 0.8), P(-0.3, 0)]);
+        fillPath(c, t5[side > 0 ? 2 : 4], [P(-1, 0.86), tip, P(-0.3, 0.8)]); fillPath(c, t5[3], [P(-0.35, 0.8), tip, P(0.42, 0.8)]); fillPath(c, side > 0 ? tint("#f6ffff") : t5[1], [P(0.4, 0.8), tip, P(1, 0.86)]);
+        c.strokeStyle = alpha("#ffffff", 0.7); c.lineWidth = 0.6; c.beginPath(); line(c, ...P(0.4 * side, 0.12), ...P(0.4 * side, 0.8)); c.stroke();
       }
+      const g = c.createLinearGradient(0, y - s * 0.7, 0, y); g.addColorStop(0, alpha(t5[0], 0)); g.addColorStop(1, alpha(t5[0], 0.55)); c.save(); c.globalCompositeOperation = "source-atop"; if (lamps) { c.fillStyle = g; c.fillRect(x - s * 1.6, y - s * 0.7, s * 3.2, s * 0.8); } c.restore();
     }
     function building(c, x, y, s, i) {
       const w = s * (1.2 + hash(i, 3) * 1.1), h = s * (2.4 + Math.pow(hash(i, 4), 1.6) * 5.5);
@@ -3304,56 +3472,44 @@ html.reduce-motion .stamp { transform: none; }
     }
     function streetLamp(c, x, y, s) {
       c.strokeStyle = tint("#2f3438"); c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - s * 3); c.quadraticCurveTo(x, y - s * 3.3, x + s * 0.8, y - s * 3.2); c.stroke();
-      if (sky.night > 0.2) {
-        const g = c.createRadialGradient(x + s * 0.8, y - s * 3.1, 1, x + s * 0.8, y - s * 3.1, s * 3);
-        g.addColorStop(0, alpha("#ffe0a0", 0.7 * sky.night)); g.addColorStop(1, alpha("#ffe0a0", 0));
-        c.fillStyle = g; c.fillRect(x - s * 2.5, y - s * 6.2, s * 6.6, s * 6.6);
-      }
+      if (sky.night > 0.2) halo(c, x + s * 0.8, y - s * 3.1, s * 3.4, "#ffe0a0", 0.6 * sky.night);
       c.fillStyle = sky.night > 0.2 ? "#fff0c8" : tint("#d8d4c8"); c.fillRect(x + s * 0.5, y - s * 3.15, s * 0.6, s * 0.25);
     }
     function column(c, x, y, h, i) {
-      const st = tint("#cfc6b0"), dk = tint("#a39a84");
-      const top = y - h, broken = hash(i, 3) < 0.6;
-      c.fillStyle = dk; c.fillRect(x - 7, y - 3, 14, 3);
-      c.fillStyle = st; c.beginPath(); c.moveTo(x - 4.5, y - 3); c.lineTo(x - 4.5, top + (broken ? 4 : 0));
-      if (broken) { c.lineTo(x - 1, top); c.lineTo(x + 1.5, top + 5); c.lineTo(x + 4.5, top + 2); } else { c.lineTo(x + 4.5, top); }
-      c.lineTo(x + 4.5, y - 3); c.fill();
-      c.strokeStyle = dk; c.lineWidth = 0.8; c.beginPath(); for (let k = -1; k <= 1; k++) { c.moveTo(x + k * 2.2, y - 3); c.lineTo(x + k * 2.2, top + 6); } c.stroke();
-      if (!broken) { c.fillStyle = st; c.fillRect(x - 7, top - 3, 14, 3); }
-      c.strokeStyle = tint("#4f6b34"); c.lineWidth = 1.3; c.beginPath(); // ivy
-      c.moveTo(x - 4.5, y - 3); for (let k = 1; k < 5; k++) c.quadraticCurveTo(x + (k % 2 ? 4 : -4), y - h * (k - 0.5) / 7, x + (k % 2 ? -4 : 4), y - h * k / 7); c.stroke();
+      const st = ramp(tint("#cfc6b0")), top = y - h, broken = hash(i, 3) < 0.6, side = lightX < 0 ? -1 : 1;
+      c.fillStyle = st[1]; c.fillRect(x - 7.5, y - 2.6, 15, 3); c.fillStyle = st[3]; c.fillRect(x - 6.5, y - 4.4, 13, 2);
+      const g = c.createLinearGradient(x - 4.6 * side, 0, x + 4.6 * side, 0); g.addColorStop(0, st[0]); g.addColorStop(0.4, st[2]); g.addColorStop(0.75, st[4]); g.addColorStop(1, st[2]);
+      c.fillStyle = g; c.beginPath(); c.moveTo(x - 4.8, y - 4); c.lineTo(x - 4.2, top + (broken ? 4 : 0)); if (broken) { c.lineTo(x - 1.6, top + 1); c.lineTo(x + 0.4, top + 4.5); c.lineTo(x + 2.6, top - 1); c.lineTo(x + 4.2, top + 3); } else c.lineTo(x + 4.2, top); c.lineTo(x + 4.8, y - 4); c.fill();
+      c.strokeStyle = alpha(st[0], 0.55); c.lineWidth = 0.6; c.beginPath(); for (let k = -2; k <= 2; k++) line(c, x + k * 1.8, y - 4, x + k * 1.6, top + 5); for (let q = 1; q < 4; q++) line(c, x - 4.5, y - h * q / 4, x + 4.5, y - h * q / 4 + 0.6); c.stroke();
+      if (!broken) { c.fillStyle = st[2]; c.fillRect(x - 5.5, top - 2, 11, 2.4); c.fillStyle = st[3]; c.fillRect(x - 7.5, top - 4.6, 15, 2.8); }
+      const ivy = ramp(tint("#4f6b34")); for (let q = 0; q < 3; q++) { c.fillStyle = ivy[q + 1]; c.beginPath(); for (let k = q; k < 26; k += 3) { const v = k / 26; leafAt(c, x + Math.sin(v * 9 + i) * 4.4, y - 3 - v * h * 0.66, 1.7, hash(k, i) * 6); } c.fill(); }
     }
     // ---- trees and plants of the 1.1 biomes ----
     function birchTree(c, x, y, h, i) {
-      const leaves = autumn ? ["#e0b43a", "#d99a2a", "#c9c24a"] : winter ? null : ["#9cc35a", "#8ab84a", "#b0cf6a"];
-      c.fillStyle = tint("#ece8de"); c.fillRect(x - 1.8, y - h * 0.8, 3.6, h * 0.8);
-      c.fillStyle = tint("#2a2622"); for (let k = 0; k < 6; k++) c.fillRect(x - 1.8 + hash(k, i) * 1.5, y - h * (0.1 + k * 0.12), 1.6 + hash(k + 3, i) * 1.5, 1);
-      c.strokeStyle = tint("#6a5a4a"); c.lineWidth = 0.8; c.beginPath();
-      for (let k = 0; k < 4; k++) { const by = y - h * (0.5 + k * 0.1), d = k % 2 ? 1 : -1; c.moveTo(x, by); c.lineTo(x + d * h * 0.2, by - h * 0.12); }
+      const leaves = autumn ? ["#d8a834", "#cf922a", "#bdb544"] : winter ? null : ["#8fb850", "#7fae42", "#a2c45e"], bark = tint("#e6e2d8"), lean = (hash(i, 12) - 0.5) * h * 0.08, twig = tint("#6a5a4e");
+      limb(c, x, y, x + lean, y - h * 0.94, h * 0.062, h * 0.016, bark, 1.25);
+      c.fillStyle = tint("#2a2622"); for (let k = 0; k < 9; k++) { const v = 0.04 + k * 0.08, w = h * 0.05 * (1 - v * 0.7); c.beginPath(); c.ellipse(x + lean * v + (hash(k, i) - 0.5) * w * 0.7, y - h * v, w * (0.3 + hash(k + 3, i) * 0.3), 0.55, 0, 0, 7); c.fill(); }
+      c.strokeStyle = twig; c.lineWidth = Math.max(0.6, h * 0.013); c.beginPath(); const masses = [];
+      for (let k = 0; k < 8; k++) { const v = 0.42 + k * 0.066, d = k % 2 ? 1 : -1, r = h * 0.2 * (1.15 - v) * 1.6, bx = x + lean * v, by = y - h * v; c.moveTo(bx, by); c.quadraticCurveTo(bx + d * r * 0.7, by - h * 0.1, bx + d * r, by - h * 0.05); if (!leaves) { line(c, bx + d * r * 0.6, by - h * 0.065, bx + d * r * 0.95, by - h * 0.13); line(c, bx + d * r, by - h * 0.05, bx + d * r * 1.15, by + h * 0.03); } masses.push([bx + d * r * 0.6, by - h * 0.05, h * 0.1 * (1.5 - v)]); }
       c.stroke();
-      if (!leaves) return;
-      for (let k = 0; k < 14; k++) {
-        c.fillStyle = tint(leaves[k % 3]);
-        c.beginPath(); c.ellipse(x + (hash(k, i) - 0.5) * h * 0.45, y - h * (0.45 + hash(k + 9, i) * 0.5), h * 0.07, h * 0.1, 0, 0, 7); c.fill();
-      }
+      if (leaves) foliage(c, masses.concat([[x + lean, y - h * 0.94, h * 0.06]]), tint(leaves[i % 3]), i, { leaf: 1.6, hang: true, dens: 0.62 });
     }
     function cypress(c, x, y, h) {
-      c.fillStyle = tint("#2f4a2a"); c.beginPath(); c.ellipse(x, y - h * 0.5, h * 0.11, h * 0.5, 0, 0, 7); c.fill();
-      c.fillStyle = alpha("#ffffff", 0.07); c.beginPath(); c.ellipse(x + h * 0.03, y - h * 0.55, h * 0.04, h * 0.4, 0, 0, 7); c.fill();
+      const masses = []; for (let k = 0; k < 7; k++) { const v = k / 6; masses.push([x + (k % 2 ? 1 : -1) * h * 0.012, y - h * (0.13 + v * 0.76), h * (0.03 + 0.085 * Math.sin(0.55 + v * 2.35)), 1.5]); }
+      limb(c, x, y, x, y - h * 0.1, h * 0.04, h * 0.03, tint("#5a4636")); foliage(c, masses, tint("#35522e"), Math.round(h * 9), { leaf: 1.6, hang: true });
     }
     function lavenderBush(c, x, y, s, i) {
-      const flower = winter ? "#8a8a96" : autumn ? "#7a6a8a" : "#8f6ac9";
-      c.fillStyle = tint("#6a7a5a"); c.beginPath(); c.ellipse(x, y - s * 0.3, s * 1.1, s * 0.6, 0, Math.PI, 0); c.fill();
-      c.strokeStyle = tint(flower); c.lineWidth = 1.6; c.beginPath();
-      for (let k = 0; k < 7; k++) { const dx = (k - 3) * s * 0.28, hh = s * (0.9 + hash(k, i) * 0.4); c.moveTo(x + dx, y - s * 0.5); c.lineTo(x + dx * 1.2, y - s * 0.5 - hh); }
-      c.stroke();
+      const flower2 = ramp(tint(winter ? "#8a8a96" : autumn ? "#7a6a8a" : "#8f6ac9")), stem = tint("#7a8a62");
+      blades(c, x, y, stem, Math.round(s * 0.9), s * 1.1, i);
+      for (let k = 0; k < 11; k++) { const u = (k / 10 - 0.5) * 2, hh = s * (1.25 + hash(k, i) * 0.5) * (1 - Math.abs(u) * 0.2), ex = x + u * s * 1.25, ey = y - hh; c.strokeStyle = ramp(stem)[2]; c.lineWidth = 0.6; c.beginPath(); c.moveTo(x + u * s * 0.5, y); c.quadraticCurveTo(x + u * s * 0.8, y - hh * 0.6, ex, ey); c.stroke();
+        for (let q = 0; q < 4; q++) { c.fillStyle = flower2[toneOf(u * lightX * 0.6 + q * 0.28 - 0.3)]; c.beginPath(); c.ellipse(ex - u * q * 0.3 + (q % 2 ? 0.4 : -0.4), ey + (3 - q) * 1.25 - 1.6, 1.15 - q * 0.12, 0.95, 0, 0, 7); c.fill(); } }
     }
     function vine(c, x, y, s, i) {
-      c.fillStyle = tint("#6b4a2e"); c.fillRect(x - 0.8, y - s * 2.2, 1.6, s * 2.2);
-      c.strokeStyle = alpha(tint("#8a8a84"), 0.6); c.lineWidth = 0.6; c.beginPath(); c.moveTo(x - 6, y - s * 1.6); c.lineTo(x + 6, y - s * 1.6); c.stroke();
+      limb(c, x, y, x, y - s * 2.1, 1.7, 1.3, tint("#6b4a2e"), 1.1); limb(c, x - 1.5, y, x + 0.5, y - s * 1.3, 1.6, 0.9, tint("#5a4636"), 1.4);
+      c.strokeStyle = alpha(tint("#8a8a84"), 0.7); c.lineWidth = 0.5; c.beginPath(); line(c, x - 6, y - s * 1.7, x + 6, y - s * 1.7); line(c, x - 6, y - s * 1.1, x + 6, y - s * 1.1); c.stroke();
       if (winter) return;
-      c.fillStyle = tint(autumn ? "#b8762a" : "#5f8a3a"); c.beginPath(); c.ellipse(x, y - s * 1.6, s * 1.1, s * 0.75, 0, 0, 7); c.fill();
-      if (!spring && hash(i, 3) < 0.6) { c.fillStyle = tint(hash(i, 4) < 0.5 ? "#4a2a5a" : "#9aa84a"); for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(x - 2 + (k % 2) * 3, y - s * 1.2 + Math.floor(k / 2) * 2.5, 1.3, 0, 7); c.fill(); } }
+      foliage(c, [[x - s * 0.6, y - s * 1.5, s * 0.46], [x + s * 0.6, y - s * 1.5, s * 0.46], [x, y - s * 1.8, s * 0.5], [x, y - s * 1.2, s * 0.44]], tint(autumn ? "#b8762a" : "#5f8a3a"), i, { leaf: 1.7 });
+      if (!spring && hash(i, 3) < 0.7) { const g5 = ramp(tint(hash(i, 4) < 0.5 ? "#5a3a72" : "#a8b456")); for (let k = 0; k < 9; k++) { const row = k < 4 ? 0 : k < 7 ? 1 : 2, q = row ? row === 1 ? k - 4 : k - 7 : k; c.fillStyle = g5[toneOf((q - 1) * lightX * 0.5 - row * 0.2 + 0.2)]; c.beginPath(); c.arc(x - 1.5 + q * 1.5 + row * 0.75, y - s * 1.15 + row * 1.5, 1, 0, 7); c.fill(); } }
     }
     function paddy(c, x, y, s, i) {
       c.fillStyle = alpha(mix(horizon0, "#8fb8c8", 0.4), 0.85); c.beginPath(); c.ellipse(x, y + 1, s * 1.6, s * 0.28, 0, 0, 7); c.fill();
@@ -3363,11 +3519,11 @@ html.reduce-motion .stamp { transform: none; }
     }
     function mangroveTree(c, x, y, h, i) {
       c.fillStyle = alpha(mix(horizon0, "#5a7a6a", 0.4), 0.8); c.beginPath(); c.ellipse(x, y + 1, h * 0.5, h * 0.05, 0, 0, 7); c.fill();
-      c.strokeStyle = tint("#4a3a2a"); c.lineWidth = 1.4; c.beginPath();
-      for (let k = 0; k < 6; k++) { const fx = x + (k - 2.5) * h * 0.11; c.moveTo(fx, y + 1); c.quadraticCurveTo(fx + (x - fx) * 0.2, y - h * 0.32, x, y - h * 0.38); }
-      c.stroke(); c.lineWidth = 2.4; c.beginPath(); c.moveTo(x, y - h * 0.38); c.lineTo(x + 1, y - h * 0.6); c.stroke();
-      c.fillStyle = tint("#3f6a3a");
-      for (let k = 0; k < 7; k++) { c.beginPath(); c.arc(x + (hash(k, i) - 0.5) * h * 0.6, y - h * (0.62 + hash(k + 4, i) * 0.22), h * (0.1 + hash(k + 2, i) * 0.05), 0, 7); c.fill(); }
+      const wood = tint("#5a4636"), t5 = ramp(wood); c.lineCap = "round";
+      for (let k = 0; k < 9; k++) { const fx2 = x + (k - 4) * h * 0.085, up = y - h * (0.3 + hash(k, i) * 0.12); c.strokeStyle = t5[k % 3 ? (k * lightX > 4 * lightX ? 3 : 1) : 2]; c.lineWidth = 1.5; c.beginPath(); c.moveTo(fx2, y + 1.5); c.bezierCurveTo(fx2, up + h * 0.1, x + (fx2 - x) * 0.5, up, x, up - h * 0.03); c.stroke(); }
+      c.lineCap = "butt"; limb(c, x, y - h * 0.34, x + 1, y - h * 0.64, h * 0.06, h * 0.035, wood, 1);
+      const masses = []; for (let k = 0; k < 8; k++) masses.push([x + (k / 7 - 0.5) * h * 0.66, y - h * (0.62 + Math.sin(k / 7 * Math.PI) * 0.16 + (hash(k + 4, i) - 0.5) * 0.08), h * (0.1 + hash(k + 2, i) * 0.05)]);
+      foliage(c, masses, tint("#477340"), i);
     }
     function saltCrack(c, x, y, s, i) {
       c.strokeStyle = alpha(tint("#a8a090"), 0.55); c.lineWidth = 0.7; c.beginPath();
@@ -3378,18 +3534,23 @@ html.reduce-motion .stamp { transform: none; }
 
     // ---- plants and stones of the 1.4 biomes ----
     function gnarled(c, x, y, h, i) { // a black, twisted tree with a ragged crown
-      const d = hash(i, 4) < 0.5 ? 1 : -1; c.strokeStyle = tint("#1c1a18"); c.lineCap = "round";
-      c.lineWidth = h * 0.12; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + d * h * 0.16, y - h * 0.28, x - d * h * 0.03, y - h * 0.52); c.stroke();
-      c.lineWidth = h * 0.05; c.beginPath();
-      for (let k = 0; k < 5; k++) { const e = k % 2 ? 1 : -1, by = y - h * (0.36 + k * 0.07); c.moveTo(x, by); c.quadraticCurveTo(x + e * h * 0.16, by - h * 0.02, x + e * h * (0.2 + hash(k, i) * 0.12), by - h * (0.12 + hash(k + 5, i) * 0.12)); }
-      c.moveTo(x - h * 0.03, y); c.lineTo(x - h * 0.14, y + 1); c.moveTo(x + h * 0.03, y); c.lineTo(x + h * 0.15, y + 1); c.stroke(); c.lineCap = "butt";
-      for (let k = 0; k < 9; k++) { c.fillStyle = tint(["#26352a", "#1e2c26", "#2f3f30"][k % 3]); c.beginPath(); c.ellipse(x + (hash(k, i + 20) - 0.5) * h * 0.62, y - h * (0.58 + hash(k, i + 30) * 0.32), h * 0.13, h * 0.09, (hash(k, i) - 0.5) * 0.9, 0, 7); c.fill(); }
+      const d = hash(i, 4) < 0.5 ? 1 : -1, wood = tint("#2c2622"), knee = [x + d * h * 0.07, y - h * 0.26];
+      for (const e of [-1, 1]) limb(c, x + e * h * 0.13, y + 1.5, x + e * h * 0.02, y - h * 0.09, h * 0.05, h * 0.03, wood, 1);
+      limb(c, x, y, ...knee, h * 0.13, h * 0.09, wood, 1.3); limb(c, knee[0], knee[1] + 1, x - d * h * 0.03, y - h * 0.54, h * 0.09, h * 0.05, wood, 1);
+      const masses = []; for (let k = 0; k < 6; k++) { const e = k % 2 ? 1 : -1, by = y - h * (0.34 + k * 0.05), ex = x + e * h * (0.22 + hash(k, i) * 0.12), ey = by - h * (0.12 + hash(k + 5, i) * 0.14); limb(c, x + d * h * 0.02, by, lerp(x, ex, 0.6), by - h * 0.02, h * 0.045, h * 0.028, wood, 1); limb(c, lerp(x, ex, 0.55), by - h * 0.015, ex, ey, h * 0.03, h * 0.012, wood, 1); masses.push([ex * 0.85 + x * 0.15, ey - h * 0.04, h * (0.1 + hash(k + 8, i) * 0.04), 0.7]); }
+      foliage(c, masses.concat([[x, y - h * 0.78, h * 0.15, 0.72], [x - d * h * 0.14, y - h * 0.86, h * 0.1, 0.7]]), tint(["#33483a", "#2b3e36", "#3d5040"][i % 3]), i, { leaf: 1.7, dens: 0.85 });
+      c.strokeStyle = ramp(tint("#5a6a4a"))[2]; c.lineWidth = 0.6; c.beginPath(); for (let k = 0; k < 6; k++) { const lx = x + (hash(k, i + 40) - 0.5) * h * 0.6, ly = y - h * (0.5 + hash(k, i + 41) * 0.12); line(c, lx, ly, lx + 0.6, ly + h * (0.06 + hash(k, i + 42) * 0.1)); } c.stroke(); // hanging moss
     }
     function giantMushroom(c, x, y, h, i, spots) {
-      const cap = ["#3f8f92", "#7a5aa8", "#4a7fb8"][i % 3], w = h * 0.36;
-      c.fillStyle = tint("#b8c4bc"); c.beginPath(); c.moveTo(x - h * 0.07, y); c.quadraticCurveTo(x - h * 0.03, y - h * 0.4, x - h * 0.05, y - h * 0.72); c.lineTo(x + h * 0.05, y - h * 0.72); c.quadraticCurveTo(x + h * 0.04, y - h * 0.4, x + h * 0.08, y); c.fill();
-      c.fillStyle = mix(tint(cap), cap, 0.6); c.beginPath(); c.moveTo(x - w, y - h * 0.66); c.quadraticCurveTo(x - w * 0.9, y - h, x, y - h); c.quadraticCurveTo(x + w * 0.9, y - h, x + w, y - h * 0.66); c.quadraticCurveTo(x, y - h * 0.76, x - w, y - h * 0.66); c.fill();
-      c.fillStyle = spots || alpha("#c8fff0", 0.85); for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(x + (k - 1.5) * w * 0.42, y - h * (0.84 + (k % 2) * 0.05), h * 0.035, h * 0.025, 0, 0, 7); c.fill(); }
+      const cap = ["#3f8f92", "#7a5aa8", "#4a7fb8"][i % 3], w = h * 0.36, t5 = ramp(mix(tint(cap), cap, 0.6)), stem = tint("#b8c4bc"), rim = y - h * 0.68;
+      limb(c, x, y, x, y - h * 0.74, h * 0.12, h * 0.09, stem, 1.35);
+      c.strokeStyle = alpha(ramp(stem)[0], 0.5); c.lineWidth = 0.6; c.beginPath(); for (let k = 0; k < 4; k++) line(c, x + (k - 1.5) * h * 0.024, y - h * 0.04, x + (k - 1.5) * h * 0.018, y - h * 0.6); c.stroke();
+      c.fillStyle = t5[0]; c.beginPath(); c.ellipse(x, rim, w * 0.98, h * 0.065, 0, 0, 7); c.fill();
+      c.strokeStyle = alpha("#c8fff0", 0.32); c.beginPath(); for (let k = -6; k <= 6; k++) line(c, x + k * w * 0.05, rim - h * 0.02, x + k * w * 0.15, rim + h * 0.05 * Math.sqrt(1 - k * k / 42)); c.stroke(); // gills
+      const g = c.createRadialGradient(x + lightX * w * 0.4, y - h * 0.92, h * 0.02, x, rim, w * 1.05); g.addColorStop(0, t5[4]); g.addColorStop(0.5, t5[2]); g.addColorStop(1, t5[1]);
+      c.fillStyle = g; c.beginPath(); c.moveTo(x - w, rim + h * 0.01); c.bezierCurveTo(x - w * 0.95, y - h * 0.95, x - w * 0.4, y - h, x, y - h); c.bezierCurveTo(x + w * 0.4, y - h, x + w * 0.95, y - h * 0.95, x + w, rim + h * 0.01); c.quadraticCurveTo(x, y - h * 0.75, x - w, rim + h * 0.01); c.fill();
+      c.fillStyle = spots || alpha("#c8fff0", 0.85); for (const [u, v, r] of [[-0.62, 0.76, 0.028], [-0.28, 0.87, 0.04], [0.14, 0.92, 0.032], [0.45, 0.82, 0.042], [0.05, 0.8, 0.026], [0.74, 0.74, 0.022]]) { c.beginPath(); c.ellipse(x + u * w, y - h * v, h * r, h * r * 0.7, u * 0.5, 0, 7); c.fill(); }
+      if (!spots) halo(c, x, rim, w * 1.7, cap, 0.22);
     }
     function basaltColumns(c, x, y, s, i, n = 5) { // six-sided pillars broken off at different heights
       for (let k = 0; k < n; k++) {
@@ -3400,9 +3561,10 @@ html.reduce-motion .stamp { transform: none; }
       }
     }
     function poppy(c, x, y, h, i, col) {
-      c.strokeStyle = tint("#5a7a34"); c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + (hash(i, 2) - 0.5) * 5, y - h * 0.5, x + (hash(i, 3) - 0.5) * 4, y - h); c.stroke();
-      const fx = x + (hash(i, 3) - 0.5) * 4; c.fillStyle = tint(col); c.beginPath(); c.arc(fx - 1.6, y - h, 2.3, 0, 7); c.arc(fx + 1.6, y - h, 2.3, 0, 7); c.arc(fx, y - h - 1.4, 2.3, 0, 7); c.fill();
-      c.fillStyle = tint("#1e1a1a"); c.beginPath(); c.arc(fx, y - h - 0.2, 0.9, 0, 7); c.fill();
+      const fx2 = x + (hash(i, 3) - 0.5) * 4, t5 = ramp(tint(col)), r = 2.3;
+      c.strokeStyle = tint("#5a7a34"); c.lineWidth = 0.8; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + (hash(i, 2) - 0.5) * 5, y - h * 0.5, fx2, y - h); c.stroke();
+      for (const [dx, dy, q] of [[0, -1.5, 1], [-1.5, -0.2, lightX < 0 ? 3 : 2], [1.5, -0.2, lightX > 0 ? 3 : 2], [0, 0.6, 3]]) { c.fillStyle = t5[q]; c.beginPath(); c.ellipse(fx2 + dx, y - h + dy, r, r * 0.8, 0, 0, 7); c.fill(); }
+      c.fillStyle = t5[4]; c.beginPath(); c.ellipse(fx2 + lightX, y - h + 0.7, r * 0.6, r * 0.3, 0, 0, 7); c.fill(); c.fillStyle = tint("#1e1a1a"); c.beginPath(); c.arc(fx2, y - h - 0.3, 0.9, 0, 7); c.fill();
     }
     function cobweb(c, x, y, s) {
       c.strokeStyle = alpha("#dfe6ea", 0.4); c.lineWidth = 0.6; c.beginPath();
@@ -3432,14 +3594,20 @@ html.reduce-motion .stamp { transform: none; }
       for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(x + k * 3, y - k * 7, 2.5 + k * 1.2, 0, 7); c.fill(); }
     }
     function quad(c, x, y, s, col, neck, horns) { // a four-legged animal side on: deer, horse, ibex, cow
-      c.fillStyle = col; c.strokeStyle = col; c.lineWidth = 1.6 * s;
-      c.beginPath(); c.ellipse(x, y - 12 * s, 9 * s, 4.2 * s, 0, 0, 7); c.fill();
-      c.beginPath(); for (const dx of [-6, -3.5, 4, 6.5]) { c.moveTo(x + dx * s, y - 10 * s); c.lineTo(x + dx * s, y); } c.stroke();
-      c.lineWidth = 2.4 * s; c.beginPath(); c.moveTo(x + 7 * s, y - 13 * s); c.lineTo(x + 10 * s, y - (13 + neck) * s); c.stroke();
-      c.beginPath(); c.ellipse(x + 12 * s, y - (13 + neck) * s, 3 * s, 1.8 * s, 0.3, 0, 7); c.fill();
-      if (horns === "antlers") { c.lineWidth = 0.9 * s; c.beginPath(); c.moveTo(x + 10 * s, y - (15 + neck) * s); c.lineTo(x + 8 * s, y - (21 + neck) * s); c.lineTo(x + 5 * s, y - (23 + neck) * s); c.moveTo(x + 8.6 * s, y - (19 + neck) * s); c.lineTo(x + 11 * s, y - (22 + neck) * s); c.stroke(); }
-      if (horns === "curved") { c.lineWidth = 1.2 * s; c.beginPath(); c.arc(x + 8 * s, y - (15 + neck) * s, 3.5 * s, -Math.PI * 0.1, -Math.PI * 0.9, true); c.stroke(); }
-      if (horns === "mane") { c.lineWidth = 1.4 * s; c.strokeStyle = shade(col, -0.35); c.beginPath(); c.moveTo(x + 7 * s, y - 15 * s); c.lineTo(x + 10 * s, y - (15 + neck) * s); c.moveTo(x - 9 * s, y - 13 * s); c.quadraticCurveTo(x - 13 * s, y - 9 * s, x - 11 * s, y - 4 * s); c.stroke(); }
+      const t5 = ramp(col), heavy = neck < 4 ? 1.22 : 1, X = v => x + v * s, Y = v => y - v * s, hy = 13 + neck, horn = ramp(tint(horns === "antlers" ? "#b8a488" : "#d8cfc0"));
+      const leg = (dx, bend, fill, w) => { c.strokeStyle = fill; c.lineWidth = w * s; c.lineJoin = "round"; c.beginPath(); c.moveTo(X(dx), Y(10)); c.lineTo(X(dx + bend), Y(5.4)); c.lineTo(X(dx + bend * 0.3), Y(0.3)); c.stroke(); };
+      for (const [dx, bend] of [[-4.6, -0.9], [5.4, 0.5]]) leg(dx, bend, t5[0], 1.4);
+      const g = c.createLinearGradient(0, Y(17), 0, Y(7.5)); g.addColorStop(0, t5[3]); g.addColorStop(0.45, t5[2]); g.addColorStop(1, t5[1]);
+      c.fillStyle = g; c.beginPath(); c.moveTo(X(-9), Y(13.4)); c.bezierCurveTo(X(-8), Y(17), X(-3), Y(15.8), X(2), Y(15.6)); c.bezierCurveTo(X(5), Y(16.2), X(6.4), Y(17), X(8.6), Y(hy + 1)); c.lineTo(X(11.4), Y(hy - 0.6)); // back and neck
+      c.bezierCurveTo(X(10), Y(13), X(9.6), Y(10.6), X(7), Y(9)); c.bezierCurveTo(X(3), Y(8.4 - (heavy - 1) * 7), X(-3), Y(8.6 - (heavy - 1) * 7), X(-6.4), Y(9.4)); c.bezierCurveTo(X(-9), Y(9.6), X(-9.6), Y(11.6), X(-9), Y(13.4)); c.fill();
+      for (const [dx, bend] of [[-7, -0.9], [7, 0.5]]) { c.fillStyle = t5[2]; c.beginPath(); c.ellipse(X(dx * 0.94), Y(10.6), 2.1 * s, 2.9 * s, 0, 0, 7); c.fill(); leg(dx, bend, t5[2], 1.6); c.fillStyle = t5[0]; c.fillRect(X(dx + bend * 0.3) - 0.9 * s, Y(1), 1.9 * s, 1 * s); }
+      c.fillStyle = t5[2]; c.beginPath(); c.moveTo(X(8.2), Y(hy + 1.6)); c.quadraticCurveTo(X(11), Y(hy + 3), X(12.4), Y(hy + 0.9)); c.lineTo(X(15.4), Y(hy - 1.2)); c.quadraticCurveTo(X(15.6), Y(hy - 2.4), X(14), Y(hy - 2.3)); c.lineTo(X(10.4), Y(hy - 1.6)); c.fill(); // head
+      fillPath(c, t5[1], [[X(8.8), Y(hy + 1.6)], [X(7), Y(hy + 3.8)], [X(9.8), Y(hy + 2.4)]]); c.fillStyle = "#14100e"; c.beginPath(); c.arc(X(11.9), Y(hy + 0.5), 0.45 * s, 0, 7); c.fill();
+      c.lineCap = "round";
+      if (horns === "antlers") { c.strokeStyle = horn[2]; c.lineWidth = 0.8 * s; c.beginPath(); for (const o of [0, 1.6]) { c.moveTo(X(9.6 + o), Y(hy + 2.2)); c.quadraticCurveTo(X(6.6 + o * 2), Y(hy + 5), X(8 + o * 1.6), Y(hy + 9.6)); line(c, X(7.8 + o * 1.7), Y(hy + 4.4), X(10.4 + o * 1.4), Y(hy + 6.6)); line(c, X(7.4 + o * 1.8), Y(hy + 6.6), X(5.4 + o * 2), Y(hy + 9)); } c.stroke(); fillPath(c, tint("#efe6d8"), [[X(-9), Y(13)], [X(-10.6), Y(11.6)], [X(-8.8), Y(10.6)]]); }
+      if (horns === "curved") { c.lineWidth = 1.2 * s; c.strokeStyle = horn[2]; c.beginPath(); c.arc(X(8), Y(hy + 2), 3.5 * s, -Math.PI * 0.1, -Math.PI * 0.9, true); c.stroke(); }
+      if (horns === "mane") { c.strokeStyle = t5[0]; c.lineWidth = 1.7 * s; c.beginPath(); c.moveTo(X(9.6), Y(hy + 2)); c.quadraticCurveTo(X(6.4), Y(hy - 1), X(5.6), Y(15)); c.moveTo(X(-9), Y(13)); c.quadraticCurveTo(X(-13), Y(10), X(-11.6), Y(4)); c.stroke(); }
+      c.lineCap = "butt"; c.lineJoin = "miter";
     }
     const SP = {
       cabin(c, x, y) {
@@ -4025,29 +4193,33 @@ html.reduce-motion .stamp { transform: none; }
     }
     // Decorations hang in a tree's crown, whatever kind of tree it is.
     function festTree(c, x, y, h, shape, i) {
-      if (!FD || !FD.tree || h < 18) return;
-      i = Math.abs(Math.round(i == null ? x * 7 : i)) + 991;
-      if (hash(i, 997) < 0.35) return; // not every tree: a forest of lights would be too much
+      if (!FD || !FD.tree || h < 18 || !festive) return;
+      i = Math.abs(Math.round(i == null ? h * 97 : i)) + 991;
+      if (hash(i, 997) < 0.72) return; // not every tree: a forest of lights would be too much
+      if (lamps) { const paint = lamps; paint.push(() => { hang(c, x, y, h, shape, i); }); } else hang(c, x, y, h, shape, i);
+    }
+    function hang(c, x, y, h, shape, i) {
       const pts = [];
+      const strings = []; // garlands: [points] that sag between their ends
+      const swag = (cx2, yy, half, n, sag, tilt = 0) => { const s2 = []; for (let k = 0; k < n; k++) { const u = n > 1 ? k / (n - 1) * 2 - 1 : 0; s2.push([cx2 + u * half, yy + (1 - u * u) * sag + u * tilt]); } strings.push(s2); pts.push(...s2); };
       if (shape === "cone" || shape === "column") {
-        const n = shape === "cone" ? 9 : 6;
-        for (let k = 0; k < n; k++) { const tt = (k + 0.5) / n, yy = y - h * (0.18 + tt * 0.72), half = (shape === "cone" ? h * 0.34 * (1 - tt) : h * 0.08) + 1; pts.push([x + ((k % 2) ? 1 : -1) * half * (0.4 + hash(k, i) * 0.6), yy]); }
+        for (let k = 0; k < 4; k++) { const v = 0.22 + k * 0.19; swag(x, y - h * v, (shape === "cone" ? h * 0.25 * (1 - v) : h * 0.07) + 1, 5 - k, h * 0.035, (k % 2 ? 1 : -1) * h * 0.02); }
       } else if (shape === "palm") {
         for (let k = 0; k < 7; k++) { const a = Math.PI * (0.15 + 0.7 * k / 6); pts.push([x + Math.cos(a) * h * 0.32, y - h + Math.sin(a) * h * 0.12 + h * 0.06]); }
         for (let k = 0; k < 4; k++) pts.push([x, y - h * (0.2 + k * 0.18)]);
       } else if (shape === "flat") {
         for (let k = 0; k < 7; k++) pts.push([x - h * 0.45 + k * h * 0.15, y - h * 0.78 + hash(k, i) * h * 0.04]);
       } else { // round and bare crowns
-        for (let k = 0; k < 9; k++) { const a = hash(k, i) * 7, r = h * 0.26 * Math.sqrt(hash(k + 4, i)); pts.push([x + Math.cos(a) * r, y - h * 0.68 + Math.sin(a) * r * 0.9]); }
+        swag(x, y - h * 0.86, h * 0.13, 3, h * 0.03); swag(x, y - h * 0.74, h * 0.24, 6, h * 0.05); swag(x, y - h * 0.61, h * 0.22, 5, h * 0.05);
       }
       c.save();
       switch (FD.tree) {
         case "xmas": case "lights": case "bluelights": {
           const cols = FD.tree === "bluelights" ? ["#5ab0ff", "#ffffff", "#8ad0ff"] : FD.tree === "lights" ? ["#ffd27a", "#ffb04a", "#fff0b0"] : LIGHTS;
-          c.strokeStyle = alpha(tint("#2a3a2a"), 0.6); c.lineWidth = 0.6; c.beginPath(); pts.forEach(([px, py], k) => k ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke();
-          pts.forEach(([px, py], k) => bulb(c, px, py, cols[(k + i) % cols.length], 1.3));
+          c.strokeStyle = alpha(tint("#2a3a2a"), 0.6); c.lineWidth = 0.6; c.beginPath(); (strings.length ? strings : [pts]).forEach(s2 => s2.forEach(([px, py], k) => k ? c.lineTo(px, py) : c.moveTo(px, py))); c.stroke();
+          pts.forEach(([px, py], k) => bulb(c, px, py, cols[(k + i) % cols.length], 1.15));
           if (FD.tree === "xmas") {
-            for (let k = 0; k < pts.length; k += 3) { const [px, py] = pts[k]; c.fillStyle = tint(["#d8282a", "#e8b43a", "#3a6ad8", "#c8c8d0"][(k + i) % 4]); c.beginPath(); c.arc(px + 2, py + 3, 2.2, 0, 7); c.fill(); c.fillStyle = alpha("#ffffff", 0.6); c.fillRect(px + 1, py + 2, 1, 1); }
+            for (let k = 2; k < pts.length; k += 5) { const [px, py] = pts[k]; c.fillStyle = tint(["#d8282a", "#e8b43a", "#3a6ad8", "#c8c8d0"][(k + i) % 4]); c.beginPath(); c.arc(px + 1, py + 2.4, 1.6, 0, 7); c.fill(); c.fillStyle = alpha("#ffffff", 0.6); c.fillRect(px + 1, py + 2, 1, 1); }
             if (shape === "cone" || shape === "column") { // a star on top
               const sx = x, sy = y - h * 0.98; c.fillStyle = mix(tint("#ffd23a"), "#fff2a0", sky.night);
               c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 1.6 : 4; c.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); } c.fill();
@@ -4254,23 +4426,27 @@ html.reduce-motion .stamp { transform: none; }
       c.lineCap = "butt";
     }
     function kelp(c, x, y, h, i) {
-      c.strokeStyle = tint(hash(i, 2) < 0.5 ? "#3f7a3a" : "#5a8a2a"); c.lineWidth = 2.6;
-      for (let k = 0; k < 2; k++) {
-        const dx = (k - 0.5) * 5; c.beginPath(); c.moveTo(x + dx, y);
-        for (let q = 1; q <= 6; q++) c.quadraticCurveTo(x + dx + (q % 2 ? 6 : -6), y - h * (q - 0.5) / 6, x + dx, y - h * q / 6);
-        c.stroke();
+      const t5 = ramp(tint(hash(i, 2) < 0.5 ? "#3f7a3a" : "#5a8a2a"));
+      for (let k = 0; k < 3; k++) {
+        const dx = (k - 1) * 4.5, hh = h * (0.7 + hash(k, i) * 0.35), at = v => [x + dx + Math.sin(v * 7 + k * 2 + i) * 4 * v, y - hh * v];
+        c.strokeStyle = t5[k === 1 ? 2 : 1]; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x + dx, y); for (let q = 1; q <= 12; q++) c.lineTo(...at(q / 12)); c.stroke();
+        for (let q = 1; q <= 11; q++) { const [px, py] = at(q / 11.5), d = q % 2 ? 1 : -1; c.fillStyle = t5[clamp((k === 1 ? 2 : 1) + (d * lightX > 0 ? 1 : 0), 0, 4)]; c.beginPath(); leafAt(c, px + d * 3, py - 1.4, 3.8 * (1.1 - q / 20), d > 0 ? -0.5 : 3.6); c.fill(); }
       }
     }
     function larch(c, x, y, h, i) {
-      const col = tint(autumn ? "#d8a02a" : winter ? "#8a7a6a" : "#7aa04a");
-      c.fillStyle = tint("#5a4030"); c.fillRect(x - 1, y - h, 2, h);
-      c.strokeStyle = col; c.lineWidth = 2.2;
-      for (let k = 0; k < 7; k++) { const yy = y - h * (0.2 + k * 0.11), w = h * 0.3 * (1 - k / 8); c.beginPath(); c.moveTo(x - w, yy + 2); c.lineTo(x, yy - 2); c.lineTo(x + w, yy + 2); c.stroke(); }
-      festTree(c, x, y, h, "cone", i);
+      const t5 = ramp(tint(autumn ? "#d09a2c" : winter ? "#7a6a5c" : "#7aa04a")), n = 9; limb(c, x, y, x, y - h, h * 0.06, h * 0.012, tint("#5a4434"), 1.3); c.lineCap = "round";
+      for (let k = 0; k < n; k++) for (const d of [-1, 1]) { // airy boughs with tufts of soft needles
+        const v = k / n, yy = y - h * (0.18 + v * 0.76), w = h * 0.29 * Math.pow(1 - v, 0.8) * (0.8 + hash(k * 2 + d, i) * 0.35) + 1.5, ex = x + d * w, ey = yy + h * 0.02, tone = toneOf(d * lightX * 0.55 + (hash(k + 20, i + d) - 0.5) * 0.7 + 0.1);
+        c.strokeStyle = t5[Math.max(0, tone - 1)]; c.lineWidth = 0.9; c.beginPath(); c.moveTo(x, yy - h * 0.035); c.quadraticCurveTo(x + d * w * 0.5, yy + h * 0.02, ex, ey); c.stroke();
+        if (winter) continue;
+        c.strokeStyle = t5[tone]; c.lineWidth = Math.max(0.9, h * 0.022); c.beginPath(); for (let q = 1; q <= 6; q++) { const u = q / 6, px = lerp(x, ex, u), py = lerp(yy - h * 0.035, ey, u) + h * 0.018 * Math.sin(u * 3.1); line(c, px, py, px + d * h * 0.016, py + h * 0.05); line(c, px, py, px - d * h * 0.008, py - h * 0.022); } c.stroke();
+      }
+      c.lineCap = "butt"; festTree(c, x, y, h, "cone", i);
     }
     function iceFloe(c, x, y, s, i) {
-      c.fillStyle = tint("#f4f8fb"); c.beginPath(); c.moveTo(x - s * 1.4, y); c.lineTo(x - s * 1.1, y - s * 0.6); c.lineTo(x + s * (0.6 + hash(i, 2) * 0.6), y - s * (0.5 + hash(i, 3) * 0.6)); c.lineTo(x + s * 1.4, y); c.fill();
-      c.fillStyle = alpha(tint("#8fc0dc"), 0.7); c.fillRect(x - s * 1.4, y - 1.5, s * 2.8, 1.5);
+      const t5 = ramp(tint("#e6f1f8")), deep = ramp(tint("#8fc0dc")), P = (u, v) => [x + u * (lightX < 0 ? -1 : 1) * s, y - v * s], a = 0.6 + hash(i, 2) * 0.6, b2 = 0.5 + hash(i, 3) * 0.6;
+      fillPath(c, t5[2], [P(-1.4, 0), P(-1.1, 0.6), P(a, b2), P(1.4, 0)]); fillPath(c, deep[2], [P(-1.4, 0), P(-1.1, 0.6), P(-0.4, 0.28), P(-0.5, 0)]); fillPath(c, t5[4], [P(-1.1, 0.6), P(a, b2), P(a * 0.5, b2 * 0.6), P(-0.4, 0.42)]);
+      c.fillStyle = alpha(deep[1], 0.8); c.fillRect(x - s * 1.4, y - 1.2, s * 2.8, 1.8);
     }
     function penguin(c, x, y, s) {
       c.fillStyle = tint("#1e2228"); c.beginPath(); c.ellipse(x, y - s * 1.1, s * 0.55, s * 1.1, 0, 0, 7); c.fill(); c.beginPath(); c.arc(x, y - s * 2.3, s * 0.42, 0, 7); c.fill();
@@ -4492,45 +4668,54 @@ html.reduce-motion .stamp { transform: none; }
       const palm0 = palm;
       palm = function (c, x, y, h, i, lean) { palm0(c, x, y, h, i, lean); festTree(c, x + lean * h * 0.35, y, h, "palm", i); };
     }
+    // What grows keeps its own colour in winter: the snow lies on top of it.
+    // Evergreens only pale; grass turns to straw; other trees drop their leaves.
+    const EVERGREEN = new Set(["forest", "taiga", "enchanted", "darkwood", "bamboo", "cloudforest"]);
+    const snowy = type => (winter && !NO_SNOW.has(type)) || type === "snow" || type === "glacier";
+    const growing = type => (winter && !NO_SNOW.has(type) && !COLDS.has(type) ? (EVERGREEN.has(type) ? mix(biomeOf(type).veg, "#6a8078", 0.2) : mix(biomeOf(type).veg, "#a89a72", 0.6)) : seasonal(type, "veg", biomeOf(type).veg));
     let zone = 0.5; // slow noise along the trail: thickets, clearings and local character inside one biome
     function drawDeco(c, type, x, y, s, i, far) {
-      const r = hash(i, seed + 77), veg = shade(pal(type, "veg"), (zone - 0.5) * 0.18), gnd = pal(type, "ground");
+      const r = hash(i, seed + 77), veg = shade(tint(growing(type)), (zone - 0.5) * 0.18);
       const dark = far ? veg : shade(veg, -0.25);
+      frost = snowy(type); festive = !far;
       switch (type) {
         case "forest":
           if (zone > 0.64 && r > 0.55 && r < 0.82 && !far) birchTree(c, x, y, (40 + hash(i, 6) * 20) * s, i);
           else if (zone < 0.36 && r > 0.82 && r < 0.9) fern(c, x, y, 11 * s, shade(veg, 0.15), i);
-          else if (r < 0.82) spruce(c, x, y, (26 + hash(i, seed + 7) * 34) * s * (zone < 0.36 ? 1.2 : 1), far ? veg : pal("forest", "veg"), far ? null : shade(pal("forest", "veg"), 0.12));
+          else if (r < 0.82) spruce(c, x, y, (26 + hash(i, seed + 7) * 34) * s * (zone < 0.36 ? 1.2 : 1), mix(veg, tint("#3f6e42"), 0.3), far ? null : tint("#5f8f4e"));
           else bush(c, x, y, 6 * s, dark);
           break;
         case "grove": {
           let canopy = veg;
           if (autumn) canopy = tint(["#c9772b", "#d9a33a", "#a8552b", "#b89a3a"][Math.floor(hash(i, 5) * 4)]);
           else if (spring && hash(i, 6) < 0.25) canopy = tint("#e7c3cf");
-          if (r < 0.7) leafy(c, x, y, (34 + hash(i, seed + 8) * 26) * s, canopy, tint("#4a3423"), i);
+          if (r < 0.7) leafy(c, x, y, (34 + hash(i, seed + 8) * 26) * s, winter ? null : canopy, tint("#4a3423"), i);
           else bush(c, x, y, 7 * s, shade(canopy, -0.2));
           break;
         }
         case "meadow":
           if (r < (zone > 0.6 ? 0.3 : 0.55)) blades(c, x, y, veg, 5, 9 * s, i);
-          else if (r < 0.8 && !winter) { blades(c, x, y, veg, 3, 7 * s, i); c.fillStyle = tint(["#f2d14a", "#e8e3f2", "#d77ab0", "#8fb4ec", "#f08a5d"][Math.floor(hash(i, 9) * 5)]); c.beginPath(); c.arc(x, y - 8 * s, 2 * s, 0, 7); c.fill(); }
+          else if (r < 0.8 && !winter) { blades(c, x, y, veg, 3, 7 * s, i); for (let k = 0; k < 3; k++) flower(c, x + (k - 1) * 4 * s, y - (6 + hash(k, i) * 5) * s, 2.1 * s, tint(["#f2d14a", "#e8e3f2", "#d77ab0", "#8fb4ec", "#f08a5d"][Math.floor(hash(i, 9) * 5)]), hash(i, 9) < 0.2 ? "#a8641e" : "#f2c83a"); }
           else if (r < 0.93) bush(c, x, y, (6 + r * 4) * s, dark);
-          else leafy(c, x, y, 44 * s, shade(veg, -0.2), tint("#4a3423"), i);
+          else leafy(c, x, y, 44 * s, winter ? null : shade(veg, -0.2), tint("#4a3423"), i);
           break;
         case "fields":
-          if (r < 0.72) { c.strokeStyle = veg; c.lineWidth = 1.2; c.beginPath(); for (let k = 0; k < 5; k++) { const dx = (k - 2) * 2.2; c.moveTo(x + dx, y); c.lineTo(x + dx + 1, y - 12 * s); } c.stroke(); c.fillStyle = shade(veg, 0.1); for (let k = 0; k < 5; k++) c.fillRect(x + (k - 2) * 2.2, y - 14 * s, 2, 4 * s); }
-          else if (r < 0.84) { c.fillStyle = tint("#c9a64a"); c.beginPath(); c.ellipse(x, y - 6 * s, 9 * s, 6 * s, 0, 0, 7); c.fill(); c.strokeStyle = tint("#9c7d32"); c.stroke(); }
+          if (r < 0.72) { // ears of corn
+            blades(c, x, y, veg, 4, 12 * s, i, 0.1); const ear = ramp(shade(veg, 0.08));
+            if (!winter) for (let k = 0; k < 7; k++) { c.fillStyle = ear[2 + (k % 3)]; const ex = x + (k - 3) * 2 + 1.4, ey = y - (11 + hash(k, i) * 4) * s; for (let q = 0; q < 3; q++) { c.beginPath(); leafAt(c, ex + (q % 2) * 0.8, ey - q * 1.5, 1.5, -1.2 + (q % 2) * 0.5); c.fill(); } }
+          }
+          else if (r < 0.84) foliage(c, [[x - 4 * s, y - 3.5 * s, 4.6 * s], [x + 4 * s, y - 3.5 * s, 4.6 * s], [x, y - 6.5 * s, 5.6 * s]], tint("#c9a64a"), i, { leaf: 2.3, dens: 1.4, hang: true }); // a haystack
           else { c.fillStyle = tint("#6b4a2e"); c.fillRect(x - 1, y - 12 * s, 2, 12 * s); c.fillRect(x - 7, y - 9 * s, 14, 1.6); }
           break;
         case "steppe":
-          if (r < 0.6) { c.strokeStyle = veg; c.lineWidth = 1; c.beginPath(); for (let k = 0; k < 4; k++) { c.moveTo(x + k * 1.5, y); c.quadraticCurveTo(x + k * 1.5 + 2, y - 10 * s, x + k * 1.5 + 8 * s, y - 13 * s); } c.stroke(); }
+          if (r < 0.6) blades(c, x, y, veg, 4, 13 * s, i, 0.35);
           else if (r < 0.75) bush(c, x, y, 5 * s, dark);
           else if (r < 0.8) boulder(c, x, y, 6 * s, tint("#8a8272"), i);
           break;
         case "desert":
           if (zone > 0.62 && r < 0.5) boulder(c, x, y, (5 + hash(i, 3) * 9) * s, tint("#b58a5a"), i);
           else if (r < 0.35) cactus(c, x, y, (16 + hash(i, 4) * 14) * s, tint("#5e7d45"));
-          else if (r < 0.7) { c.strokeStyle = tint("#7a6334"); c.lineWidth = 1; c.beginPath(); for (let k = 0; k < 5; k++) { c.moveTo(x, y); c.lineTo(x + (k - 2) * 3, y - 6 * s); } c.stroke(); }
+          else if (r < 0.7) blades(c, x, y, tint("#8a7340"), 3, 7 * s, i);
           else boulder(c, x, y, 5 * s, tint("#a57a4a"), i);
           break;
         case "rock":
@@ -4538,12 +4723,12 @@ html.reduce-motion .stamp { transform: none; }
           else blades(c, x, y, tint("#6d7a4c"), 3, 5 * s, i);
           break;
         case "snow":
-          if (r < 0.55) { c.fillStyle = tint("#ffffff"); c.beginPath(); c.ellipse(x, y, 12 * s, 5 * s, 0, Math.PI, 0); c.fill(); c.fillStyle = alpha(tint("#9fb5c9"), 0.5); c.beginPath(); c.ellipse(x + 3, y, 8 * s, 2.5 * s, 0, Math.PI, 0); c.fill(); }
+          if (r < 0.55) mound(c, x, y, 13 * s, 6 * s, tint("#e9f0f7"));
           else boulder(c, x, y, 6 * s, tint("#8d98a3"), i);
           break;
         case "tundra":
           if (r < 0.45) blades(c, x, y, tint("#b39c58"), 6, 7 * s, i);
-          else if (r < 0.7) { c.fillStyle = tint(["#c85a3c", "#d9c24a", "#8fae5a"][Math.floor(hash(i, 3) * 3)]); c.beginPath(); c.ellipse(x, y - 1, 5 * s, 2.5 * s, 0, 0, 7); c.fill(); }
+          else if (r < 0.7) foliage(c, [[x - 3 * s, y - 1 * s, 3 * s, 0.6], [x + 3 * s, y - 1 * s, 3 * s, 0.6], [x, y - 1.8 * s, 3.4 * s, 0.6]], tint(["#c85a3c", "#d9c24a", "#8fae5a"][Math.floor(hash(i, 3) * 3)]), i, { leaf: 1 });
           else boulder(c, x, y, 5 * s, tint("#7d7a70"), i);
           break;
         case "water":
@@ -4552,7 +4737,7 @@ html.reduce-motion .stamp { transform: none; }
         case "river": // reeds at the banks, lily pads in the slow water, a boulder in the current
           if (r < 0.3) reeds(c, x, y, (14 + hash(i, 2) * 8) * s, veg, i);
           else if (r < 0.62) lilyPads(c, x, y, s, i);
-          else if (r < 0.8) { c.fillStyle = tint("#6a6a62"); c.beginPath(); c.ellipse(x, y + 1, 7 * s, 4 * s, 0, Math.PI, 0); c.fill(); ripple(c, x, y + 2, 10 * s); }
+          else if (r < 0.8) { boulder(c, x, y + 1.5, 6 * s, tint("#6a6a62"), i); ripple(c, x, y + 2, 10 * s); }
           else ripple(c, x, y + 3, 14 * s);
           break;
         case "lake":
@@ -4564,19 +4749,19 @@ html.reduce-motion .stamp { transform: none; }
         case "sea": // whitecaps, a buoy, a rock with a gull
           if (r < 0.55) whitecap(c, x, y, s, i);
           else if (r < 0.7 && !far) buoy(c, x, y, s, i);
-          else if (r < 0.82) { c.fillStyle = tint("#5a5a58"); c.beginPath(); c.moveTo(x - 10 * s, y + 2); c.lineTo(x - 3 * s, y - 9 * s); c.lineTo(x + 5 * s, y - 6 * s); c.lineTo(x + 11 * s, y + 2); c.fill(); whitecap(c, x, y, s * 1.2, i); }
+          else if (r < 0.82) { boulder(c, x, y + 2, 9 * s, tint("#5a5a58"), i); whitecap(c, x, y, s * 1.2, i); }
           else whitecap(c, x + 6, y + 2, s * 0.7, i);
           break;
         case "basalt": // pillars, sea grass and thrift
           if (r < 0.34) basaltColumns(c, x, y + 1, (far ? 0.8 : 0.95) * s, i, 3 + Math.floor(hash(i, 5) * 3));
           else if (r < 0.72) blades(c, x, y, veg, 5, 8 * s, i);
-          else if (r < 0.88 && !winter) { blades(c, x, y, veg, 3, 5 * s, i); c.fillStyle = tint("#e88ab8"); for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(x - 4 + k * 4, y - (6 + hash(k, i) * 3) * s, 1.7 * s, 0, 7); c.fill(); } }
+          else if (r < 0.88 && !winter) { blades(c, x, y, veg, 3, 5 * s, i); for (let k = 0; k < 3; k++) flower(c, x - 4 + k * 4, y - (6 + hash(k, i) * 3) * s, 1.8 * s, tint("#e88ab8"), "#f6d0e0"); }
           else boulder(c, x, y, 6 * s, tint("#54575c"), i);
           break;
         case "redsand":
           if (r < 0.4) boulder(c, x, y, (5 + hash(i, 3) * 10) * s, tint(["#a4532f", "#b8653c", "#8a4426"][Math.floor(hash(i, 6) * 3)]), i);
           else if (r < 0.75) bush(c, x, y, 5 * s, tint(hash(i, 4) < 0.5 ? "#8a8a56" : "#7a6a42"));
-          else { c.strokeStyle = tint("#8a7044"); c.lineWidth = 1; c.beginPath(); for (let k = 0; k < 6; k++) { c.moveTo(x, y); c.lineTo(x + (k - 2.5) * 3, y - 8 * s); } c.stroke(); }
+          else blades(c, x, y, tint("#9a7e4c"), 3, 9 * s, i, 0.1);
           break;
         case "cloudforest": // mossy trees, tree ferns and orchids
           if (r < 0.34) bigTree(c, x, y, (44 + hash(i, seed + 8) * 26) * s, far ? veg : shade(veg, (hash(i, 2) - 0.5) * 0.24), i);
@@ -4587,13 +4772,17 @@ html.reduce-motion .stamp { transform: none; }
         case "cavern": // giant mushrooms, crystals, stalagmites
           if (r < 0.22) giantMushroom(c, x, y, (26 + hash(i, 4) * 30) * s, i);
           else if (r < 0.4) crystal(c, x, y, (6 + hash(i, 3) * 6) * s, i);
-          else if (r < 0.75) { const hh = (10 + hash(i, 5) * 26) * s; c.fillStyle = tint(["#4a5866", "#3c4956", "#566472"][Math.floor(hash(i, 6) * 3)]); c.beginPath(); c.moveTo(x - 5 * s, y + 1); c.quadraticCurveTo(x - 1.5 * s, y - hh * 0.4, x, y - hh); c.quadraticCurveTo(x + 1.5 * s, y - hh * 0.4, x + 5.5 * s, y + 1); c.fill(); }
+          else if (r < 0.75) { // a stalagmite: a wet cone, ring on ring
+            const hh = (10 + hash(i, 5) * 26) * s, t5 = ramp(tint(["#5a6a7a", "#4a5868", "#66748a"][Math.floor(hash(i, 6) * 3)]));
+            limb(c, x, y + 1, x + (hash(i, 7) - 0.5) * 2, y - hh, 6.5 * s, 0.8, t5[2], 1.5);
+            c.strokeStyle = alpha(t5[0], 0.45); c.lineWidth = 0.6; c.beginPath(); for (let k = 1; k < hh / 4; k++) { const w = 3.6 * s * (1 - k * 4 / hh); c.moveTo(x - w, y - k * 4); c.quadraticCurveTo(x, y - k * 4 + 1.6, x + w, y - k * 4); } c.stroke();
+          }
           else mushroom(c, x, y, 5 * s, i);
           break;
         case "poppies":
           if (r < 0.72 && !winter) for (let k = 0; k < 3; k++) poppy(c, x + (k - 1) * 4.6 * s, y, (7 + hash(i * 3 + k, 7) * 8) * s, i * 3 + k, ["#e0402e", "#c82a2a", "#f05a3a"][k]);
           else if (r < 0.96) blades(c, x, y, tint(winter ? "#c8c8a0" : "#7f9a44"), 5, 9 * s, i);
-          else leafy(c, x, y, 40 * s, tint("#5f7f3a"), tint("#4a3423"), i);
+          else leafy(c, x, y, 40 * s, winter ? null : tint("#5f7f3a"), tint("#4a3423"), i);
           break;
         case "geothermal":
           if (r < 0.2) steam(c, x, y, 8 * s, i);
@@ -4602,8 +4791,8 @@ html.reduce-motion .stamp { transform: none; }
           else blades(c, x, y, tint("#9aa24e"), 4, 6 * s, i);
           break;
         case "prairie":
-          if (r < 0.78) { c.strokeStyle = r < 0.4 ? veg : shade(veg, -0.16); c.lineWidth = 1.1; c.beginPath(); for (let k = 0; k < 6; k++) { const dx = (k - 2.5) * 2.2, hh = (13 + hash(k, i) * 12) * s; c.moveTo(x + dx, y); c.quadraticCurveTo(x + dx + 1, y - hh * 0.6, x + dx + 5 * s, y - hh); } c.stroke(); }
-          else if (r < 0.92 && !winter) { blades(c, x, y, veg, 3, 9 * s, i); c.fillStyle = tint(hash(i, 5) < 0.5 ? "#f0c02e" : "#b86ac8"); c.beginPath(); c.arc(x, y - 12 * s, 2.4 * s, 0, 7); c.fill(); c.fillStyle = tint("#4a2e1e"); c.beginPath(); c.arc(x, y - 12.4 * s, 1 * s, 0, 7); c.fill(); }
+          if (r < 0.78) blades(c, x, y, r < 0.4 ? veg : shade(veg, -0.16), 4, 20 * s, i, 0.22);
+          else if (r < 0.92 && !winter) { blades(c, x, y, veg, 3, 9 * s, i); flower(c, x, y - 12 * s, 2.8 * s, tint(hash(i, 5) < 0.5 ? "#f0c02e" : "#b86ac8"), "#4a2e1e"); }
           else bush(c, x, y, 6 * s, dark);
           break;
         case "mediterranean":
@@ -4621,13 +4810,13 @@ html.reduce-motion .stamp { transform: none; }
           break;
         case "swamp":
           if (r < 0.45) reeds(c, x, y, (18 + hash(i, 2) * 10) * s, veg, i);
-          else if (r < 0.6) { c.strokeStyle = tint("#4a3a2a"); c.lineWidth = 2.2 * s; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y - 26 * s); c.moveTo(x + 1, y - 16 * s); c.lineTo(x + 8, y - 22 * s); c.stroke(); }
+          else if (r < 0.6) deadTree(c, x, y, 26 * s, i);
           else if (r < 0.8) { c.fillStyle = alpha(mix(horizon0, "#3a5a4a", 0.4), 0.8); c.beginPath(); c.ellipse(x, y + 1, 12 * s, 2.4 * s, 0, 0, 7); c.fill(); }
           else bush(c, x, y, 6 * s, dark);
           break;
         case "coast":
           if (r < 0.4) blades(c, x, y, veg, 4, 9 * s, i);
-          else if (r < 0.55) { c.strokeStyle = tint("#8a6a48"); c.lineWidth = 2.5 * s; c.beginPath(); c.moveTo(x - 9 * s, y - 1); c.lineTo(x + 9 * s, y - 3); c.stroke(); }
+          else if (r < 0.55) limb(c, x - 9 * s, y - 0.5, x + 10 * s, y - 3.4 * s, 3.4 * s, 1.6 * s, tint("#a08a6c"), 1.1); // driftwood
           else if (r < 0.7) boulder(c, x, y, 5 * s, tint("#8a8578"), i);
           break;
         case "volcanic":
@@ -4639,7 +4828,7 @@ html.reduce-motion .stamp { transform: none; }
         case "village":
           if (r < 0.28) house(c, x, y, 9 * s, i);
           else if (r < 0.5) { c.strokeStyle = tint("#6b4a2e"); c.lineWidth = 1.5; c.beginPath(); for (let k = 0; k < 3; k++) { c.moveTo(x + k * 6, y); c.lineTo(x + k * 6, y - 9 * s); } c.moveTo(x - 2, y - 6 * s); c.lineTo(x + 14, y - 6 * s); c.stroke(); }
-          else if (r < 0.7) leafy(c, x, y, 40 * s, pal("grove", "veg"), tint("#4a3423"), i);
+          else if (r < 0.7) leafy(c, x, y, 40 * s, winter ? null : pal("grove", "veg"), tint("#4a3423"), i);
           else blades(c, x, y, veg, 4, 7 * s, i);
           break;
         case "reef":
@@ -4650,7 +4839,7 @@ html.reduce-motion .stamp { transform: none; }
           break;
         case "seaice":
           if (r < 0.45) iceFloe(c, x, y, (6 + hash(i, 2) * 8) * s, i);
-          else if (r < 0.6) { c.fillStyle = tint("#ffffff"); c.beginPath(); c.ellipse(x, y, 12 * s, 4 * s, 0, Math.PI, 0); c.fill(); }
+          else if (r < 0.6) mound(c, x, y, 13 * s, 5 * s, tint("#e9f0f7"));
           else if (r < 0.68 && !far) { if (trackLat != null && trackLat < 0) penguin(c, x, y, 4 * s); else seal(c, x, y, 6 * s); }
           else if (r < 0.75) { c.fillStyle = alpha(tint("#5f8fb0"), 0.8); c.beginPath(); c.ellipse(x, y + 1, 10 * s, 1.6 * s, 0, 0, 7); c.fill(); }
           break;
@@ -4675,7 +4864,7 @@ html.reduce-motion .stamp { transform: none; }
         case "mars":
           if (r < 0.45) boulder(c, x, y, (3 + hash(i, 3) * 8) * s, tint(["#8a3a22", "#a8583a", "#6a2a1a"][Math.floor(hash(i, 4) * 3)]), i);
           else if (r < 0.6) crater(c, x, y, (5 + hash(i, 2) * 6) * s, tint("#a8583a"));
-          else if (r < 0.75) { c.fillStyle = alpha(tint("#d89a6a"), 0.7); c.beginPath(); c.ellipse(x, y, 12 * s, 3 * s, 0, Math.PI, 0); c.fill(); }
+          else if (r < 0.75) mound(c, x, y, 13 * s, 3.6 * s, tint("#c98a5c"));
           break;
         case "birch":
           if (r < 0.55) birchTree(c, x, y, (44 + hash(i, 6) * 26) * s, i);
@@ -4706,40 +4895,43 @@ html.reduce-motion .stamp { transform: none; }
           break;
         case "saltflat":
           if (r < 0.6) saltCrack(c, x, y, (9 + hash(i, 2) * 5) * s, i);
-          else if (r < 0.75) { c.fillStyle = tint("#f8f6f0"); c.beginPath(); c.ellipse(x, y, 6 * s, 3 * s, 0, Math.PI, 0); c.fill(); }
+          else if (r < 0.75) mound(c, x, y, 7 * s, 3.4 * s, tint("#efece4"));
           else if (r < 0.82) boulder(c, x, y, 4 * s, tint("#9a8a7a"), i);
           break;
         case "jungle":
           if (r < 0.32) bigTree(c, x, y, (48 + hash(i, seed + 8) * 30) * s, far ? veg : shade(veg, (hash(i, 2) - 0.5) * 0.2), i);
           else if (r < 0.45) palm(c, x, y, (36 + hash(i, 4) * 20) * s, i, hash(i, 5) - 0.5);
           else if (r < 0.75) fern(c, x, y, 13 * s, shade(veg, 0.12), i);
-          else if (r < 0.88) { bush(c, x, y, 8 * s, dark); c.fillStyle = tint(["#e0483a", "#f2a03a", "#e85a9a"][Math.floor(hash(i, 3) * 3)]); c.beginPath(); c.arc(x + 2, y - 7 * s, 2.2 * s, 0, 7); c.fill(); }
-          else { c.fillStyle = shade(veg, 0.05); for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(x + (k - 1) * 6 * s, y - 7 * s, 4 * s, 8 * s, (k - 1) * 0.6, 0, 7); c.fill(); } }
+          else if (r < 0.88) { bush(c, x, y, 8 * s, dark); flower(c, x + 2, y - 8 * s, 2.8 * s, tint(["#e0483a", "#f2a03a", "#e85a9a"][Math.floor(hash(i, 3) * 3)])); }
+          else { // broad leaves with a rib
+            const t5 = ramp(shade(veg, 0.05));
+            for (const k of [-2, 2, -1, 1, 0]) { const a = -1.57 + k * 0.52, r2 = (8 + hash(k + 3, i) * 3) * s, lx = x + Math.cos(a) * r2, ly = y - 1 + Math.sin(a) * r2, tone = toneOf(k * 0.25 * lightX + 0.3 - Math.abs(k) * 0.25); c.fillStyle = t5[tone]; c.beginPath(); leafAt(c, lx, ly, r2, a); c.fill(); c.strokeStyle = t5[Math.min(4, tone + 1)]; c.lineWidth = 0.6; c.beginPath(); c.moveTo(x, y - 1); c.lineTo(x + Math.cos(a) * r2 * 1.8, y - 1 + Math.sin(a) * r2 * 1.8); c.stroke(); }
+          }
           break;
         case "savanna":
           if (r < 0.14) acacia(c, x, y, (40 + hash(i, 6) * 22) * s, far ? veg : tint(winter ? "#7f8a4a" : "#6f8a3a"), i);
-          else if (r < 0.75) { c.strokeStyle = veg; c.lineWidth = 1; c.beginPath(); for (let k = 0; k < 6; k++) { c.moveTo(x + k * 1.6, y); c.quadraticCurveTo(x + k * 1.6 - 1, y - 9 * s, x + k * 1.6 + (hash(k, i) - 0.3) * 6, y - (13 + hash(k + 2, i) * 6) * s); } c.stroke(); }
-          else if (r < 0.85) { c.fillStyle = tint("#a8865a"); c.beginPath(); c.moveTo(x - 6 * s, y); c.quadraticCurveTo(x - 3 * s, y - 22 * s, x, y - 24 * s); c.quadraticCurveTo(x + 4 * s, y - 20 * s, x + 7 * s, y); c.fill(); } // termite mound
+          else if (r < 0.75) blades(c, x, y, veg, 4, 17 * s, i, 0.1);
+          else if (r < 0.85) { const mud = tint("#b08c5e"); limb(c, x + 3 * s, y, x + 4 * s, y - 13 * s, 6 * s, 2.4 * s, mud, 1.4); limb(c, x - 1 * s, y, x - 0.5 * s, y - 24 * s, 8.5 * s, 2.6 * s, mud, 1.4); } // termite mound
           else bush(c, x, y, 6 * s, dark);
           break;
         case "canyon":
           if (r < 0.3) hoodoo(c, x, y, (22 + hash(i, 3) * 26) * s, i);
           else if (r < 0.6) boulder(c, x, y, (5 + hash(i, 5) * 8) * s, tint(["#a55a36", "#8f4a2c", "#c27a4a"][Math.floor(hash(i, 6) * 3)]), i);
           else if (r < 0.8) bush(c, x, y, 5 * s, tint("#7d8a5a"));
-          else { c.fillStyle = tint("#4f6a3a"); c.beginPath(); c.moveTo(x - 6 * s, y); c.lineTo(x, y - 18 * s); c.lineTo(x + 6 * s, y); c.fill(); c.fillStyle = tint("#3a2a20"); c.fillRect(x - 1, y - 3, 2, 3); } // juniper
+          else { limb(c, x, y, x + 1, y - 7 * s, 2.6 * s, 1.6 * s, tint("#5a4434")); foliage(c, [[x - 2.6 * s, y - 6 * s, 4 * s], [x + 2.6 * s, y - 6.5 * s, 4 * s], [x, y - 10 * s, 4 * s], [x + 0.6 * s, y - 14 * s, 2.8 * s]], tint("#5a7544"), i, { leaf: 1.4 }); } // juniper
           break;
         case "glacier":
           if (r < 0.4) serac(c, x, y, (6 + hash(i, 2) * 8) * s, i);
           else if (r < 0.62) { c.fillStyle = tint("#5f8fb0"); c.beginPath(); c.ellipse(x, y + 1, 13 * s, 1.8 * s, 0, 0, 7); c.fill(); c.fillStyle = tint("#2f5a7a"); c.beginPath(); c.ellipse(x, y + 1.4, 9 * s, 0.9 * s, 0, 0, 7); c.fill(); } // crevasse
-          else if (r < 0.8) { c.fillStyle = tint("#ffffff"); c.beginPath(); c.ellipse(x, y, 12 * s, 5 * s, 0, Math.PI, 0); c.fill(); }
-          else if (r < 0.88) { [[6, 3], [4.5, 3], [3, 2.5]].reduce((yy, [ww, hh]) => { c.fillStyle = tint("#7d848c"); c.beginPath(); c.ellipse(x, yy - hh, ww * s, hh * s, 0, 0, 7); c.fill(); return yy - hh * 1.7 * s; }, y); } // cairn
+          else if (r < 0.8) mound(c, x, y, 13 * s, 6 * s, tint("#e9f0f7"));
+          else if (r < 0.88) [[6, 3], [4.6, 2.8], [3.2, 2.4]].reduce((yy, [ww, hh], k) => { boulder(c, x + (hash(k, i) - 0.5) * 2, yy, ww * s, tint("#7d848c"), i + k); return yy - hh * 1.5 * s; }, y); // cairn
           else boulder(c, x, y, 5 * s, tint("#8d98a3"), i);
           break;
         case "heath":
           if (r < 0.45) heather(c, x, y, (6 + hash(i, 3) * 4) * s, tint(autumn ? "#9a5a6a" : winter ? "#7a6a72" : "#a564a8"), i);
-          else if (r < 0.62) { bush(c, x, y, 7 * s, tint("#4f6234")); if (!winter) { c.fillStyle = tint("#f2c83a"); for (let k = 0; k < 7; k++) { c.beginPath(); c.arc(x + (hash(k, i) - 0.5) * 12 * s, y - (2 + hash(k + 5, i) * 6) * s, 1.3, 0, 7); c.fill(); } } } // gorse
+          else if (r < 0.62) foliage(c, [[x - 3.6 * s, y - 3 * s, 3.6 * s], [x + 3.6 * s, y - 3 * s, 3.6 * s], [x, y - 5 * s, 4.2 * s]], tint("#4f6234"), i, { leaf: 1.3, dots: winter ? null : [tint("#e0b02a"), tint("#f6d85a")], many: 6, dot: 1 }); // gorse
           else if (r < 0.8) blades(c, x, y, tint(autumn ? "#a8743a" : "#7a7a3a"), 5, 9 * s, i);
-          else if (r < 0.88) { c.fillStyle = tint("#7d7a74"); c.beginPath(); c.moveTo(x - 4 * s, y); c.lineTo(x - 3.4 * s, y - 24 * s); c.lineTo(x + 2 * s, y - 27 * s); c.lineTo(x + 4 * s, y); c.fill(); c.fillStyle = alpha(tint("#9aa86a"), 0.6); c.fillRect(x - 3 * s, y - 10 * s, 3 * s, 4 * s); } // standing stone
+          else if (r < 0.88) { limb(c, x, y, x - 0.8 * s, y - 26 * s, 8 * s, 5 * s, tint("#8a867e"), 1.12); c.fillStyle = alpha(tint("#9aa86a"), 0.7); for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(x + (hash(k, i) - 0.6) * 5 * s, y - (3 + hash(k + 6, i) * 15) * s, 1.4 * s, 0.9 * s, 0, 0, 7); c.fill(); } } // standing stone
           else boulder(c, x, y, 5 * s, tint("#7d7a70"), i);
           break;
         case "bamboo":
@@ -4782,7 +4974,7 @@ html.reduce-motion .stamp { transform: none; }
         case "city":
           if (r < 0.42) building(c, x, y, 7 * s, i);
           else if (r < 0.58) streetLamp(c, x, y, 7 * s);
-          else if (r < 0.74) { c.fillStyle = tint("#8a8a84"); c.fillRect(x - 4 * s, y - 4 * s, 8 * s, 4 * s); leafy(c, x, y - 4 * s, 26 * s, pal("grove", "veg"), tint("#4a3423"), i); }
+          else if (r < 0.74) { c.fillStyle = tint("#8a8a84"); c.fillRect(x - 4 * s, y - 4 * s, 8 * s, 4 * s); leafy(c, x, y - 4 * s, 26 * s, winter ? null : pal("grove", "veg"), tint("#4a3423"), i); }
           else if (r < 0.84) { c.strokeStyle = tint("#4a3a2a"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 7 * s, y - 5 * s); c.lineTo(x + 7 * s, y - 5 * s); c.moveTo(x - 6 * s, y); c.lineTo(x - 6 * s, y - 5 * s); c.moveTo(x + 6 * s, y); c.lineTo(x + 6 * s, y - 5 * s); c.moveTo(x - 7 * s, y - 9 * s); c.lineTo(x + 7 * s, y - 8 * s); c.stroke(); } // bench
           else blades(c, x, y, veg, 3, 6 * s, i);
           break;
@@ -4803,7 +4995,6 @@ html.reduce-motion .stamp { transform: none; }
           else boulder(c, x, y, 5 * s, tint("#a8a08a"), i);
           break;
       }
-      void gnd;
     }
     function landmark(c, w, x, y) {
       const ink = tint("#2a2622"), paint = "#e8b53d";
@@ -5213,7 +5404,7 @@ html.reduce-motion .stamp { transform: none; }
     const SEA_COLORS = { sea: ["#4f93b8", "#123e60"], coast: ["#6fb4c4", "#1f5a78"], tropical: ["#5fd6d0", "#1787a0"], reef: ["#7fe6dc", "#1c93a8"], basalt: ["#5f9a9e", "#173f50"], mediterranean: ["#4fb4cc", "#17588c"],
       seaice: ["#a8d0de", "#3f6f8c"], cavern: ["#3fb0a8", "#0a2a3a"], swamp: ["#6f7a4a", "#2c3420"], mangrove: ["#6f8f72", "#2f4a40"], water: ["#7fb0c4", "#2f6078"] };
     const seaOf = type => biomeOf(type).water || SEA_COLORS[type] || SEA_COLORS.water;
-    const flatOf = type => mix(seasonal(type, "ground", biomeOf(type).ground), biomeOf(type).far, 0.4);
+    const flatOf = type => mix(seasonal(type, "ground", biomeOf(type).ground), snowy(type) ? mix(biomeOf(type).far, "#e6edf5", 0.65) : biomeOf(type).far, 0.4);
     const steepOf = type => lookOf(type).rock || mix(biomeOf(type).far, "#6b6a68", 0.5);
     const sum = (w, fn) => { let v = 0; for (const k in w) v += w[k] * fn(k); return v; };
     const raw = (w, fn) => { const pairs = []; for (const k in w) pairs.push([fn(k), w[k]]); return unit(mixMany(pairs)); };
@@ -5221,8 +5412,8 @@ html.reduce-motion .stamp { transform: none; }
     // The pictures of trees, houses and far-off castles, by the same hand that
     // draws the ones near the trail. Painted in daylight; the shader dims them.
     const SPRITES = {
-      conifer: i => spruce(cx, 0, 0, 36 + i * 2, tint(winter ? "#4a6656" : ["#23452d", "#2c5034", "#1f3d2c", "#35583a"][i]), tint(winter ? "#e6eef2" : "#4a7048")),
-      round: i => leafy(cx, 0, 0, 34 + i * 2, tint(winter ? "#8a8578" : autumn ? ["#c9772b", "#d9a33a", "#a8552b", "#8f8a3a"][i] : ["#4f7a33", "#5d8a3a", "#456e30", "#6a9444"][i]), tint("#4a3423"), i + 3),
+      conifer: i => spruce(cx, 0, 0, 36 + i * 2, tint(["#23452d", "#2c5034", "#1f3d2c", "#35583a"][i]), tint("#5a8450")),
+      round: i => leafy(cx, 0, 0, 34 + i * 2, winter ? null : tint(autumn ? ["#c9772b", "#d9a33a", "#a8552b", "#8f8a3a"][i] : ["#4f7a33", "#5d8a3a", "#456e30", "#6a9444"][i]), tint("#4a3423"), i + 3),
       taiga: i => (i < 2 ? spruce(cx, 0, 0, 38 + i * 4, tint("#24402a"), tint("#3a5f3e")) : larch(cx, 0, 0, 38, i)),
       broad: i => bigTree(cx, 0, 0, 34 + i * 2, tint(["#2f6b2a", "#3f7a33", "#27592a"][i]), i),
       birch: i => birchTree(cx, 0, 0, 38 + i * 2, i), bamboo: i => stalks(cx, 0, 0, 40, i), blossom: i => blossom(cx, 0, 0, 34 + i, i), palm: i => palm(cx, 0, 0, 34 + i * 2, i, (i - 1) * 0.5),
@@ -5238,16 +5429,17 @@ html.reduce-motion .stamp { transform: none; }
     const FAR_COLORS = { berg: "#dcebf4", whitetown: "#f0ece0", lighthouse: "#ece4d6", arch: "#b0532f", pagoda: "#8a4a3c", palms: "#4a7a40", dome: "#c9b488" };
     const FAR_KINDS = ["castle", "tower", "spire", "windmill", "lighthouse", "pagoda", "arch", "palms", "berg", "dome", "whitetown"];
     const COUNTS = { conifer: 4, round: 4, taiga: 3, broad: 3, birch: 3, bamboo: 2, blossom: 3, palm: 3, acacia: 2, olive: 3, cypress: 2, dead: 2, gnarled: 3, mangrove: 2, bush: 2, house: 3, building: 4, ruin: 2, enchanted: 3, kelp: 2, ice: 2, glow: 3, far: FAR_KINDS.length };
+    const WINTRY = new Set(["conifer", "round", "taiga", "birch", "blossom", "dead", "gnarled", "bush", "house", "ruin", "enchanted", "bamboo"]);
     const spriteAt = {}; let cx = null;
     Object.keys(COUNTS).reduce((n, k) => { spriteAt[k] = n; return n + COUNTS[k]; }, 0);
     function paintAtlas() {
       const [cols, rows, cw, ch] = ATLAS, cv = document.createElement("canvas"), keep = sky; cv.width = cols * cw; cv.height = rows * ch; cx = cv.getContext("2d");
-      sky = skyAt(12); tintCache.clear();
+      sky = skyAt(12); tintCache.clear(); ramps.clear(); const lit = [sunny, frost]; festive = false; sunny = "#ffeca8";
       for (const k in COUNTS) for (let i = 0; i < COUNTS[k]; i++) {
         const n = spriteAt[k] + i; cx.save(); cx.beginPath(); cx.rect((n % cols) * cw + 1, Math.floor(n / cols) * ch + 1, cw - 2, ch - 2); cx.clip();
-        cx.translate((n % cols + 0.5) * cw, (Math.floor(n / cols) + 1) * ch - 2); cx.scale(2, 2); SPRITES[k](i); cx.restore();
+        cx.translate((n % cols + 0.5) * cw, (Math.floor(n / cols) + 1) * ch - 2); cx.scale(2, 2); frost = winter && WINTRY.has(k); SPRITES[k](i); cx.restore();
       }
-      sky = keep; tintCache.clear(); cx = null;
+      sky = keep; tintCache.clear(); ramps.clear(); cx = null; [sunny, frost] = lit; festive = true;
       return cv;
     }
 
@@ -5278,7 +5470,7 @@ html.reduce-motion .stamp { transform: none; }
         if (dens) trees = true;
         put(8, [spriteAt[kind], COUNTS[kind], dens * bw, high]);
       });
-      G.atlas([sm, southern, fest, spriteAt.far].join(), paintAtlas);
+      G.atlas([sm, southern, fest, spriteAt.far, lightX < 0].join(), paintAtlas);
       const mw = wSky.moon || 0, uw = wSky.underwater || 0, cw = wSky.cavern || 0, x = camX + W / 2, eye = H * 0.5 + (groundW(0) - camY) * 0.25;
       // now and then a castle, a spire, a windmill or a lighthouse in the distance
       const features = [];
@@ -5305,8 +5497,8 @@ html.reduce-motion .stamp { transform: none; }
         const sx = (i - 1) * step, m = clamp((camX + sx) / pxPerM, 0, L), w = weightsAt(m, tw), zk = (zoneAt(camX + sx) - 0.5) * 0.14, y = groundY(camX + sx);
         const wa = waterAt(m), only = {}; for (const k of WATER) if (w[k] > 0.003) only[k] = w[k];
         const water = wa.total > 0.003 ? [0, 1].map(q => unit(tint(mixMany(Object.entries(only).map(([k, v]) => [biomeOf(k).water[q], v]))))) : [[0, 0, 0], [0, 0, 0]];
-        const cols = [...unit(shade(blend(w, "ground"), zk)), 0, ...unit(blend(w, "deep")), sum(w, k => lookOf(k).columns || 0), ...[0, 1, 2, 3].map(q => sum(w, k => 0.55 * (lookOf(k).steep || [0.85, 0.25, 0, 0])[q] + 0.45 * (lookOf(k).flat || [0.15, 0, 0.75, 0])[q])),
-          ...water[0], wa.total, ...water[1], 0];
+        const cols = [...unit(shade(blend(w, "ground", k => (winter ? biomeOf(k).ground : seasonal(k, "ground", biomeOf(k).ground))), zk)), sum(w, grassOf), ...unit(blend(w, "deep", earthOf)), sum(w, k => lookOf(k).columns || 0), ...[0, 1, 2, 3].map(q => sum(w, k => 0.55 * (lookOf(k).steep || [0.85, 0.25, 0, 0])[q] + 0.45 * (lookOf(k).flat || [0.15, 0, 0.75, 0])[q])),
+          ...water[0], wa.total, ...water[1], sum(w, snowOf)];
         soilTop.push([sx, y, wa.total, waveAt(wa)]);
         for (const [q, yy, d] of [[0, y, 0], [1, H + 4, H + 4 - y]]) soil.set([sx, yy, d, d, ...cols], (i * 2 + q) * 24);
         if (wa.total > 0.03) wavy = true;
@@ -5344,6 +5536,59 @@ html.reduce-motion .stamp { transform: none; }
 
     // ================================================================ frame
     let drawn = 0;
+    // everything on the trail moves by whole pixels of the screen, together
+    const onPixel = wx => (Math.round(wx * dpr) - Math.round(camX * dpr)) / dpr;
+    const mainType = wx => { const w = weightsAt(clamp(wx / pxPerM, 0, L), tw); return Object.keys(w).reduce((p, k) => (w[k] > w[p] ? k : p)); };
+    // How much grass covers the ground of a biome, and the earth under it.
+    const grassOf = type => lookOf(type).turf || smooth(((lookOf(type).flat || [0, 0, 0.75])[2] - 0.15) / 0.4) * (biomeOf(type).water || SPACE.has(type) ? 0 : 1);
+    const earthOf = type => lookOf(type).soil || mix(biomeOf(type).deep, "#5f4632", 0.72 * grassOf(type));
+    const snowOf = type => (COLDS.has(type) ? 1 : snowy(type) ? 0.5 : FD && FD.snow && !SPACE.has(type) && !WATER.includes(type) ? 0.22 : 0);
+    const grass3 = [[], [], []];
+    const blade = (c, x, y, h, to, w) => { c.moveTo(x - w, y); c.quadraticCurveTo(x + to * 0.2 - w * 0.6, y - h * 0.6, x + to, y - h); c.quadraticCurveTo(x + to * 0.2 + w, y - h * 0.52, x + w, y); };
+    /** Blades along the edge of the trail, painted by stretches of 96 px; low ones hide the feet of what grows there. */
+    function fringe(c, low) {
+      const T = 96, cell = low ? 5 : 3.4;
+      for (let q = Math.floor((camX - 8) / T); q * T < camX + W + 8; q++) {
+        const from = q * T, ws = [0, 0.5, 1].map(k => weightsAt(clamp((from + k * T) / pxPerM, 0, L), tw));
+        if (!ws.some(w => sum(w, grassOf) > 0.05)) continue;
+        const tops = Array.from({ length: 9 }, (_, k) => groundW(from + k * T / 8)), foot = Math.max(...tops) + 2;
+        stamp(c, `edge ${low} ${q}`, onPixel(from + T / 2), foot - camY + H * 0.74, T / 2 + 8, foot - Math.min(...tops) + 16, (k, px, py) => {
+          grass3.forEach(l => { l.length = 0; });
+          for (let i = Math.ceil(from / cell); i < (from + T) / cell; i++) {
+            const wx = i * cell + hash(i, seed + 31) * cell, w = ws[Math.round(clamp((wx - from) / T, 0, 1) * 2)];
+            if (wx < 0 || wx > worldW || hash(i, seed + 32) > sum(w, grassOf) * (sum(w, k2 => (snowy(k2) ? 1 : 0)) > 0.5 ? 0.3 : 0.95) || rm.ugWeight(wx / pxPerM, ugRamp) > 0.25) continue;
+            const tall = (low ? 3.4 : 3 + 6 * vnoise(wx / 23, seed + 33)) * (0.7 + hash(i, seed + 34) * 0.6);
+            grass3[Math.abs(i % 3)].push([px + wx - from - T / 2, py - foot + groundW(wx) + (low ? 4 : 1.6), tall + (low ? 2 : 0), (hash(i, seed + 35) - 0.45) * tall * 0.9, 0.8]);
+          }
+          grass3.forEach((list, n) => {
+            const g = k.createLinearGradient(px - T / 2, 0, px + T / 2, 0); ws.forEach((w, s2) => g.addColorStop(s2 / 2, ramp(blend(w, "veg", growing))[n + 1 + (n === 2 && !low ? 1 : 0)]));
+            k.fillStyle = g; k.beginPath(); for (const p of list) blade(k, ...p); k.fill();
+          });
+        }, { raw: true });
+      }
+    }
+    // The dark ground nearest to the eye slides faster than the trail: clumps of
+    // grass, or stones where nothing grows. Two rows, painted by stretches of 160 px.
+    function nearest(c) {
+      const T = 160;
+      for (const [speed, base, tall, dark, sd] of [[1.18, 9, 0.8, 0.45, 80], [1.4, 3, 1.15, 0.72, 70]]) {
+        const at = Math.round(camX * speed * dpr) / dpr;
+        for (let q = Math.floor((at - 24) / T); q * T < at + W + 24; q++) stamp(c, `near ${sd} ${q}`, q * T + T / 2 - at, H, T / 2 + 24, 64, (k, px, py) => {
+          const from = q * T, x0 = px - T / 2, top = x => py - base - fbm((from + x) / 120, seed + sd, 3) * 15;
+          // the trail's biome where this stretch crosses the middle of the picture
+          const w3 = [0, 0.5, 1].map(u => weightsAt(clamp((((q + u) * T - W / 2) / speed + W / 2) / pxPerM, 0, L), tw)), g = k.createLinearGradient(x0, 0, x0 + T, 0);
+          w3.forEach((w, n) => g.addColorStop(n / 2, mix(blend(w, "deep", k2 => mix(biomeOf(k2).deep, snowy(k2) ? "#56606e" : biomeOf(k2).ground, snowy(k2) ? 0.7 : 0.25)), "#05070a", dark)));
+          k.fillStyle = g; k.beginPath(); k.moveTo(x0 - 1, py); for (let x = -1; x <= T + 1; x += 3) k.lineTo(x0 + x, top(x)); k.lineTo(x0 + T + 1, py); k.fill(); // 1 px over the next stretch: no seam
+          k.beginPath();
+          for (let i = Math.ceil(from / 13); i < (from + T) / 13; i++) {
+            const x = i * 13 + hash(i, seed + sd + 1) * 9 - from, w = w3[Math.round(clamp(x / T, 0, 1) * 2)], grass = sum(w, k2 => (WATER.includes(k2) ? 0.5 : grassOf(k2))), y = top(x) + 2, r = hash(i, seed + sd + 2), n = 4 + Math.floor(r * 9);
+            if (r < 0.62 * grass) for (let j2 = 0; j2 < n; j2++) { const h = (7 + hash(i * 9 + j2, sd) * 13) * tall, dx = (j2 - n / 2) * 2; blade(k, x0 + x + dx, y, h, dx * 1.5 + (hash(i * 9 + j2, sd + 1) - 0.5) * h * 0.6, 0.9); }
+            else if (r > 0.9) { const s = (4 + hash(i, sd + 3) * 6) * tall; [[-1, 0], [-0.7, 0.5], [0, 0.75], [0.8, 0.4], [1, 0]].forEach(([u, v], n2) => (n2 ? k.lineTo(x0 + x + u * s, y - v * s) : k.moveTo(x0 + x + u * s, y - v * s))); }
+          }
+          k.fill();
+        }, { raw: true });
+      }
+    }
     function draw() {
       const now = performance.now(), was = look;
       // the share k of the way a 60 Hz screen covers in one frame, for the time that really passed
@@ -5366,7 +5611,7 @@ html.reduce-motion .stamp { transform: none; }
       camX = camFor(look);
       recenter.hidden = Math.abs(away) < 40;
       camY += (viewGround() - camY) * (camY === 0 ? 1 : ease(0.2));
-      lightAt(hikerM);
+      lightAt(hikerM); lightBrush();
       horizon = hazeColor();
       b = skyLayer.c; b.clearRect(0, 0, W, H);
 
@@ -5542,7 +5787,7 @@ html.reduce-motion .stamp { transform: none; }
             const round = (w.grove || 0) + (w.birch || 0) + (w.mangrove || 0) + (w.vineyard || 0) + (w.lavender || 0) + (w.jungle || 0) + (w.sakura || 0) + (w.enchanted || 0) + (w.ruins || 0) + (w.cloudforest || 0) + (w.mediterranean || 0);
             if ((w.savanna || 0) > 0.5) { b.fillStyle = col; b.beginPath(); b.ellipse(sx, mid.tops[k] - 7, 7, 2, 0, 0, 7); b.fill(); b.fillRect(sx - 0.6, mid.tops[k] - 6, 1.2, 7); }
             else if (round > (w.forest || 0) && hash(i, 4) < 0.7) { b.fillStyle = col; b.beginPath(); b.arc(sx, mid.tops[k] - 4, 4 + hash(i, 3) * 3, 0, 7); b.fill(); }
-            else spruce(b, sx, mid.tops[k] + 3, 9 + hash(i, seed + 12) * 11, col, null);
+            else stamp(b, `mid ${i}`, sx, mid.tops[k] + 3, 10, 24, (c, px, py) => { frost = snowy(mainType(camX + sx)); festive = false; spruce(c, px, py, 9 + hash(i, seed + 12) * 11, col, null); }, { raw: true });
           }
         }
         // morning fog in the valleys
@@ -5587,10 +5832,12 @@ html.reduce-motion .stamp { transform: none; }
         }
         b.restore();
       }
-      b.strokeStyle = rimGrad; b.lineWidth = 2; b.beginPath();
-      for (let sx = -2; sx <= W + 4; sx += 3) { const y = groundY(camX + sx) + 0.5; sx === -2 ? b.moveTo(sx, y) : b.lineTo(sx, y); }
-      b.stroke();
-      if (FD && FD.snow && wSky.underwater + wSky.moon + wSky.mars < 0.5) { // a festive dusting of snow, even under palm trees
+      if (!deep) {
+        b.strokeStyle = rimGrad; b.lineWidth = 2; b.beginPath();
+        for (let sx = -2; sx <= W + 4; sx += 3) { const y = groundY(camX + sx) + 0.5; sx === -2 ? b.moveTo(sx, y) : b.lineTo(sx, y); }
+        b.stroke();
+      }
+      if (!deep && FD && FD.snow && wSky.underwater + wSky.moon + wSky.mars < 0.5) { // a festive dusting of snow, even under palm trees
         b.strokeStyle = alpha("#ffffff", 0.85); b.lineWidth = 2.6; b.beginPath();
         for (let sx = -2; sx <= W + 4; sx += 3) { const y = groundY(camX + sx) - 0.2 + Math.sin((camX + sx) / 7) * 0.4; sx === -2 ? b.moveTo(sx, y) : b.lineTo(sx, y); }
         b.stroke();
@@ -5621,10 +5868,10 @@ html.reduce-motion .stamp { transform: none; }
         for (const k in w) { if (r < w[k]) { type = k; break; } r -= w[k]; }
         zone = zoneAt(camX + sx);
         if (hash(i, seed + 23) > biomeOf(type).deco * 0.8 * patchAt(camX + sx)) continue;
-        b.save(); b.globalAlpha = 0.55; drawDeco(b, type, sx, groundY(camX + sx) - 5, 0.62, i + 50000, true); b.restore();
+        stamp(b, `far ${type} ${i}`, onPixel(camX + sx), groundY(camX + sx) - 4, 42, 72, (c, px, py) => drawDeco(c, type, px, py, 0.62, i + 50000, true), { haze: horizon, raw: WATER.includes(type) });
       }
 
-      drawCave();
+      drawCave(); fringe(b, false);
 
       // the walked trail: a blaze line along the ground
       const hx = walkedM * pxPerM;
@@ -5647,18 +5894,23 @@ html.reduce-motion .stamp { transform: none; }
         const w = weightsAt(m, tw); let r = hash(i, seed + 6), type = "meadow";
         for (const k in w) { if (r < w[k]) { type = k; break; } r -= w[k]; }
         zone = zoneAt(wx);
-        if (FD && FD.ground && hash(i, seed + 801) < 0.04 && !nearSet(wx) && !SPACE.has(type)) { festGround(b, FD.ground[Math.floor(hash(i, seed + 802) * FD.ground.length)], wx - camX, groundY(wx) + 2, i); continue; }
+        if (FD && FD.ground && hash(i, seed + 801) < 0.04 && !nearSet(wx) && !SPACE.has(type) && !WATER.includes(type)) { festGround(b, FD.ground[Math.floor(hash(i, seed + 802) * FD.ground.length)], wx - camX, groundY(wx) + 2, i); continue; }
         if (hash(i, seed + 9) > biomeOf(type).deco * patchAt(wx) || nearSet(wx)) continue;
-        drawDeco(b, type, wx - camX, groundY(wx) + 2, 1, i, false);
+        stamp(b, `${type} ${i}`, onPixel(wx), groundY(wx) + 2, 62, 104, (c, px, py) => drawDeco(c, type, px, py, 1, i, false), { raw: WATER.includes(type), foot: 11 });
       }
-      zone = 0.5;
+      zone = 0.5; fringe(b, true);
       for (const sp of setPieces()) {
-        b.save(); SP[sp.name](b, sp.wx - camX, groundY(sp.wx) + 2, sp.q); b.restore();
+        frost = snowy(mainType(sp.wx)); festive = true;
+        if (sp.name === "windmillNear") { b.save(); SP.windmillNear(b, sp.wx - camX, groundY(sp.wx) + 2, sp.q); b.restore(); } // its sails turn
+        else stamp(b, `set ${sp.q}`, onPixel(sp.wx), groundY(sp.wx) + 2, 120, 130, (c, px, py) => SP[sp.name](c, px, py, sp.q), { foot: 20 });
       }
       // waypoint landmarks
       for (const w of wps) {
         const wx = w.at_m * pxPerM, x = wx - camX;
-        if (x > -80 && x < W + 80) landmark(b, w, x, groundY(wx) + 2);
+        if (x < -80 || x > W + 80) continue;
+        frost = snowy(mainType(wx)); festive = true;
+        if (w.kind === "windmill") landmark(b, w, x, groundY(wx) + 2);
+        else stamp(b, `stop ${w.id} ${w.at_m}`, onPixel(wx), groundY(wx) + 2, 100, 120, (c, px, py) => landmark(c, w, px, py), { foot: 16 });
       }
 
       // ---- objects: fade in as the hiker approaches, out after passing ----
@@ -5700,30 +5952,13 @@ html.reduce-motion .stamp { transform: none; }
       ].filter(Boolean));
       if (opts.onView) opts.onView(camX / pxPerM, (camX + W) / pxPerM, hikerM);
       drawFx(performance.now() / 1000); startFx();
-      raf = walkStart || look !== lookTo || turn !== face ? requestAnimationFrame(draw) : 0;
+      raf = walkStart || look !== lookTo || turn !== face || stale ? requestAnimationFrame(draw) : 0;
     }
 
     // ---- foreground canvas: labels, teammates, the hiker ----
     function drawFront() {
       f.clearRect(0, 0, W, H);
-      // a dark near foreground that slides faster than the trail: depth
-      {
-        const fx = camX * 1.35, fgGrad = f.createLinearGradient(0, 0, W, 0);
-        for (let k = 0; k <= 6; k++) {
-          const w = weightsAt(clamp((camX + (k / 6) * W) / pxPerM, 0, L), tw);
-          fgGrad.addColorStop(k / 6, mix(blend(w, "deep"), "#05070a", 0.45));
-        }
-        f.fillStyle = fgGrad; f.beginPath(); f.moveTo(0, H);
-        for (let sx = -4; sx <= W + 4; sx += 4) f.lineTo(sx, H - 14 - fbm((fx + sx) / 120, seed + 70, 3) * 16);
-        f.lineTo(W, H); f.closePath(); f.fill();
-        f.strokeStyle = f.fillStyle; f.lineWidth = 1.3; f.beginPath();
-        for (let i = Math.floor(fx / 7); i < (fx + W) / 7; i++) {
-          if (hash(i, seed + 71) > 0.45) continue;
-          const sx = i * 7 - fx, y = H - 14 - fbm((fx + sx) / 120, seed + 70, 3) * 16, hh = 6 + hash(i, seed + 72) * 10;
-          f.moveTo(sx, y + 2); f.quadraticCurveTo(sx + 1, y - hh * 0.5, sx + (hash(i, 73) - 0.5) * 6, y - hh);
-        }
-        f.stroke();
-      }
+      nearest(f);
       const hxS = hikerM * pxPerM - camX, hyS = groundY(hikerM * pxPerM) - 26;
       const ugAt = rm.ugWeight(hikerM, ugRamp * 0.5);
       if (ugAt > 0.01) { // deep in the mountain: only the hiker's light
@@ -5846,7 +6081,7 @@ html.reduce-motion .stamp { transform: none; }
     }
 
     function resize() {
-      W = host.clientWidth || 300; dpr = opts.dpr || window.devicePixelRatio || 1;
+      W = host.clientWidth || 300; dpr = opts.dpr || window.devicePixelRatio || 1; stamps.clear();
       if (!fx.parentNode) host.insertBefore(fx, fxSlot);
       for (const [cv, c] of [[bg, bgc], [skyLayer.cv, skyLayer.c], [plantLayer.cv, plantLayer.c], [fg, f], [fx, x2]]) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); }
       draw();

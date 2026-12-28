@@ -166,3 +166,55 @@ test("a tunnel opens into a cavern: the underground world isn't hidden by the ro
   expect((await look(page, 0, [0, 0, 0.7, 0.5])).light).toBeLessThan(open.light);
   expect(p.errors).toEqual([]);
 });
+
+test("the ground under the trail: turf over earth in summer, snow over earth in winter", async ({ page }) => {
+  const st = route([[0, "forest"]]), p = await openPanel(page, data(st), { webgl: true }), bands = {};
+  await ready(page);
+  for (const [season, day] of [["summer", "2026-07-15T12:00:00Z"], ["winter", "2026-01-20T12:00:00Z"]]) {
+    await page.clock.setFixedTime(new Date(day));
+    await p.update(data(st));
+    // the light just under the trail and deeper, by the hiker's feet
+    bands[season] = [(await look(page, 0, [0.3, 0.775, 0.1, 0.015])).light, (await look(page, 0, [0.3, 0.87, 0.1, 0.02])).light];
+  }
+  expect(bands.winter[0]).toBeGreaterThan(bands.summer[0] + 60);
+  expect(bands.winter[0]).toBeGreaterThan(bands.winter[1] + 60);
+  expect(Math.abs(bands.winter[1] - bands.summer[1])).toBeLessThan(25); // the same earth
+  expect(p.errors).toEqual([]);
+});
+
+test("trees and grass are where they were when the hiker comes back to them", async ({ page }) => {
+  const p = await openPanel(page, data(route([[0, "grove"]]))), scene = page.locator(".scene");
+  const small = () => page.evaluate(() => { // the picture in 60 x 20 blocks, below the sky
+    const from = document.querySelector(".scene canvas"), to = document.createElement("canvas"), c = to.getContext("2d"); to.width = 60; to.height = 20;
+    c.imageSmoothingQuality = "high"; c.drawImage(from, 0, from.height * 0.45, from.width * 0.7, from.height * 0.5, 0, 0, 60, 20);
+    return [...c.getImageData(0, 0, 60, 20).data];
+  });
+  const before = await small(), apart = async () => (await small()).reduce((n, v, i) => n + Math.abs(v - before[i]), 0) / before.length;
+  await scene.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Shift+ArrowLeft");
+  await expect.poll(apart).toBeGreaterThan(7);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".scene .recenter")).toBeHidden();
+  await expect.poll(apart).toBeLessThan(3);
+  expect(p.errors).toEqual([]);
+});
+
+test("nobody leaves presents or snowmen on the water at Christmas", async ({ page }) => {
+  const reds = () => page.evaluate(() => { // ribbons, scarves and candy canes
+    const c = document.querySelector(".scene canvas"), px = c.getContext("2d").getImageData(0, c.height * 0.5, c.width, c.height * 0.4).data; let n = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i] > 130 && px[i + 1] < 80 && px[i + 2] < 90) n++;
+    return n;
+  });
+  const p = await openPanel(page, data(route([[0, "meadow"]]))), found = {};
+  for (const day of ["2026-12-25", "2026-01-20"]) {
+    await page.clock.setFixedTime(new Date(day + "T12:00:00Z"));
+    for (const type of ["meadow", "river", "lake"]) {
+      let n = 0;
+      for (const k of [0.2, 0.42, 0.64, 0.86]) { await p.update(data(route([[0, type]], k))); n += await reds(); }
+      found[type] = n - (found[type] || 0);
+    }
+  }
+  expect(found.meadow).toBeLessThan(-10); // more red at Christmas than in January
+  expect([found.river, found.lake]).toEqual([0, 0]); // only the red boat by the jetty, all year round
+  expect(p.errors).toEqual([]);
+});

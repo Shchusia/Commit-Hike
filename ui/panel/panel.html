@@ -3149,7 +3149,7 @@ html.reduce-motion .stamp { transform: none; }
       const pic = node.tagName === "IMG" && !/\.gif$/i.test(o.asset) ? node : null;
       if (pic) pic.onload = () => kick();
       const box = el("div", { class: "obj" + (o.layer === "far" ? " far" : ""), style: `height:${size}px;opacity:0` }, pic ? [] : [node]);
-      if (o.caption) box.append(el("span", { class: "cap", text: o.caption, style: "opacity:0" }));
+      if (o.caption) box.append(el("span", { class: "cap", text: o.caption, style: `opacity:0;top:calc(100% + ${Math.min(0, o.lift_px || 0)}px)` }));
       objLayer.append(box);
       if (node.tagName === "DIV") requestAnimationFrame(() => { // scale static HTML to the wanted height
         const h = node.getBoundingClientRect().height, want = size;
@@ -3159,17 +3159,21 @@ html.reduce-motion .stamp { transform: none; }
       });
       return { o, box, pic, size, wx: (o.at_m + (o.offset_m || 0)) * pxPerM, cap: box.querySelector(".cap") };
     }).filter(Boolean);
+    const isFar = it => it.o.layer === "far", inTunnel = m => rm.ugWeight(m, ugRamp) > 0.5;
+    const footY = it => groundY(it.wx) + 3 - (it.o.lift_px || 0);
+    /** Does a picture stand at the stop, in the place of the panel's own landmark? */
+    const pictured = w => objects.find(it => it.pic && !isFar(it) && !(it.o.lift_px > 0) && Math.abs(it.o.at_m - w.at_m) * pxPerM < 30);
     /** A route's picture with its foot at (x, y), in the light of the scene. */
     function picture(c, it, x, y, haze) {
-      const iw = it.pic.naturalWidth, h = it.size, w = iw && h * iw / it.pic.naturalHeight;
+      const iw = it.pic.naturalWidth, h = Math.min(it.size, H * 0.72 - (it.o.lift_px || 0)), w = iw && h * iw / it.pic.naturalHeight; // a tall one fits the scene
       if (!w) return; // still loading, or broken
-      frost = snowy(mainType(it.wx));
+      frost = snowy(mainType(it.wx)) && !inTunnel(it.o.at_m);
       stamp(c, `object ${it.o.id}`, x, y, w / 2 + 2, h + 2, (k, px, py) => {
         k.imageSmoothingQuality = "high"; k.drawImage(it.pic, px - w / 2, py - h, w, h);
         k.globalCompositeOperation = "source-atop"; // the same dusk and night as tint()
         for (const [col, a] of [["#8a5a5a", 0.14 * sky.warm], ["#0a1330", 0.58 * sky.night]]) { k.globalAlpha = a; k.fillStyle = col; k.fillRect(0, 0, w + 4, h + 14); }
         k.globalAlpha = 1; k.globalCompositeOperation = "source-over";
-      }, { haze });
+      }, { haze, picture: true }); // a brush of its own: no grain over it
     }
 
     // ================================================================ the brush
@@ -3256,7 +3260,7 @@ html.reduce-motion .stamp { transform: none; }
       for (let k = 0; k < 420; k++) { const x = hash(k, 1) * 96, y = hash(k, 2) * 96, l = 3 + hash(k, 3) * 7; g.strokeStyle = hash(k, 4) < 0.5 ? "rgba(255,250,230,0.07)" : "rgba(10,14,40,0.09)"; g.lineWidth = 0.8 + hash(k, 5) * 1.6; g.beginPath(); line(g, x, y, x + l, y - l * 0.35 + hash(k, 6) * 2); g.stroke(); }
       return (grain = c.createPattern(cv, "repeat"));
     }
-    function finish(cv, c, w, h, ground, haze) {
+    function finish(cv, c, w, h, ground, haze, grainy) {
       scratch.width = cv.width; scratch.height = cv.height; sc.setTransform(dpr, 0, 0, dpr, 0, 0);
       const edge = (dx, dy, col, a) => { // the part of the picture's edge that faces (-dx, -dy)
         sc.globalCompositeOperation = "copy"; sc.drawImage(cv, 0, 0, w, h); sc.globalCompositeOperation = "destination-out"; sc.drawImage(cv, dx, dy, w, h);
@@ -3264,7 +3268,7 @@ html.reduce-motion .stamp { transform: none; }
         c.globalAlpha = a; c.drawImage(scratch, 0, 0, w, h); c.globalAlpha = 1;
       };
       c.save(); c.globalCompositeOperation = "source-atop";
-      c.fillStyle = grainOf(c); c.fillRect(0, 0, w, h);
+      if (grainy) { c.fillStyle = grainOf(c); c.fillRect(0, 0, w, h); }
       edge(lightX * 1.5, -1.1, "#0a1030", 0.32); edge(-lightX * 1.1, 1, sunny, 0.34);
       if (frost) edge(0, 2, tint("#f4f8fc"), 0.92);
       const g = c.createLinearGradient(0, ground - 9, 0, ground + 1); g.addColorStop(0, "rgba(8,12,30,0)"); g.addColorStop(1, "rgba(8,12,30,0.3)"); c.fillStyle = g; c.fillRect(0, ground - 9, w, 20);
@@ -3280,7 +3284,7 @@ html.reduce-motion .stamp { transform: none; }
         const w = half * 2, h = up + (o.low || 12); cv = document.createElement("canvas"); cv.width = Math.ceil(w * dpr); cv.height = Math.ceil(h * dpr);
         const k = cv.getContext("2d"); k.setTransform(dpr, 0, 0, dpr, 0, 0); lamps = [];
         paint(k, half, up); const last = lamps; lamps = null;
-        if (!o.raw) finish(cv, k, w, h, up, o.haze);
+        if (!o.raw) finish(cv, k, w, h, up, o.haze, !o.picture);
         if (o.foot) { const g = k.createRadialGradient(half, up * 7, 0, half, up * 7, o.foot); g.addColorStop(0, "rgba(6,10,26,0.42)"); g.addColorStop(1, "rgba(6,10,26,0)"); k.save(); k.globalCompositeOperation = "destination-over"; k.scale(1, 1 / 7); k.fillStyle = g; k.fillRect(half - o.foot, up * 7 - o.foot, o.foot * 2, o.foot * 2); k.restore(); }
         for (const fn of last) fn();
         if (stamps.size > 420) stamps.delete(stamps.keys().next().value);
@@ -4856,7 +4860,7 @@ html.reduce-motion .stamp { transform: none; }
     function weatherAt(w) {
       const m = clamp((camX + W / 2) / pxPerM, 0, L), space = sum(w, k => (SPACE.has(k) ? 1 : 0)), own = ownWeather(w, rm.hasElev ? rm.elevAt(m) : 0);
       const open = 1 - clamp(rm.ugWeight(m, ugRamp), 0, 1), lively = AMBIENT && space < 0.5 ? open : 0; // nothing falls in a tunnel or in space
-      const [cloud, rain, snow, fog, wind, thunder] = lively ? storyWeather(route.story_time, hikerM, 700 / pxPerM, own) : own;
+      const [cloud, rain, snow, fog, wind, thunder] = lively ? storyWeather(route.story_time, hikerM, 300 / pxPerM, own) : own;
       // on a holiday with snow the rain falls as snow, and it falls from a fair sky too
       const holiday = FD && FD.snow && winter && space < 0.5 && !tellsWeather;
       return { rain: holiday ? 0 : rain * lively, snow: holiday ? Math.max(Math.max(snow, rain) * lively, 0.35 * open) : snow * lively,
@@ -5808,7 +5812,7 @@ html.reduce-motion .stamp { transform: none; }
       // cave air inside the tunnel hides the sky and distant land
       b.fillStyle = tint("#0e0c0b");
       b.beginPath();
-      cols.forEach(([sx, w, g], i) => { const y = w >= 0.999 ? vault(g) : g; i ? b.lineTo(sx, y) : b.moveTo(sx, y); });
+      cols.forEach(([sx, w, g], i) => { const y = w >= 0.999 ? vault(g) - 6 : g; i ? b.lineTo(sx, y) : b.moveTo(sx, y); });
       for (let i = cols.length - 1; i >= 0; i--) b.lineTo(cols[i][0], cols[i][2] + 1);
       b.closePath(); b.fill();
       // the rock: a slope up to the mouth, a vault above the tunnel
@@ -5955,7 +5959,7 @@ far: i => farFeature(cx, FAR_KINDS[i], 0, 0),
         const wa = waterAt(m), only = {}; for (const k of WATER) if (w[k] > 0.003) only[k] = w[k];
         const water = wa.total > 0.003 ? [0, 1].map(q => unit(tint(mixMany(Object.entries(only).map(([k, v]) => [biomeOf(k).water[q], v]))))) : [[0, 0, 0], [0, 0, 0]];
         const cols = [...unit(shade(blend(w, "ground", k => (winter ? biomeOf(k).ground : seasonal(k, "ground", biomeOf(k).ground))), zk)), sum(w, grassOf), ...unit(blend(w, "deep", earthOf)), sum(w, k => lookOf(k).columns || 0), ...[0, 1, 2, 3].map(q => sum(w, k => 0.55 * (lookOf(k).steep || [0.85, 0.25, 0, 0])[q] + 0.45 * (lookOf(k).flat || [0.15, 0, 0.75, 0])[q])),
-          ...water[0], wa.total, ...water[1], sum(w, snowOf)];
+          ...water[0], wa.total, ...water[1], snowAt(m)];
         soilTop.push([sx, y, wa.total, waveAt(wa)]);
         for (const [q, yy, d] of [[0, y, 0], [1, H + 4, H + 4 - y]]) soil.set([sx, yy, d, d, ...cols], (i * 2 + q) * 24);
         if (wa.total > 0.03) wavy = true;
@@ -5995,6 +5999,7 @@ far: i => farFeature(cx, FAR_KINDS[i], 0, 0),
     const grassOf = type => lookOf(type).turf || smooth(((lookOf(type).flat || [0, 0, 0.75])[2] - 0.15) / 0.4) * (biomeOf(type).water || SPACE.has(type) ? 0 : 1);
     const earthOf = type => lookOf(type).soil || mix(biomeOf(type).deep, "#5f4632", 0.72 * grassOf(type));
     const snowOf = type => (COLDS.has(type) ? 1 : snowy(type) ? 0.5 : FD && FD.snow && winter && !SPACE.has(type) && !WATER.includes(type) ? 0.22 : 0);
+    const snowAt = m => sum(weightsAt(clamp(m, 0, L), tw), snowOf) * (1 - rm.ugWeight(m, ugRamp)); // none in a tunnel
     const grass3 = [[], [], []];
     const blade = (c, x, y, h, to, w) => { c.moveTo(x - w, y); c.quadraticCurveTo(x + to * 0.2 - w * 0.6, y - h * 0.6, x + to, y - h); c.quadraticCurveTo(x + to * 0.2 + w, y - h * 0.52, x + w, y); };
     /** Blades along the edge of the trail, painted by stretches of 96 px; low ones hide the feet of what grows there. */
@@ -6260,14 +6265,12 @@ frost = snowy(best); festive = false;
       }
 
       // where the route's objects are now; far ones stand on the distant hills
-      const isFar = it => it.o.layer === "far";
       const objX = it => (isFar(it) ? (it.wx - camX - W * HIKER_AT) * 0.45 + W * HIKER_AT : it.wx - camX);
-      const objY = (it, x) => (isFar(it) ? mid.tops[clamp(Math.round((x + 3) / 3), 0, mid.tops.length - 1)] + 4 : groundY(it.wx) + 3) - (it.o.lift_px || 0);
+      const objY = (it, x) => (isFar(it) ? mid.tops[clamp(Math.round((x + 3) / 3), 0, mid.tops.length - 1)] + 4 - (it.o.lift_px || 0) : footY(it));
       const objVis = it => { // pictures on the trail stand there all the time, the others fade in as the hiker approaches and out after passing
         const d = Math.abs(it.o.at_m - hikerM), fd = Math.max(1, it.o.fade_m);
         return (it.pic && !isFar(it)) || d <= fd * 0.3 ? 1 : d >= fd ? 0 : smooth(1 - (d - fd * 0.3) / (fd * 0.7));
       };
-      const pictured = wx => objects.some(it => it.pic && !isFar(it) && !(it.o.lift_px > 0) && Math.abs(it.wx - wx) < 30);
       for (const it of objects) {
         const x = objX(it), vis = objVis(it);
         if (!it.pic || !isFar(it) || vis <= 0.001 || x < -800 || x > W + 800) continue;
@@ -6314,7 +6317,7 @@ frost = snowy(best); festive = false;
       }
       if (!deep) { // snow on the ground, as deep as in the 3D picture; on a holiday even under palm trees
         const low = []; b.fillStyle = tint("#eef4fb"); b.beginPath();
-        for (let sx = -4; sx <= W + 6; sx += 6) { const d = sum(weightsAt(clamp((camX + sx) / pxPerM, 0, L), tw), snowOf), y = groundY(camX + sx); b.lineTo(sx, y - Math.min(1, d * 9)); low.push([sx, y + d * (15 + fbm((camX + sx) / 26, seed + 95, 2) * 16)]); }
+        for (let sx = -4; sx <= W + 6; sx += 6) { const d = snowAt((camX + sx) / pxPerM), y = groundY(camX + sx); b.lineTo(sx, y - Math.min(1, d * 9)); low.push([sx, y + d * (15 + fbm((camX + sx) / 26, seed + 95, 2) * 16)]); }
         for (const p of low.reverse()) b.lineTo(...p);
         b.fill();
       }
@@ -6389,7 +6392,7 @@ frost = snowy(best); festive = false;
       // waypoint landmarks
       for (const w of wps) {
         const wx = w.at_m * pxPerM, x = wx - camX;
-        if (x < -80 || x > W + 80 || pictured(wx)) continue;
+        if (x < -80 || x > W + 80 || pictured(w)) continue;
         frost = snowy(mainType(wx)); festive = true;
         if (w.kind === "windmill") landmark(b, w, x, groundY(wx) + 2);
         else stamp(b, `stop ${w.id} ${w.at_m}`, onPixel(wx), groundY(wx) + 2, 100, 120, (c, px, py) => landmark(c, w, px, py), { foot: 16 });
@@ -6446,6 +6449,8 @@ frost = snowy(best); festive = false;
         const warm = f.createRadialGradient(hxS, hyS, 4, hxS, hyS, 90);
         warm.addColorStop(0, `rgba(255,190,110,${(0.22 * ugAt).toFixed(3)})`); warm.addColorStop(1, "rgba(255,190,110,0)");
         f.fillStyle = warm; f.fillRect(0, 0, W, H);
+        f.globalCompositeOperation = "source-over"; f.globalAlpha = ugAt; // the route's pictures bring their own light down here
+        for (const it of objects) if (it.pic && !isFar(it) && inTunnel(it.o.at_m) && Math.abs(it.wx - camX - W / 2) < W / 2 + 800) picture(f, it, onPixel(it.wx), footY(it));
         f.restore();
       }
       const dw = rm.dangerWeight(hikerM, dangerR) * (1 - 0.65 * sky.night); // the night is dim enough already
@@ -6467,8 +6472,8 @@ frost = snowy(best); festive = false;
         const wx = w.at_m * pxPerM, x = wx - camX;
         if (x < -100 || x > W + 100) continue;
         row = x - lastChipX < 130 ? (row + 1) % 2 : 0; lastChipX = x;
-        const passed = w.at_m <= walkedM + 0.5;
-        chip(f, w.name + (w.elevation_m ? " · " + fmtInt(w.elevation_m) : ""), x, groundY(wx) - 44 - row * 26, passed ? "rgba(232,181,61,0.7)" : null);
+        const passed = w.at_m <= walkedM + 0.5, pic = pictured(w); // the name goes under a picture, and under its caption
+        chip(f, w.name + (w.elevation_m ? " · " + fmtInt(w.elevation_m) : ""), x, groundY(wx) + (!pic ? -44 - row * 26 : pic.cap ? 60 : 34), passed ? "rgba(232,181,61,0.7)" : null);
       }
       // A camp on a day without commits: a tent behind the hiker, a fire in front.
       const drawCamp = wx => {

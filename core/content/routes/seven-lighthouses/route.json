@@ -283,7 +283,9 @@
   "story_time": [
     {
       "at_m": 0,
-      "hour": 6
+      "hour": 6,
+      "season": "summer",
+      "weather": "clear"
     },
     {
       "at_m": 25000,
@@ -334,6 +336,11 @@
       "hour": 14
     },
     {
+      "at_m": 190000,
+      "hour": 14,
+      "weather": "cloudy"
+    },
+    {
       "at_m": 195000,
       "hour": 20.5
     },
@@ -348,6 +355,11 @@
     {
       "at_m": 238000.0,
       "hour": 19
+    },
+    {
+      "at_m": 240000,
+      "hour": 19,
+      "weather": "clear"
     },
     {
       "at_m": 257000,
@@ -398,12 +410,19 @@
       "hour": 22.5
     },
     {
+      "at_m": 408000,
+      "hour": 22.5,
+      "weather": "storm"
+    },
+    {
       "at_m": 415000,
       "hour": 22
     },
     {
       "at_m": 440000,
-      "hour": 8
+      "hour": 8,
+      "season": "autumn",
+      "weather": "clear"
     },
     {
       "at_m": 452000.0,
@@ -414,8 +433,18 @@
       "hour": 7
     },
     {
+      "at_m": 484000,
+      "hour": 7,
+      "weather": "fog"
+    },
+    {
       "at_m": 489000.0,
       "hour": 14
+    },
+    {
+      "at_m": 508000,
+      "hour": 14,
+      "weather": "clear"
     },
     {
       "at_m": 515000,
@@ -446,6 +475,12 @@
       "hour": 10
     },
     {
+      "at_m": 645000,
+      "hour": 10,
+      "season": "winter",
+      "weather": "snow"
+    },
+    {
       "at_m": 650000.0,
       "hour": 14
     },
@@ -456,6 +491,11 @@
     {
       "at_m": 688000,
       "hour": 23
+    },
+    {
+      "at_m": 690000,
+      "hour": 23,
+      "weather": "clear"
     }
   ],
   "story": [

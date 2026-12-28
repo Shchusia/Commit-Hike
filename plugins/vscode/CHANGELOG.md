@@ -23,12 +23,13 @@ turns them into the section of the new version; the JetBrains Marketplace
 - New weather: fog that drifts along the trail and hides the distance, overcast days and blizzards. Storms are darker and have lightning.
 
 ### Changed
-- Pictures that a route brings along are painted with the scene instead of over it: they darken at night, fade in fog, carry snow in winter and stay in sight as long as their place does. A picture at a stop replaces the panel's own small landmark.
+- Pictures that a route brings along are painted with the scene instead of over it: they darken at night, fade in fog, carry snow in winter and stay in sight as long as their place does. A tall one is made to fit the scene. A picture at a stop replaces the panel's own small landmark, and the stop's name moves under it.
 - Going back along the trail, the hiker walks back too, facing the other way, instead of staying behind. The distance you've walked doesn't change; *Back to today's spot* returns to it.
 - The panel watches how smoothly a walk goes, with the graphics card's own time counted in. Where it stutters, the scene takes fewer pixels, then a coarser 3D land, then flat layers; words stay sharp, and after a few minutes the better picture gets another try. Without a graphics card, on two slow cores, a frame takes about 30 ms instead of 110.
-- `molfar-path`, `alchemist-road` and `seven-lighthouses` follow their stories' own time of day: the shepherd dreams at night, the lighthouses are lit after dusk. `alchemist-road` starts on a Mediterranean shore, `tongariro-crossing` passes hot springs.
+- `molfar-path`, `alchemist-road` and `seven-lighthouses` follow their stories' own time of day, season and weather: the shepherd dreams at night, the lighthouses are lit after dusk, the last of them in snow, and the storm the molfar calls breaks over the peak. `alchemist-road` starts on a Mediterranean shore, `tongariro-crossing` passes hot springs.
 
 ### Fixed
+- No snow lies in tunnels, and the sky no longer shows through a crack under their roof.
 - Presents, snowmen and other holiday things no longer stand on open water, and garlands stay on the same trees while you walk.
 
 ## [1.3.1] - 2026-11-23

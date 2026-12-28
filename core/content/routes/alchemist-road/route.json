@@ -295,7 +295,9 @@
   "story_time": [
     {
       "at_m": 0,
-      "hour": 22.5
+      "hour": 22.5,
+      "season": "summer",
+      "weather": "clear"
     },
     {
       "at_m": 12000,
@@ -579,7 +581,13 @@
     },
     {
       "at_m": 4256000,
-      "hour": 15
+      "hour": 15,
+      "weather": "cloudy"
+    },
+    {
+      "at_m": 4300000,
+      "hour": 15,
+      "weather": "clear"
     },
     {
       "at_m": 4345000,

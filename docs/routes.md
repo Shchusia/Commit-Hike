@@ -95,7 +95,11 @@ on the trail. Twice `height_px` is sharp enough for any screen. Since 1.4.0 the
 panel paints them with the scene, so they darken at night, fade in the fog and
 get snow in winter (draw them by plain daylight), and a picture at a stop
 replaces the small landmark the panel draws there by itself. GIFs are shown as
-they are, for the sake of their movement.
+they are, for the sake of their movement. The scene is 270 px tall with about 190 px
+above the trail and the hiker is 50 px; a picture that wouldn't fit is made
+smaller. In a tunnel pictures aren't dimmed: they bring their own light. With a
+negative `lift_px` a picture reaches down into the ground, e.g. a chasm under a
+bridge, up to 100 px.
 
 **HTML objects are static.** The panel removes scripts, event handlers, forms,
 frames and every URL that isn't a `data:image/…`, and shows the rest inside an

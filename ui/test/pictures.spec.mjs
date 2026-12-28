@@ -66,3 +66,19 @@ test("a picture at a stop replaces the stop's own drawing", async ({ page }) => 
   expect(await strip()).toBe(castle);
   expect(p.errors).toEqual([]);
 });
+
+test("a picture taller than the scene fits it, and in a tunnel it isn't dimmed", async ({ page }) => {
+  const p = await openPanel(page, route([["red.png", 100, { height_px: 400 }]]), WIDE);
+  const height = () => page.locator(".scene canvas").evaluateAll(cvs => Math.max(...cvs.slice(0, 2).map(cv => { // the tallest column of the picture, on either layer
+    const { width: w, height: h } = cv, k = w / cv.getBoundingClientRect().width, x = Math.round((w / k * 0.42 + 100) * k), px = cv.getContext("2d").getImageData(x, 0, 1, h).data;
+    let n = 0; for (let i = 0; i < px.length; i += 4) n += px[i] > 190 && px[i + 1] < 90 && px[i + 3] > 200;
+    return n / k;
+  })));
+  await expect.poll(height).toBeGreaterThan(150);
+  expect(await height()).toBeLessThan(200);
+  const cave = route([["red.png", 100]]);
+  cave.status.global.route.underground = [{ from_m: 6000, to_m: 20000 }];
+  await p.update(cave);
+  await expect.poll(height).toBeGreaterThan(60);
+  expect(p.errors).toEqual([]);
+});

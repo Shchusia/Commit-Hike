@@ -1,6 +1,6 @@
 {
   "id": "tongariro-crossing",
-  "version": 3,
+  "version": 4,
   "default_locale": "en",
   "length_m": 19400,
   "track": [
@@ -182,6 +182,14 @@
     },
     {
       "at_m": 11000,
+      "type": "tundra"
+    },
+    {
+      "at_m": 12600.0,
+      "type": "geothermal"
+    },
+    {
+      "at_m": 14200.0,
       "type": "tundra"
     },
     {

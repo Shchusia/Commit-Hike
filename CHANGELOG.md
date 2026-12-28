@@ -17,6 +17,7 @@ turns them into the section of the new version; the JetBrains Marketplace
 
 ### Changed
 - Going back along the trail, the hiker walks back too, facing the other way, instead of staying behind. The distance you've walked doesn't change; *Back to today's spot* returns to it.
+- `molfar-path`, `alchemist-road` and `seven-lighthouses` follow their stories' own time of day: the shepherd dreams at night, the lighthouses are lit after dusk. `alchemist-road` starts on a Mediterranean shore, `tongariro-crossing` passes hot springs.
 
 ## [1.3.1] - 2026-11-23
 

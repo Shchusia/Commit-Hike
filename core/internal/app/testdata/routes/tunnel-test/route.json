@@ -30,6 +30,16 @@
       "type": "rock"
     }
   ],
+  "story_time": [
+    {
+      "at_m": 6000,
+      "hour": 23.5
+    },
+    {
+      "at_m": 0,
+      "hour": 9
+    }
+  ],
   "underground": [
     {
       "from_m": 3000,

@@ -3,7 +3,8 @@ import { data, expect, openPanel, status, test } from "./panel.mjs";
 // Biomes added in 1.1.0: each one draws (day and night, in every season)
 // without errors, its own way, and has a name on the map legend.
 const NEW = ["jungle", "savanna", "canyon", "glacier", "heath", "bamboo", "sakura", "tropical", "wasteland", "enchanted", "city", "ruins",
-  "birch", "lavender", "vineyard", "rice", "mangrove", "saltflat", "reef", "seaice", "taiga", "underwater", "moon", "mars"];
+  "birch", "lavender", "vineyard", "rice", "mangrove", "saltflat", "reef", "seaice", "taiga", "underwater", "moon", "mars",
+  "basalt", "redsand", "cloudforest", "cavern", "poppies", "geothermal", "prairie", "mediterranean", "darkwood"]; // 1.4.0
 // On the water (1.3.0): the hiker crosses on a raft, a rowing boat, a ship.
 const WATER = ["river", "lake", "sea"];
 const ALL = ["forest", "grove", "meadow", "fields", "steppe", "desert", "rock", "snow", "tundra", "water", "swamp", "coast", "volcanic", "village", ...NEW, ...WATER];
@@ -21,12 +22,10 @@ async function sceneHash(page) {
 
 for (const when of ["2026-07-15T13:00:00Z", "2026-01-10T23:30:00Z", "2026-04-10T09:00:00Z"]) {
   test(`every new biome draws at ${when}`, async ({ page }) => {
-    const seen = new Set();
+    const seen = new Set(), st = status("en"), p = await openPanel(page, data(st));
+    await page.clock.setFixedTime(new Date(when));
     for (const type of NEW) {
-      const st = status("en");
       st.global.route.biomes = [{ at_m: 0, type }];
-      const p = await openPanel(page, data(st));
-      await page.clock.setFixedTime(new Date(when));
       await p.update(data(st));
       await page.waitForTimeout(150);
       seen.add(await sceneHash(page));

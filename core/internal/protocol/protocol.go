@@ -72,7 +72,13 @@ type Waypoint struct {
 type Biome struct {
 	AtM  float64 `json:"at_m"`
 	Type string  `json:"type"` // one of routes.BiomeTypes: forest, grove, meadow, fields, steppe, desert, rock, snow, tundra, water, swamp, coast, volcanic, village,
-	// jungle, savanna, canyon, glacier, heath, bamboo, sakura, tropical, wasteland, enchanted, city, ruins… and since 1.3.0 river, lake, sea
+	// jungle, savanna, canyon, glacier, heath, bamboo, sakura, tropical, wasteland, enchanted, city, ruins… since 1.3.0 river, lake, sea and since 1.4.0 basalt, redsand, cloudforest, cavern, poppies, geothermal, prairie, mediterranean, darkwood
+}
+
+// TimeMark is the story's time of day from AtM until the next mark.
+type TimeMark struct {
+	AtM  float64 `json:"at_m"`
+	Hour float64 `json:"hour"` // 0..24, 21.5 is half past nine in the evening
 }
 
 // ProfilePoint is a known elevation along a route.
@@ -157,6 +163,7 @@ type Route struct {
 	Loop          bool           `json:"loop,omitempty"`      // round trip: the finish is back at the start
 	MapImage      string         `json:"map_image,omitempty"` // asset drawn under the path on the map
 	Underground   []Span         `json:"underground,omitempty"`
+	StoryTime     []TimeMark     `json:"story_time,omitempty"` // absent: the scene follows the device's clock
 	Dangers       []Danger       `json:"dangers,omitempty"`
 }
 

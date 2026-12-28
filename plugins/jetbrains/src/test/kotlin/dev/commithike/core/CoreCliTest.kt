@@ -238,6 +238,7 @@ class CoreCliTest {
             replace = true,
         )
         assertEquals(2, tunnel.underground!!.size)
+        assertEquals(listOf(9.0, 23.5), tunnel.storyTime!!.map { it.hour })
     }
 
     @Test

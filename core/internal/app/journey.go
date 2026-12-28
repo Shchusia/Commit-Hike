@@ -446,6 +446,9 @@ func routeDTO(r *routes.Route, chain []string) protocol.Route {
 		out.Objects = append(out.Objects, dto)
 	}
 	out.Path, out.Track, out.MapImage, out.Loop = r.Path, r.Track, r.MapImage, r.Loop
+	for _, tm := range r.StoryTime {
+		out.StoryTime = append(out.StoryTime, protocol.TimeMark{AtM: tm.AtM, Hour: tm.Hour})
+	}
 	for _, u := range r.Underground {
 		out.Underground = append(out.Underground, protocol.Span{FromM: u.FromM, ToM: u.ToM})
 	}

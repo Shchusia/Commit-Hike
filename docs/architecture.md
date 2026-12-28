@@ -86,7 +86,8 @@ pace for their whole history.
 
 `ui/panel/panel.html` is one self-contained file used by both IDEs:
 
-- **Hike:** in release builds the camera looks back but not ahead (development builds may look ahead). Layered canvases (sky by the user's clock with day-seeded weather; three distant ranges whose shapes blend by biome; the ground from a monotone-cubic elevation profile; per-biome plants picked by weight so biomes blend; tunnels with a rock vault and torchlight; a cold, dim chill near encounters; a fast foreground) and a DOM layer for route objects, which fade by the walker's distance. Below: the elevation profile strip.
+- **Hike:** in release builds the camera looks back but not ahead (development builds may look ahead). Layered canvases (sky by the user's clock, or the route's `story_time`, with day-seeded weather; the 3D land, see below; the ground from a monotone-cubic elevation profile; per-biome plants picked by weight so biomes blend; tunnels with a rock vault and torchlight; a cold, dim chill near encounters; a fast foreground) and a DOM layer for route objects, which fade by the walker's distance. Below: the elevation profile strip.
+- **The 3D land** behind the trail (`openBackdrop`) is WebGL 2, one context for every scene. A first pass computes the land's heights from noise in the shape of the biomes in view (`shapeH`, one form per `shape`) into a small texture, only when the camera moves. The land is a grid over it, painted with triplanar textures (four patterns drawn once on the graphics card); trees and far castles are pictures standing on it; open water is moved by Gerstner waves, whose formula the panel shares (`gerstner`), so boats ride them; the air between is Rayleigh and Mie scattering (`scatteredSky`, computed in JavaScript, also without WebGL). What each biome looks like is in `LOOK`. The shaders compile in the background. Without WebGL 2, or on a computer too slow for it, the scene draws flat layers (`shapeHeight`) instead. Computers without a graphics card get a coarser grid and still water.
 - **Minimap:** a corner overview of the whole trail over the same geometry as the map, updated as the walker moves; a click opens the map.
 - **Map:** terrain generated from the route itself (a height field from the profile and distance to the trail, smoothed, hill-shaded, with marching-squares contours and shorelines), or the pack's `map_image` in its own proportions, with an SVG overlay (trail, stops, found objects, fact pins, teammates), zoom and pan.
 - **Places, Team, Stats** tabs and a menu with language, routes, the hiker icon and teammates.
@@ -99,7 +100,7 @@ HTML objects are sanitized in a `<template>`, rendered in a closed shadow root, 
 |---|---|
 | add a route | new folder in `core/content/routes` or in the user's `routes` data dir |
 | add a language | `locales/<lang>.json` in each route, `STRINGS` in the panel, `src/i18n.ts` and `package.nls.<lang>.json` in VS Code, `I18n.kt` in JetBrains (menu items included) |
-| add a biome | `BiomeTypes` in `routes`, plus colours, a distant shape and plants in the panel's `BIOMES` / `drawDeco` |
+| add a biome | `BiomeTypes` in `routes`, plus colours, a distant shape and plants in the panel's `BIOMES` / `LOOK` / `drawDeco`, its name in `i18n/*.json`, and on the site `BIOMES` in `builder.py` and the nearest older terrain in `BIOME_SWAPS` |
 | add an achievement type | a case in `achievements.Rule.Met` and `validate` |
 | support a new IDE | a plugin that calls the CLI and hosts `ui/panel` |
 | draw elsewhere (terminal, README badge) | `commit-hike render --format svg` or `--format scene` |

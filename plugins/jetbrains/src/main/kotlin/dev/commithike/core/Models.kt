@@ -40,6 +40,9 @@ data class Achievement(
 
 data class Span(val fromM: Double = 0.0, val toM: Double = 0.0)
 
+/** The story's time of day from [atM] until the next mark. */
+data class TimeMark(val atM: Double = 0.0, val hour: Double = 0.0)
+
 data class Danger(val id: String = "", val atM: Double = 0.0, val text: String = "")
 
 data class RestDaysInfo(val days: List<Int> = emptyList())
@@ -104,6 +107,7 @@ data class Route(
     val mapImage: String? = null,
     val underground: List<Span>? = null,
     val dangers: List<Danger>? = null,
+    val storyTime: List<TimeMark>? = null, // absent: the scene follows the device's clock
 )
 
 /** The next route of a series. */

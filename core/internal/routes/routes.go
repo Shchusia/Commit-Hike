@@ -104,6 +104,16 @@ var BiomeTypes = []string{
 	"river", // a raft between reeds and lily pads
 	"lake",  // a rowing boat, ducks, a jetty
 	"sea",   // a sailing ship, whitecaps, buoys
+	// added in 1.4.0
+	"basalt",        // hexagonal basalt columns stepping into the sea
+	"redsand",       // red sand between sandstone towers and arches
+	"cloudforest",   // steep green peaks in the mist, orchids, llamas
+	"cavern",        // a cave world: an underground sea, giant mushrooms, crystals
+	"poppies",       // fields of red flowers to the horizon
+	"geothermal",    // coloured rhyolite hills, hot springs, steam
+	"prairie",       // tall grass, bison, a railway with telegraph poles
+	"mediterranean", // olives, white houses, limestone above a blue sea
+	"darkwood",      // gnarled black trees, cobwebs, eyes in the dark
 }
 
 // IDPattern is what route ids may look like: they become folder names on
@@ -171,6 +181,12 @@ type StoryBeat struct {
 	AtM float64 `json:"at_m"`
 }
 
+// TimeMark sets the time of day of the story from AtM until the next mark.
+type TimeMark struct {
+	AtM  float64 `json:"at_m"`
+	Hour float64 `json:"hour"` // 0..24 (24 excluded), 21.5 is half past nine in the evening
+}
+
 // Route is a loaded, validated route pack.
 type Route struct {
 	ID            string             `json:"id"`
@@ -189,6 +205,7 @@ type Route struct {
 	Objects       []Object           `json:"objects,omitempty"`
 	Underground   []Span             `json:"underground,omitempty"` // tunnels, mines, caves walked through
 	Dangers       []Danger           `json:"dangers,omitempty"`
+	StoryTime     []TimeMark         `json:"story_time,omitempty"` // the story's own time of day; without it the scene follows the device's clock
 	Achievements  []achievements.Def `json:"achievements,omitempty"`
 
 	Texts   i18n.Bundle `json:"-"`
@@ -654,6 +671,18 @@ func (r *Route) validateExtras() error {
 		}
 		if o.Asset == "" {
 			return fmt.Errorf("object %q needs an asset", o.ID)
+		}
+	}
+	sort.Slice(r.StoryTime, func(i, j int) bool { return r.StoryTime[i].AtM < r.StoryTime[j].AtM })
+	for i, tm := range r.StoryTime {
+		if tm.AtM < 0 || tm.AtM > r.LengthM {
+			return fmt.Errorf("story_time at %v m is outside the route", tm.AtM)
+		}
+		if tm.Hour < 0 || tm.Hour >= 24 {
+			return fmt.Errorf("story_time at %v m: hour must be from 0 to 24 (24 excluded), not %v", tm.AtM, tm.Hour)
+		}
+		if i > 0 && tm.AtM == r.StoryTime[i-1].AtM {
+			return fmt.Errorf("two story_time marks at %v m", tm.AtM)
 		}
 	}
 	seen = map[string]bool{}

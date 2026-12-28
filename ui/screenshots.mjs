@@ -29,14 +29,15 @@ const PW = 404, PH = 700; // the panel, in CSS pixels
 async function panelPicture(page, lang, shot) {
   const status = JSON.parse(fs.readFileSync(path.join(FIXTURES, `status-${lang}.json`), "utf8"));
   await page.setViewportSize({ width: PW, height: PH });
-  await page.clock.setFixedTime(new Date("2026-09-28T13:00:00Z"));
+  await page.clock.setFixedTime(new Date("2026-09-27T14:00:00Z")); // the date decides the weather: this day is clear
   await page.setContent(PANEL);
   await page.evaluate(() => { window.commitHikeHost = { send: () => {} }; });
   await page.evaluate(d => window.commitHike.update(d), {
     type: "update", state: "ok", repo: "/work/repo", locale: lang, status, build: { version: "0.7.0", flavor: "prod" },
   });
   if (SHOTS[shot]) await page.getByRole("tab").nth(SHOTS[shot]).click();
-  await page.waitForTimeout(900); // the scene, the map tiles and the pictures settle
+  if (!SHOTS[shot]) await page.locator(".scene[data-view='3d']").waitFor({ timeout: 20000 });
+  await page.waitForTimeout(1500); // the scene, the map tiles and the pictures settle
   if (shot === "share") {
     const btn = page.locator(".hike-actions .share");
     await btn.scrollIntoViewIfNeeded();
@@ -77,7 +78,7 @@ function frameHtml(lang, shot, panelPng) {
 const only = process.argv[2]; // e.g. "uk" or "uk-map"
 setupFixtures();
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ executablePath: browserPath() || undefined });
+const browser = await chromium.launch({ executablePath: browserPath() || undefined, args: ["--enable-gpu", "--ignore-gpu-blocklist"] });
 try {
   const panel = await browser.newPage({ deviceScaleFactor: 2, timezoneId: "UTC", locale: "en-US" });
   const frame = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });

@@ -152,3 +152,17 @@ test("the story's time changes gradually on the way to the next mark", async ({ 
   for (const h of hours.slice(1, 3)) expect(h).toMatch(/PM|12:\d\d AM|[1-7]:\d\d AM/);
   expect(p.errors).toEqual([]);
 });
+
+test("a tunnel opens into a cavern: the underground world isn't hidden by the rock", async ({ page }) => {
+  const st = route([[0, "rock"], [0.3, "cavern"]], 0.6), L = st.global.route.length_m;
+  const p = await openPanel(page, data(st));
+  const open = await look(page, 0, [0, 0, 0.7, 0.9]);
+  st.global.route.underground = [{ from_m: L * 0.1, to_m: L * 0.9 }];
+  await p.update(data(st));
+  await expect(page.locator(".scene .hud")).toContainText("Underground");
+  expect(Math.abs((await look(page, 0, [0, 0, 0.7, 0.9])).light - open.light)).toBeLessThan(3);
+  st.global.distance_m = L * 0.2; // still in the tunnel
+  await p.update(data(st));
+  expect((await look(page, 0, [0, 0, 0.7, 0.5])).light).toBeLessThan(open.light);
+  expect(p.errors).toEqual([]);
+});

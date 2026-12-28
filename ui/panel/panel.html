@@ -2260,11 +2260,12 @@ html.reduce-motion .stamp { transform: none; }
     }
     const under = (route.underground || []).slice().sort((a, b) => a.from_m - b.from_m);
     const dangers = (route.dangers || []).slice().sort((a, b) => a.at_m - b.at_m);
-    // 1 inside a tunnel, ramping to 0 over `ramp` meters outside its mouths.
+    // 1 inside a tunnel, ramping to 0 over `ramp` meters outside its mouths. A
+    // cavern is a world of its own: the tunnel opens into it.
     function ugWeight(m, ramp) {
       let w = 0;
       for (const u of under) {
-        if (m >= u.from_m && m <= u.to_m) return 1;
+        if (m >= u.from_m && m <= u.to_m) return 1 - (weights(m, ramp).cavern || 0);
         const d = m < u.from_m ? u.from_m - m : m - u.to_m;
         if (d < ramp) w = Math.max(w, smooth(1 - d / ramp));
       }
@@ -3952,7 +3953,6 @@ html.reduce-motion .stamp { transform: none; }
         case "palms": c.lineWidth = 1.2; for (const dx of [-5, 3]) { c.beginPath(); c.moveTo(x + dx, y); c.quadraticCurveTo(x + dx + 2, y - 10, x + dx + 1, y - 18); c.stroke(); c.beginPath(); c.ellipse(x + dx + 1, y - 18, 6, 2, 0, 0, 7); c.fill(); } break;
         case "berg": c.beginPath(); c.moveTo(x - 16, y); c.lineTo(x - 10, y - 9); c.lineTo(x - 2, y - 14); c.lineTo(x + 6, y - 8); c.lineTo(x + 16, y); c.fill(); break;
         case "whitetown": for (const [dx, w, hh] of [[-15, 8, 7], [-8, 9, 11], [0, 8, 15], [7, 8, 9]]) c.fillRect(x + dx, y - hh, w, hh); break;
-        case "darktower": c.beginPath(); c.moveTo(x - 4.5, y); c.lineTo(x - 3, y - 40); c.lineTo(x - 5, y - 43); c.lineTo(x + 5, y - 43); c.lineTo(x + 3, y - 40); c.lineTo(x + 4.5, y); c.fill(); break;
         case "dome": c.fillRect(x - 8, y - 8, 16, 8); c.beginPath(); c.arc(x, y - 8, 6, Math.PI, 0); c.fill(); c.fillRect(x - 0.6, y - 18, 1.2, 4); break;
       }
     }
@@ -3961,7 +3961,7 @@ html.reduce-motion .stamp { transform: none; }
       bamboo: ["pagoda"], sakura: ["pagoda"], rice: ["pagoda"], ruins: ["arch", "tower"], wasteland: ["tower"], heath: ["tower", "castle"],
       lavender: ["windmill", "spire"], vineyard: ["castle", "spire"], desert: ["dome", "palms"], rock: ["castle"], jungle: ["pagoda"],
       river: ["windmill", "castle", "spire"], lake: ["castle", "spire"], sea: ["lighthouse"],
-      basalt: ["castle", "lighthouse"], redsand: ["arch"], cloudforest: ["whitetown"], poppies: ["darktower", "windmill"], prairie: ["windmill"], mediterranean: ["whitetown", "dome"], darkwood: ["tower", "castle"], geothermal: ["tower"] };
+      basalt: ["castle", "lighthouse"], redsand: ["arch"], cloudforest: ["whitetown"], poppies: ["windmill"], prairie: ["windmill"], mediterranean: ["whitetown", "dome"], darkwood: ["tower", "castle"], geothermal: ["tower"] };
 
     // ================================================================ festivals, weather and life
     // Today's celebration (if any) dresses the scene whatever the biome; the
@@ -5235,8 +5235,8 @@ html.reduce-motion .stamp { transform: none; }
       glow: i => giantMushroom(cx, 0, 0, 30 + i * 6, i, "#ffd27a"),
       far: i => { const kind = FAR_KINDS[i]; if (kind === "lighthouse") { cx.fillStyle = "#5a5a58"; cx.beginPath(); cx.moveTo(-15, 1); cx.lineTo(-7, -7); cx.lineTo(6, -6); cx.lineTo(15, 1); cx.fill(); } cx.save(); if (kind === "lighthouse") cx.translate(0, -5); farFeature(cx, kind, 0, 0, FAR_COLORS[kind] || "#6e6862"); cx.restore(); },
     };
-    const FAR_COLORS = { berg: "#dcebf4", whitetown: "#f0ece0", lighthouse: "#ece4d6", arch: "#b0532f", darktower: "#1d171c", pagoda: "#8a4a3c", palms: "#4a7a40", dome: "#c9b488" };
-    const FAR_KINDS = ["castle", "tower", "spire", "windmill", "lighthouse", "pagoda", "arch", "palms", "berg", "dome", "whitetown", "darktower"];
+    const FAR_COLORS = { berg: "#dcebf4", whitetown: "#f0ece0", lighthouse: "#ece4d6", arch: "#b0532f", pagoda: "#8a4a3c", palms: "#4a7a40", dome: "#c9b488" };
+    const FAR_KINDS = ["castle", "tower", "spire", "windmill", "lighthouse", "pagoda", "arch", "palms", "berg", "dome", "whitetown"];
     const COUNTS = { conifer: 4, round: 4, taiga: 3, broad: 3, birch: 3, bamboo: 2, blossom: 3, palm: 3, acacia: 2, olive: 3, cypress: 2, dead: 2, gnarled: 3, mangrove: 2, bush: 2, house: 3, building: 4, ruin: 2, enchanted: 3, kelp: 2, ice: 2, glow: 3, far: FAR_KINDS.length };
     const spriteAt = {}; let cx = null;
     Object.keys(COUNTS).reduce((n, k) => { spriteAt[k] = n; return n + COUNTS[k]; }, 0);
@@ -5289,7 +5289,7 @@ html.reduce-motion .stamp { transform: none; }
         const list = FAR_SETS[best];
         if (!list || bw < 0.6) continue;
         const kind = list[Math.floor(hash(q, seed + 603) * list.length)], depth = wetOf(best) ? wetOf(best)[1] * 1.7 : 5;
-        features.push([fx, depth, spriteAt.far + FAR_KINDS.indexOf(kind), 50 * depth * (kind === "darktower" ? 1.5 : 1)]);
+        features.push([fx, depth, spriteAt.far + FAR_KINDS.indexOf(kind), 50 * depth]);
       }
       const hazeOf = u => unit(mix(hazeColor(sky.at(u, HORIZON)), sky.night > 0.5 ? "#2a3038" : "#a3abb3", grey * 0.5));
       const sun = sunAt(sky.hour), l = [Math.tanh((sun.x - 0.4) * 5) * 1.05, 0.42 + 0.3 * clamp(sun.el / 30, 0, 1), -0.4], ln = Math.hypot(...l);
@@ -5692,7 +5692,7 @@ html.reduce-motion .stamp { transform: none; }
       const e = !walkStart && Math.abs(hikerM - j.distance_m) < 1 && j.elevation_m != null ? j.elevation_m : rm.elevAt(hikerM), gradePct = Math.round(rm.slopeAt(hikerM) * 100);
       hud.replaceChildren(...[
         opts.dev ? el("span", { class: "dev", text: t("devBadge") }) : null,
-        ugAt > 0.5 ? el("span", { text: "⛏ " + t("underground") }) : null,
+        rm.under.some(u => hikerM >= u.from_m && hikerM <= u.to_m) ? el("span", { text: "⛏ " + t("underground") }) : null,
         route.story_time && route.story_time.length ? el("span", { class: "clock", title: t("storyTime"), text: (sky.night > 0.5 ? "☾ " : "☀ ") + storyClock(sky.hour) }) : null,
         opts.camp ? el("span", { class: "camp", text: "⛺ " + (opts.restDay ? t("campRestShort") : t("campShort")), title: opts.restDay ? t("campRest") : t("camp") }) : null,
         e != null ? el("span", { text: "⛰ " + fmtElev(e) }) : null,
@@ -5739,7 +5739,7 @@ html.reduce-motion .stamp { transform: none; }
         f.fillStyle = warm; f.fillRect(0, 0, W, H);
         f.restore();
       }
-      const dw = rm.dangerWeight(hikerM, dangerR);
+      const dw = rm.dangerWeight(hikerM, dangerR) * (1 - 0.65 * sky.night); // the night is dim enough already
       if (dw > 0.01) { // an encounter: the world goes cold and dim, a shadow at the edges
         f.save();
         f.fillStyle = `rgba(30,38,64,${(0.22 * dw).toFixed(3)})`; f.fillRect(0, 0, W, H);

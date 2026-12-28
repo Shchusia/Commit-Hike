@@ -75,10 +75,13 @@ type Biome struct {
 	// jungle, savanna, canyon, glacier, heath, bamboo, sakura, tropical, wasteland, enchanted, city, ruins… since 1.3.0 river, lake, sea and since 1.4.0 basalt, redsand, cloudforest, cavern, poppies, geothermal, prairie, mediterranean, darkwood
 }
 
-// TimeMark is the story's time of day from AtM until the next mark.
+// TimeMark is the story's time of day from AtM until the next mark; a season or
+// a weather holds until a later mark names another one.
 type TimeMark struct {
-	AtM  float64 `json:"at_m"`
-	Hour float64 `json:"hour"` // 0..24, 21.5 is half past nine in the evening
+	AtM     float64 `json:"at_m"`
+	Hour    float64 `json:"hour"`              // 0..24, 21.5 is half past nine in the evening
+	Season  string  `json:"season,omitempty"`  // spring, summer, autumn, winter
+	Weather string  `json:"weather,omitempty"` // clear, cloudy, fog, rain, storm, snow, blizzard
 }
 
 // ProfilePoint is a known elevation along a route.

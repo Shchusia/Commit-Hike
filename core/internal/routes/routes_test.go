@@ -111,6 +111,14 @@ func TestLoadRejectsBrokenPacks(t *testing.T) {
 			"r/x/route.json":      {Data: []byte(strings.Replace(good, `"waypoints"`, `"story_time":[{"at_m":5,"hour":3},{"at_m":5,"hour":4}],"waypoints"`, 1))},
 			"r/x/locales/en.json": {Data: []byte(goodText)},
 		},
+		"unknown season": {
+			"r/x/route.json":      {Data: []byte(strings.Replace(good, `"waypoints"`, `"story_time":[{"at_m":0,"hour":3,"season":"fall"}],"waypoints"`, 1))},
+			"r/x/locales/en.json": {Data: []byte(goodText)},
+		},
+		"unknown weather": {
+			"r/x/route.json":      {Data: []byte(strings.Replace(good, `"waypoints"`, `"story_time":[{"at_m":0,"hour":3,"weather":"hail"}],"waypoints"`, 1))},
+			"r/x/locales/en.json": {Data: []byte(goodText)},
+		},
 		"fact without text": {
 			"r/x/route.json":      {Data: []byte(strings.Replace(good, `"waypoints"`, `"facts":[{"id":"f","at_m":10}],"waypoints"`, 1))},
 			"r/x/locales/en.json": {Data: []byte(goodText)},

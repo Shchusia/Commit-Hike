@@ -41,7 +41,7 @@ data class Achievement(
 data class Span(val fromM: Double = 0.0, val toM: Double = 0.0)
 
 /** The story's time of day from [atM] until the next mark. */
-data class TimeMark(val atM: Double = 0.0, val hour: Double = 0.0)
+data class TimeMark(val atM: Double = 0.0, val hour: Double = 0.0, val season: String? = null, val weather: String? = null)
 
 data class Danger(val id: String = "", val atM: Double = 0.0, val text: String = "")
 

@@ -181,11 +181,21 @@ type StoryBeat struct {
 	AtM float64 `json:"at_m"`
 }
 
-// TimeMark sets the time of day of the story from AtM until the next mark.
+// TimeMark sets the time of day of the story from AtM until the next mark. A
+// season or a weather holds until a later mark names another one; before the
+// first one the scene has the walker's own season and the day's weather.
 type TimeMark struct {
-	AtM  float64 `json:"at_m"`
-	Hour float64 `json:"hour"` // 0..24 (24 excluded), 21.5 is half past nine in the evening
+	AtM     float64 `json:"at_m"`
+	Hour    float64 `json:"hour"`              // 0..24 (24 excluded), 21.5 is half past nine in the evening
+	Season  string  `json:"season,omitempty"`  // one of Seasons
+	Weather string  `json:"weather,omitempty"` // one of Weathers
 }
+
+// Seasons and Weathers are what front ends know how to draw.
+var (
+	Seasons  = []string{"spring", "summer", "autumn", "winter"}
+	Weathers = []string{"clear", "cloudy", "fog", "rain", "storm", "snow", "blizzard"}
+)
 
 // Route is a loaded, validated route pack.
 type Route struct {
@@ -680,6 +690,12 @@ func (r *Route) validateExtras() error {
 		}
 		if tm.Hour < 0 || tm.Hour >= 24 {
 			return fmt.Errorf("story_time at %v m: hour must be from 0 to 24 (24 excluded), not %v", tm.AtM, tm.Hour)
+		}
+		if tm.Season != "" && !slices.Contains(Seasons, tm.Season) {
+			return fmt.Errorf("story_time at %v m: unknown season %q (use one of %s)", tm.AtM, tm.Season, strings.Join(Seasons, ", "))
+		}
+		if tm.Weather != "" && !slices.Contains(Weathers, tm.Weather) {
+			return fmt.Errorf("story_time at %v m: unknown weather %q (use one of %s)", tm.AtM, tm.Weather, strings.Join(Weathers, ", "))
 		}
 		if i > 0 && tm.AtM == r.StoryTime[i-1].AtM {
 			return fmt.Errorf("two story_time marks at %v m", tm.AtM)

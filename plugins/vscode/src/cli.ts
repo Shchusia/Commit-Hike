@@ -38,7 +38,7 @@ export interface Route {
   profile?: ProfilePoint[]; ascent_m?: number; min_elevation_m?: number; max_elevation_m?: number;
   facts?: Fact[]; objects?: RouteObject[]; path?: [number, number][]; map_image?: string;
   underground?: Span[]; dangers?: Danger[]; track?: number[][]; loop?: boolean;
-  story_time?: { at_m: number; hour: number }[]; // absent: the scene follows the device's clock
+  story_time?: { at_m: number; hour: number; season?: string; weather?: string }[]; // absent: the scene follows the device's clock
 }
 export interface NextRoute { id: string; name: string; length_m: number; series_id: string; series_name: string }
 export interface Journey {

@@ -355,6 +355,9 @@ func TestUndergroundAndDangers(t *testing.T) {
 	if len(rt.StoryTime) != 2 || rt.StoryTime[0].Hour != 9 || rt.StoryTime[1].AtM != 6000 {
 		t.Fatalf("the story's time of day, sorted by distance: %v", rt.StoryTime)
 	}
+	if rt.StoryTime[0].Season != "autumn" || rt.StoryTime[0].Weather != "" || rt.StoryTime[1].Weather != "fog" {
+		t.Fatalf("the story's season and weather: %v", rt.StoryTime)
+	}
 	tunnel := rt.Underground[0]
 	// Walk into the first tunnel: 1 base point = 1 m in tests, so write commits worth it.
 	s.score.Pace = tunnel.FromM/200 + 1 // one maximal commit lands just inside

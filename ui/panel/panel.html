@@ -2403,15 +2403,23 @@ html.reduce-motion .stamp { transform: none; }
     const hy = gy + 3761, ny = hebNewYear(hy), len = hebNewYear(hy + 1) - ny;
     return ny + 30 + (len % 10 === 5 ? 30 : 29) + 24;
   }
+  // The second Sunday of May in most countries; Poland and Spain have their own days.
+  function mothersDay(y, lang) {
+    const may = dayOf(y, 4, 1), sunday = may + (7 - (may + 4) % 7) % 7; // 1970-01-01 was a Thursday
+    return lang === "pl" ? dayOf(y, 4, 26) : lang === "es" ? sunday : sunday + 7;
+  }
   // Every celebration: windows of days around its date, and what the scene shows.
   const FESTS = [
     { id: "christmas", at: y => [[dayOf(y, 11, 18), dayOf(y + 1, 0, 8)]] },
     { id: "easter", at: y => { const w = easterWestern(y), o = easterOrthodox(y); return [[w - 7, w + 1], [o - 7, o + 1]]; } },
     { id: "halloween", at: y => [[dayOf(y, 9, 25), dayOf(y, 10, 1)]] },
     { id: "valentine", at: y => [[dayOf(y, 1, 12), dayOf(y, 1, 14)]] },
+    { id: "women", at: y => [[dayOf(y, 2, 6), dayOf(y, 2, 8)]] },
     { id: "patrick", at: y => [[dayOf(y, 2, 15), dayOf(y, 2, 17)]] },
+    { id: "mothers", at: (y, o) => { const d = mothersDay(y, o.lang); return [[d - 2, d]]; } },
     { id: "kupala", at: y => [[dayOf(y, 5, 21), dayOf(y, 5, 24)], [dayOf(y, 6, 6), dayOf(y, 6, 7)]] },
     { id: "ukraine", at: y => [[dayOf(y, 7, 23), dayOf(y, 7, 24)]], when: o => o.ukraine },
+    { id: "programmer", at: y => [[dayOf(y, 0, 7), dayOf(y, 0, 7)], [dayOf(y, 9, 22), dayOf(y, 9, 24)]] }, // 7 January, and 24 October (1024) from China
     { id: "lunar", at: y => { const d = lunarNewYear(y); return d ? [[d - 1, d + 6]] : []; } },
     { id: "diwali", at: y => { const d = diwali(y); return d ? [[d - 2, d + 2]] : []; } },
     { id: "holi", at: y => { const d = holi(y); return d ? [[d - 1, d + 1]] : []; } },
@@ -2419,10 +2427,14 @@ html.reduce-motion .stamp { transform: none; }
     { id: "ramadan", at: y => { const out = []; for (let iy = Math.floor((y - 622) * 33 / 32) - 1; iy <= Math.floor((y - 622) * 33 / 32) + 2; iy++) out.push([islamicDay(iy, 9, 1) - 1, islamicDay(iy, 10, 1) - 2]); return out; } },
     { id: "eid", at: y => { const out = []; for (let iy = Math.floor((y - 622) * 33 / 32) - 1; iy <= Math.floor((y - 622) * 33 / 32) + 2; iy++) out.push([islamicDay(iy, 10, 1) - 1, islamicDay(iy, 10, 3)], [islamicDay(iy, 12, 10) - 1, islamicDay(iy, 12, 12)]); return out; } },
   ];
-  // The celebrations on a given local date (most days: none).
+  // The celebrations on a given local date (most days: none). One of up to three
+  // days goes before a longer one: 8 March can fall in Ramadan, and 7 January is
+  // still Christmas time.
   function festivalsOn(date, o = {}) {
     const y = date.getFullYear(), today = dayOf(y, date.getMonth(), date.getDate());
-    return FESTS.filter(fe => (!fe.when || fe.when(o)) && [y - 1, y].some(yy => fe.at(yy).some(([a, b]) => today >= a && today <= b))).map(fe => fe.id);
+    const days = fe => Math.min(...[y - 1, y].flatMap(yy => fe.at(yy, o)).filter(([a, b]) => today >= a && today <= b).map(([a, b]) => b - a + 1)); // Infinity: not today
+    const on = FESTS.filter(fe => (!fe.when || fe.when(o)) && days(fe) < Infinity), brief = on.filter(fe => days(fe) <= 3);
+    return (brief.length ? brief : on).map(fe => fe.id);
   }
   // New Year's Eve and the night after, for fireworks.
   function newYearNight(date) {
@@ -4230,16 +4242,19 @@ html.reduce-motion .stamp { transform: none; }
     const trackLat = track.length ? track.reduce((a, p) => a + p[0], 0) / track.length : null;
     const trackLon = track.length ? track.reduce((a, p) => a + p[1], 0) / track.length : null;
     const inUkraine = trackLat != null && trackLat > 44 && trackLat < 52.5 && trackLon > 22 && trackLon < 40.3;
-    const festIds = opts.festive === false ? [] : festivalsOn(nowDate, { ukraine: lang === "uk" || inUkraine });
+    const festIds = opts.festive === false ? [] : festivalsOn(nowDate, { lang, ukraine: lang === "uk" || inUkraine });
     const fest = festIds.length ? festIds[Math.floor(hash(daySeed, 41) * festIds.length)] : null;
     const FD = {
       christmas: { tree: "xmas", ground: ["gift", "gift", "snowman", "candy"], hat: "santa", snow: true, sky: "santa" },
       easter: { tree: "eggs", ground: ["egg", "egg", "egg", "bunny", "basket"], hat: "bunny", sky: "butterflies" },
       halloween: { tree: "webs", ground: ["pumpkin", "pumpkin", "grave"], hat: "witch", sky: "bats" },
       valentine: { tree: "hearts", ground: ["heart"], sky: "hearts" },
+      women: { tree: "mimosa", ground: ["eight", "tulips", "bouquet"], sky: "petals" },
       patrick: { tree: "shamrocks", ground: ["shamrock", "shamrock", "gold"], hat: "leprechaun", sky: "rainbow" },
+      mothers: { tree: "carnations", ground: ["bouquet", "card", "heart"], sky: "butterflies" },
       kupala: { tree: "wreaths", ground: ["bonfire", "wreath"], hat: "wreath", sky: "fireflies" },
       ukraine: { tree: "ribbons", ground: ["flag"], sky: "fireworks" },
+      programmer: { tree: "code", ground: ["laptop", "duck", "signpost"], hat: "headphones", sky: "code" },
       lunar: { tree: "lanterns", ground: ["firecrackers"], sky: "fireworks" },
       diwali: { tree: "lights", ground: ["diya", "diya", "rangoli"], sky: "fireworks" },
       holi: { ground: ["powder"], sky: "colors" },
@@ -4337,6 +4352,30 @@ html.reduce-motion .stamp { transform: none; }
       if (s > 4) { c.strokeStyle = g5[1]; c.lineWidth = s * 0.08; c.beginPath(); for (const v of [-0.3, 0.25]) { c.moveTo(x + s * 0.2, y + s * v); c.arc(x, y + s * v, s * 0.2, 0, 7); } c.stroke(); }
       c.fillStyle = g5[3]; c.fillRect(x - s * 0.92, t - s * 0.16, s * 1.84, s * 0.2); c.fillStyle = g5[2]; c.fillRect(x - s * 0.68, b0, s * 1.36, s * 0.18); c.fillStyle = g5[1]; c.fillRect(x - s * 0.5, b0 + s * 0.18, s, s * 0.2);
     }
+    function tulip(c, x, y, h, s, col, lean = 0) { // s is half the width of its cup
+      const t5 = ramp(tint(col)), g5 = ramp(tint("#5a9a48")), X = x + lean, Y = y - h, lit = d => (d * lightX > 0 ? 3 : 1);
+      c.strokeStyle = g5[2]; c.lineWidth = Math.max(0.8, s * 0.32); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x, y - h * 0.5, X, Y); c.stroke();
+      for (const d of [-1, 1]) { c.fillStyle = g5[lit(d)]; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + d * s * 1.5, y - h * 0.3, x + d * s * 1.5 + lean * 0.4, y - h * 0.74); c.quadraticCurveTo(x + d * s * 0.2, y - h * 0.45, x, y); c.fill(); }
+      fillPath(c, t5[0], [[X - s * 0.7, Y - s], [X - s * 0.34, Y - s * 2.1], [X, Y - s * 1.6], [X + s * 0.34, Y - s * 2.1], [X + s * 0.7, Y - s]]);
+      for (const d of [-1, 1]) { c.fillStyle = t5[lit(d)]; c.beginPath(); c.moveTo(X, Y); c.bezierCurveTo(X + d * s * 1.3, Y - s * 0.1, X + d * s * 1.1, Y - s * 1.2, X + d * s * 0.8, Y - s * 2.2); c.quadraticCurveTo(X + d * s * 0.1, Y - s * 1.4, X, Y); c.fill(); }
+      c.fillStyle = t5[2]; c.beginPath(); c.moveTo(X, Y); c.bezierCurveTo(X - s * 0.8, Y - s * 0.4, X - s * 0.5, Y - s * 1.3, X, Y - s * 1.85); c.bezierCurveTo(X + s * 0.5, Y - s * 1.3, X + s * 0.8, Y - s * 0.4, X, Y); c.fill();
+    }
+    function mimosa(c, x, y, l, i, d = 1) { // a sprig l px long: it hangs (d = 1) or stands (-1)
+      const g5 = ramp(tint("#7d9a62")), t5 = ramp(tint("#f6c824")), lean = (hash(i, 12) - 0.5) * l * 0.5, at = u => [x + lean * u * u, y + d * l * u];
+      c.strokeStyle = g5[2]; c.lineWidth = 0.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x, y + d * l * 0.5, ...at(1)); c.stroke();
+      c.fillStyle = g5[3]; c.beginPath(); for (let k = 0; k < 6; k++) { const [px, py] = at(0.1 + k * 0.12), e = k % 2 ? 1 : -1; leafAt(c, px + e * l * 0.16, py - d * l * 0.03, l * 0.17, e * d * -0.5); } c.fill();
+      for (let k = 0; k < 13; k++) { const u = 0.3 + k / 12 * 0.72, [px, py] = at(u), r = l * (0.115 - u * 0.03), qx = px + (hash(k, i) - 0.5) * l * 0.55 * (1.25 - u); c.fillStyle = t5[1]; c.beginPath(); c.arc(qx, py, r, 0, 7); c.fill(); c.fillStyle = t5[4]; c.beginPath(); c.arc(qx + lightX * r * 0.3, py - r * 0.3, r * 0.6, 0, 7); c.fill(); }
+    }
+    function carnation(c, x, y, r, col) { // rings of ruffled petals, the inner ones lighter
+      const t5 = ramp(tint(col));
+      for (const [q, n, tone] of [[0.76, 10, 0], [0.7, 10, 2], [0.46, 8, 1], [0.4, 7, 3], [0.14, 4, 4]]) for (let k = 0; k < n; k++) { const a = k / n * 6.283 + q; c.fillStyle = t5[clamp(tone + (Math.cos(a) * lightX > 0.4 && Math.sin(a) < 0.3 ? 1 : 0), 0, 4)]; c.beginPath(); c.arc(x + Math.cos(a) * r * q, y + Math.sin(a) * r * q * 0.92, r * 0.27, 0, 7); c.fill(); }
+    }
+    const KEYS = ["{ }", "0", ";", "</>", "1", "#", "=>"], MONO = "ui-monospace, Menlo, Consolas, monospace";
+    function keycap(c, x, y, s, k) { // a key of a keyboard; s is half its side
+      const dark = k % 3 === 1, t5 = ramp(tint(["#ece6d8", "#3d485c", "#e8743c"][k % 3])), label = KEYS[k % KEYS.length], box = (w, y0, h, r) => { c.beginPath(); c.moveTo(x - w + r, y0); c.arcTo(x + w, y0, x + w, y0 + h, r); c.arcTo(x + w, y0 + h, x - w, y0 + h, r); c.arcTo(x - w, y0 + h, x - w, y0, r); c.arcTo(x - w, y0, x + w, y0, r); c.fill(); };
+      c.fillStyle = t5[1]; box(s, y - s, s * 2, s * 0.4); c.fillStyle = t5[3]; box(s * 0.8, y - s * 0.92, s * 1.56, s * 0.34);
+      glows(() => { c.fillStyle = dark ? mix(tint("#d8f4ff"), "#9af0ff", sky.night) : ramp(tint("#2a2f3a"))[1]; c.font = `700 ${s * (label.length > 1 ? 0.8 : 1.25)}px ${MONO}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, x, y - s * 0.1); });
+    }
     // Decorations hang in a tree's crown, whatever kind of tree it is.
     function festTree(c, x, y, h, shape, i) {
       if (!FD || !FD.tree || h < 18 || !festive) return;
@@ -4374,6 +4413,9 @@ html.reduce-motion .stamp { transform: none; }
         case "lanterns": wire(alpha(tint("#5a1a14"), 0.7), 0.7); some(3).forEach(([px, py, q]) => chineseLantern(c, px, py + 5.5, 3.5 * q)); break;
         case "fanous": wire(alpha(tint("#3a2a1a"), 0.7), 0.6); pts.forEach(([px, py, q], k) => { if ((k + i) % 4) bulb(c, px, py + 1, "#ffcf7a", 0.9 * q); }); some(4).forEach(([px, py, q]) => fanous(c, px, py + 7.4, 3.6 * q)); break;
         case "shamrocks": lights(["#ffd76a", "#7ae08a"]); some(3).forEach(([px, py, q]) => shamrock(c, px, py + 9.5 * q, 2.1 * q, tint("#2f9a48"))); break;
+        case "mimosa": lights(["#ffe08a", "#ffb8cc"]); some(3).forEach(([px, py, q], k) => { if (k % 3 === 2) bow(c, px, py + 2, 2.2 * q, tint("#e8587e")); else mimosa(c, px, py + 1, 10.5 * q, i + k); }); break;
+        case "carnations": lights(["#ffe0c0", "#ffc0d4"]); some(3).forEach(([px, py, q], k) => { if (k % 3 === 2) bow(c, px, py + 2, 2.4 * q, tint("#f4d8e0")); else carnation(c, px, py + 3.6, 3.3 * q, ["#e0486c", "#f7b2c6", "#fff0ec"][(k + i) % 3]); }); break;
+        case "code": lights(["#6affb0", "#62c8ff", "#ffd76a"]); const hung = []; some(3, 2).forEach(([px, py, q], k) => { if (hung.some(([hx, hy]) => Math.hypot(hx - px, hy - py) < 11)) return; hung.push([px, py]); thread(c, alpha(tint("#26323e"), 0.8), 0.5, [px, py], [px, py + 3]); keycap(c, px, py + 7.4, 4.6 * q, k + i); }); break;
         case "ribbons": case "wreaths": {
           const blue = FD.tree === "ribbons";
           some(blue ? 3 : 6).forEach(([px, py, q], k) => {
@@ -4398,8 +4440,8 @@ html.reduce-motion .stamp { transform: none; }
       c.restore();
     }
     /** Flowers and leaves bound into a ring. */
-    function garland(c, x, y, rx, ry, s, i) {
-      const n = Math.max(7, Math.round((rx + ry) * 2.2 / s)), g5 = ramp(tint("#4a8a3a")), cols = ["#d8432f", "#f6c92e", "#3f78d8", "#f4f0ea", "#e88ab0"];
+    function garland(c, x, y, rx, ry, s, i, cols = ["#d8432f", "#f6c92e", "#3f78d8", "#f4f0ea", "#e88ab0"]) {
+      const n = Math.max(7, Math.round((rx + ry) * 2.2 / s)), g5 = ramp(tint("#4a8a3a"));
       for (let k = 0; k < n * 2; k++) { const a = k / n * 3.1416; c.fillStyle = g5[1 + (k % 3)]; c.beginPath(); leafAt(c, x + Math.cos(a) * rx, y + Math.sin(a) * ry, s * 1.15, a + (k % 2 ? 0.7 : 2.4)); c.fill(); }
       for (let k = 0; k < n; k++) { const a = k / n * 6.283; flower(c, x + Math.cos(a) * rx, y + Math.sin(a) * ry, s * (0.85 + hash(k, i) * 0.4), tint(cols[(k + i) % cols.length])); }
     }
@@ -4495,6 +4537,67 @@ html.reduce-motion .stamp { transform: none; }
         case "heart": { // balloons tied to a small present
           for (const [dx, dy, s, col] of [[-9, 31, 6.4, "#f08aa8"], [9, 34, 6, "#c21f4a"], [0, 39, 7.4, "#dc2844"]]) { c.strokeStyle = alpha(tint("#7a5060"), 0.8); c.lineWidth = 0.6; c.beginPath(); c.moveTo(x, y - 9); c.quadraticCurveTo(x + dx * 0.2, y - dy * 0.7, x + dx, y - dy); c.stroke(); heartShape(c, x + dx, y - dy, s, tint(col)); fillPath(c, tint(col), [[x + dx, y - dy - 0.6], [x + dx - 1.2, y - dy + 1.4], [x + dx + 1.2, y - dy + 1.4]]); }
           giftBox(c, x, y, 10, 8, 3 + (i % 2) * 2);
+          break;
+        }
+        case "tulips": turf(13, 6); for (let k = 0; k < 8; k++) { const dx = [-13, 12, -8, 8, -4, 4.5, 0, -1][k]; tulip(c, x + dx, y + (k % 2) * 0.8, 11 + k * 1.5 + hash(k, i) * 3, 3.1, ["#e02f48", "#f5a3ba", "#f6c22e", "#a04ab4", "#f6eee6"][(k + i) % 5], dx * 0.22); } if (!frost) blades(c, x, y + 2, tint("#7aaa50"), 12, 4, i + 2); break;
+        case "eight": { // an 8 of flowers
+          const cols = ["#e8486e", "#f6a8c0", "#fff2ec", "#e8486e", "#f6c22e"]; turf(8, 5);
+          garland(c, x, y - 13, 10.4, 10.4, 2.7, i, cols); garland(c, x, y - 32.5, 7.8, 7.8, 2.5, i + 3, cols);
+          for (const [dx, h] of [[-16, 11], [15, 12], [-12.4, 7.5]]) tulip(c, x + dx, y, h, 2.6, dx > 0 ? "#f6c22e" : "#e02f48", dx * 0.1);
+          bow(c, x, y - 23.4, 4.2, tint("#e0365c"));
+          break;
+        }
+        case "bouquet": { // a tin bucket of flowers: carnations for mothers, tulips and mimosa on 8 March
+          const tin = ramp(tint("#a9b8c2")), g5 = ramp(tint("#5a8f48")), stems = [[-10, 24], [10, 25], [-5.5, 30], [6, 31], [0, 34], [-2.6, 24.5], [3.4, 25]]; turf(8, 4);
+          if (fest === "mothers") { for (const [dx, h] of stems) { c.strokeStyle = g5[1]; c.lineWidth = 1; c.beginPath(); c.moveTo(x + dx * 0.4, y - 11); c.quadraticCurveTo(x + dx * 0.5, y - h * 0.7, x + dx, y - h); c.stroke(); } c.beginPath(); c.fillStyle = g5[3]; for (const [dx, h] of stems) leafAt(c, x + dx * 1.15, y - h * 0.68, 4.2, dx < 0 ? 0.9 : -0.9); c.fill(); stems.forEach(([dx, h], k) => carnation(c, x + dx, y - h, 5, ["#e0486c", "#f7b2c6", "#fff0ec", "#e0486c", "#f28aa6"][(k + i) % 5])); }
+          else { for (const [dx, k] of [[-9, 0], [9, 1], [-3, 2], [4, 3]]) mimosa(c, x + dx * 0.6, y - 12, 19 + k * 2, i + k, -1); stems.forEach(([dx, h], k) => tulip(c, x + dx * 0.45, y - 9, h - 13, 3.2, ["#e02f48", "#f5a3ba", "#f6eee6", "#a04ab4"][(k + i) % 4], dx * 0.55)); }
+          solid(c, tin[2], x, y - 7, 9, () => { c.moveTo(x - 8.4, y - 14); c.lineTo(x + 8.4, y - 14); c.lineTo(x + 6.2, y); c.quadraticCurveTo(x, y + 1.6, x - 6.2, y); c.closePath(); });
+          c.strokeStyle = tin[4]; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - 8.6, y - 14); c.quadraticCurveTo(x, y - 12, x + 8.6, y - 14); c.stroke(); c.strokeStyle = tin[1]; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x - 7.2, y - 5.4); c.quadraticCurveTo(x, y - 3.8, x + 7.2, y - 5.4); c.stroke();
+          bow(c, x, y - 10, 3.4, tint(fest === "mothers" ? "#f07a9c" : "#e0365c"));
+          break;
+        }
+        case "card": { // a child's drawing on a folded card
+          const paper = ramp(tint("#fbf6ea")), pen = (col, w, path) => { c.strokeStyle = tint(col); c.lineWidth = w; c.beginPath(); path(); c.stroke(); }; turf(8, 4);
+          fillPath(c, paper[0], [[x + 11 * side, y - 28], [x + 17 * side, y - 1.5], [x + 11 * side, y]]); fillPath(c, paper[3], [[x - 11, y - 27], [x + 11, y - 28], [x + 11, y], [x - 11, y + 0.6]]);
+          for (const [dx, h, col] of [[-4.6, 13, "#d8436a"], [3.4, 8.4, "#2f78c8"]]) { // mother and child, hand in hand
+            fillPath(c, tint(col), [[x + dx, y - 3.4 - h * 0.62], [x + dx + h * 0.24, y - 5], [x + dx - h * 0.24, y - 5]]); pen(col, 0.9, () => { line(c, x + dx - 1, y - 5, x + dx - 1, y - 2.4); line(c, x + dx + 1, y - 5, x + dx + 1, y - 2.4); });
+            c.fillStyle = tint("#f2c09a"); c.beginPath(); c.arc(x + dx, y - 3.4 - h * 0.78, h * 0.17, 0, 7); c.fill(); pen("#6a4028", 0.8, () => c.arc(x + dx, y - 3.4 - h * 0.8, h * 0.18, Math.PI, 0));
+          }
+          pen("#6a4028", 0.8, () => { c.moveTo(x - 3.4, y - 9.6); c.quadraticCurveTo(x, y - 6.4, x + 2.6, y - 7.4); }); pen("#5aa84a", 1, () => { for (let k = 0; k < 7; k++) line(c, x - 9 + k * 3, y - 1.4, x - 8.2 + k * 3, y - 3); });
+          heartShape(c, x + 2.6, y - 16.4, 4, tint("#e02f48")); pen("#f2b01e", 0.9, () => { c.moveTo(x - 5.4, y - 22.6); c.arc(x - 7, y - 22.6, 1.6, 0, 7); for (let k = 0; k < 7; k++) { const a = k * 0.898; line(c, x - 7 + Math.cos(a) * 2.5, y - 22.6 + Math.sin(a) * 2.5, x - 7 + Math.cos(a) * 3.8, y - 22.6 + Math.sin(a) * 3.8); } });
+          for (const [dx, a, col] of [[-17, 0.2, "#2f78c8"], [-15, -0.3, "#f2b01e"], [19, 0.15, "#5aa84a"]]) { c.save(); c.translate(x + dx, y - 0.6); c.rotate(a); c.fillStyle = ramp(tint(col))[2]; c.fillRect(-3.4, -0.9, 6, 1.8); fillPath(c, ramp(tint(col))[4], [[2.6, -0.9], [4.6, 0], [2.6, 0.9]]); c.restore(); } // crayons
+          break;
+        }
+        case "laptop": { // an office under the open sky: a stump for a desk
+          const bark = ramp(tint("#6e4a30")), wood = ramp(tint("#cfa268")), metal = ramp(tint("#aeb6c2")), lx = x - 3; turf(13, 5);
+          solid(c, bark[2], x, y - 5, 16, () => { c.moveTo(x - 19, y + 1); c.quadraticCurveTo(x - 14, y - 2, x - 14, y - 11); c.lineTo(x + 14, y - 11); c.quadraticCurveTo(x + 14, y - 2, x + 19, y + 1); c.closePath(); });
+          c.strokeStyle = alpha(bark[0], 0.7); c.lineWidth = 0.8; c.beginPath(); for (let k = 0; k < 7; k++) { const u = -11 + k * 3.7; c.moveTo(x + u, y - 9); c.quadraticCurveTo(x + u + 0.8, y - 5, x + u * 1.18, y); } c.stroke();
+          for (const [r, q] of [[14.4, 2], [13.2, 4], [9, 3], [8.2, 4]]) { c.fillStyle = wood[q]; c.beginPath(); c.ellipse(x, y - 11, r, r * 0.2, 0, 0, 7); c.fill(); }
+          c.fillStyle = metal[1]; c.fillRect(lx - 10.6, y - 28, 21.2, 16); c.fillStyle = "#141c28"; c.fillRect(lx - 9.6, y - 27, 19.2, 13.6);
+          fillPath(c, metal[3], [[lx - 10.6, y - 12.4], [lx + 10.6, y - 12.4], [lx + 12.4, y - 10.2], [lx - 12.4, y - 10.2]]); c.fillStyle = metal[1]; c.fillRect(lx - 12.4, y - 10.2, 24.8, 1); c.strokeStyle = metal[0]; c.lineWidth = 0.5; c.beginPath(); line(c, lx - 9.6, y - 11.7, lx + 9.6, y - 11.7); line(c, lx - 10, y - 11, lx + 10, y - 11); c.stroke();
+          halo(c, lx, y - 20, 34, "#6ac8ff", 0.05 + 0.13 * sky.night);
+          glows(() => { [[0, 5, 0], [1, 7, 1], [2, 4, 2], [2, 8, 3], [1, 3, 1], [0, 2, 0]].forEach(([tab, w, q], k) => { const py = y - 25.8 + k * 2, cut = 1.5 + hash(k, i) * 2; c.fillStyle = ["#ff8aa8", "#7ac8ff", "#7ae8a0", "#ffd06a"][q]; c.fillRect(lx - 8.6 + tab * 2, py, cut, 1); c.fillStyle = "#c8d4e4"; c.fillRect(lx - 7.9 + tab * 2 + cut, py, w, 1); }); c.fillStyle = "#ffffff"; c.fillRect(lx - 5, y - 15.9, 1, 1.5); });
+          solid(c, tint("#d8573a"), x + 12.6, y - 13, 3, () => { c.moveTo(x + 10.2, y - 15.6); c.lineTo(x + 15, y - 15.6); c.lineTo(x + 14.7, y - 10.6); c.quadraticCurveTo(x + 12.6, y - 9.8, x + 10.5, y - 10.6); c.closePath(); }); c.strokeStyle = ramp(tint("#d8573a"))[3]; c.lineWidth = 0.9; c.beginPath(); c.arc(x + 15.2, y - 13.1, 1.5, -1.4, 1.5); c.stroke(); c.fillStyle = tint("#3a2014"); c.beginPath(); c.ellipse(x + 12.6, y - 15.6, 2.3, 0.6, 0, 0, 7); c.fill();
+          glows(() => { c.strokeStyle = alpha("#ffffff", 0.35); c.lineWidth = 0.9; c.beginPath(); for (const d of [-0.9, 0.9]) { c.moveTo(x + 12.6 + d, y - 16.6); c.bezierCurveTo(x + 14.8 + d, y - 19, x + 10.4 + d, y - 21, x + 12.8 + d, y - 24); } c.stroke(); }); // coffee
+          break;
+        }
+        case "duck": { // the rubber duck that hears about every bug
+          const d = hash(i, 3) < 0.5 ? -1 : 1, X = v => x + v * d, yellow = tint("#f7c51c"), o5 = ramp(tint("#ee7a1e")); turf(7, 5);
+          fillPath(c, ramp(yellow)[2], [[X(-8), y - 11], [X(-16), y - 15.5], [X(-11), y - 4]]); ball(c, x, y - 7.4, 12, 7.8, yellow); ball(c, X(6), y - 19, 7, 6.8, yellow);
+          c.fillStyle = o5[1]; c.beginPath(); c.ellipse(X(13.6), y - 17, 3.6, 1.3, d * 0.2, 0, 7); c.fill(); c.fillStyle = o5[3]; c.beginPath(); c.ellipse(X(13.6), y - 18.5, 4, 1.6, d * -0.12, 0, 7); c.fill();
+          ball(c, X(-3), y - 8.6, 6.4, 3.9, ramp(yellow)[3], d * 0.25); c.strokeStyle = alpha(ramp(yellow)[0], 0.6); c.lineWidth = 0.8; c.beginPath(); c.moveTo(X(-9.2), y - 9.6); c.quadraticCurveTo(X(-3), y - 2.6, X(3.2), y - 7); c.stroke();
+          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(X(8.2), y - 20.6, 1.8, 0, 7); c.fill(); c.fillStyle = "#17131c"; c.beginPath(); c.arc(X(8.7), y - 20.5, 1.1, 0, 7); c.fill(); c.fillStyle = "#ffffff"; c.fillRect(X(8.9) - 0.3, y - 21.2, 0.7, 0.7);
+          keycap(c, X(-18), y - 3.8, 4.2, 1 + i % 3); keycap(c, X(18.5), y - 4, 4.4, 3 + i % 4);
+          break;
+        }
+        case "signpost": { // which way? it depends
+          const w5 = ramp(tint("#b58550")); turf(9, 7); limb(c, x, y + 1, x, y - 43, 3, 2.4, tint("#7a5636"), 1.5);
+          for (const [d, dy, text, a] of [[1, 36, "if", -0.05], [-1, 24, "else", 0.04]]) {
+            c.save(); c.translate(x, y - dy); c.rotate(a); const at = v => v * d; fillPath(c, w5[1], [[at(-6), -5], [at(17), -5], [at(23.4), 0.8], [at(17), 6], [at(-6), 6]]); fillPath(c, w5[3], [[at(-6), -5.6], [at(17), -5.6], [at(23), 0], [at(17), 5], [at(-6), 5]]);
+            c.strokeStyle = alpha(w5[1], 0.6); c.lineWidth = 0.5; c.beginPath(); line(c, at(-5), -2.6, at(16), -2.9); line(c, at(-5), 2.8, at(17), 2.5); c.stroke(); c.fillStyle = tint("#3a2416"); c.beginPath(); c.arc(at(-3.6), 0, 0.8, 0, 7); c.fill();
+            glows(() => { c.save(); c.translate(x, y - dy); c.rotate(a); c.fillStyle = mix(tint("#2c1a10"), "#ffe2a8", sky.night * 0.75); c.font = `700 9.5px ${MONO}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(text, at(7.4), 0); c.restore(); }); c.restore();
+          }
+          boulder(c, x - 5, y + 1, 3.6, tint("#8a857c"), i); boulder(c, x + 5, y + 1, 3, tint("#8a857c"), i + 1);
           break;
         }
         case "shamrock": turf(9, 5); for (const [dx, hh, k] of [[-8, 0.8, 0], [7.5, 0.9, 1], [-2.6, 1.25, 2], [3, 1.05, 3], [-12, 0.6, 4], [12, 0.62, 5]]) shamrock(c, x + dx, y, 4.2 * hh, tint(["#2c8a44", "#36a050", "#3aa84e", "#2c8a44"][k % 4])); break;
@@ -4593,6 +4696,10 @@ html.reduce-motion .stamp { transform: none; }
           c.strokeStyle = alpha("#120a1e", 0.6); c.lineWidth = 0.7; c.beginPath(); c.moveTo(-1.4, -11); c.quadraticCurveTo(2, -10, 4.4, -11.6); c.stroke();
           c.fillStyle = tint("#e2701c"); c.beginPath(); c.moveTo(-6, -0.5); c.lineTo(-5, -3.6); c.quadraticCurveTo(0.4, -1.8, 5.6, -3.6); c.lineTo(6.4, -0.5); c.fill(); c.strokeStyle = tint("#f4cc4a"); c.lineWidth = 0.8; c.strokeRect(-1.2, -3, 2.8, 2.2);
           ball(c, 0.2, 0.2, 11.5, 2.2, tint("#33234a"));
+          break;
+        case "headphones":
+          for (const [w, q] of [[2.6, 1], [1.2, 3]]) { c.strokeStyle = ramp(tint("#33404f"))[q]; c.lineWidth = w; c.beginPath(); c.moveTo(-1.2, 5); c.quadraticCurveTo(-1.6, 1, 0.4, -0.4); c.stroke(); }
+          ball(c, -1.2, 5.6, 2.9, 3.5, tint("#2ab59a")); ball(c, -1.2, 5.6, 1.6, 2.1, tint("#33404f")); glows(() => { c.fillStyle = "#8affd8"; c.beginPath(); c.arc(-1.2, 5.6, 0.7, 0, 7); c.fill(); });
           break;
         case "leprechaun":
           c.fillStyle = fold("#2b8a40", -6, 7); c.beginPath(); c.moveTo(-5.6, 0); c.lineTo(-6.4, -11); c.quadraticCurveTo(0, -12.6, 6.6, -11); c.lineTo(5.8, 0); c.fill(); c.fillStyle = tint("#1f2a22"); c.fillRect(-5.8, -4, 11.7, 2.7); c.strokeStyle = tint("#f0c040"); c.lineWidth = 1.1; c.strokeRect(-1.7, -4.4, 3.6, 3.4);
@@ -4844,6 +4951,13 @@ html.reduce-motion .stamp { transform: none; }
       } else if (sk === "butterflies") {
         animated = true;
         for (let k = 0; k < 6; k++) butterfly(c, (hash(k, 81) * W + tt * (7 + k * 2.4)) % (W + 30) - 15, H * 0.62 + Math.sin(tt * 1.3 + k * 2) * 20 - hash(k, 82) * 34, 3.4 + hash(k, 83) * 2, Math.abs(Math.sin(tt * 9 + k)), ["#f2b32a", "#e06ac0", "#5a9ae0", "#f4f0e6", "#ee7a2a", "#8a6ad8"][k], 0.35 + Math.sin(tt * 1.3 + k * 2 + 1.5) * 0.3);
+      } else if (sk === "petals") {
+        animated = true;
+        for (let k = 0; k < 20; k++) { const near = hash(k, 143), px = (hash(k, 141) * W + tt * (7 + near * 9) + Math.sin(tt * 1.1 + k) * 13) % (W + 20) - 10, py = (hash(k, 142) * H + tt * (8 + near * 9)) % (H * 0.9); c.save(); c.globalAlpha *= 0.55 + near * 0.4; c.translate(px, py); c.rotate(tt * 0.9 + k * 2); c.scale(1, 0.45 + 0.4 * Math.abs(Math.sin(tt * 1.4 + k))); c.fillStyle = tint(["#f06a8c", "#fbc6d4", "#fff0ee", "#f6cf4a"][k % 4]); c.beginPath(); leafAt(c, 0, 0, 2 + near * 2.2, 0); c.fill(); c.restore(); }
+      } else if (sk === "code") { // ones and noughts run down the sky
+        animated = true;
+        c.font = `700 9px ${MONO}`; c.textAlign = "center"; c.textBaseline = "middle"; const low = H * 0.46, rows = Math.ceil(low / 11);
+        for (let k = 0; k < 14; k++) { const px = (k + 0.2 + hash(k, 151) * 0.6) / 14 * W, head = Math.floor((tt * (1.6 + hash(k, 152) * 2) + hash(k, 153) * 40) % (rows + 9)); for (let q = 0; q < 8; q++) { const row = head - q; if (row < 0 || row >= rows) continue; const a = (1 - q / 8) * (1 - row / rows); c.fillStyle = alpha(q ? mix("#ffffff", "#58ffa0", 0.25 + sky.night * 0.75) : "#ffffff", a * (0.5 + 0.3 * sky.night)); c.fillText(hash(row * 17 + k, head - q) < 0.5 ? "0" : "1", px, 10 + row * 11); } }
       } else if (sk === "colors") {
         animated = true;
         const cols = ["#ff3a8a", "#ffd23a", "#3ad8ff", "#8a4aff", "#3aff7a"];
@@ -8026,7 +8140,7 @@ frost = snowy(best); festive = false;
   const parse = d => (typeof d === "string" ? JSON.parse(d) : d);
   window.commitHike = { update: d => update(parse(d)), site: d => onSite(parse(d)),
     // which celebrations a local date has (for tests and the curious): commitHike.festivals("2027-04-25")
-    festivals: day => festivalsOn(new Date(day + "T12:00:00"), { ukraine: true }) };
+    festivals: day => festivalsOn(new Date(day + "T12:00:00"), { lang, ukraine: true }) };
   window.addEventListener("message", e => {
     if (e.data && e.data.type === "update") update(e.data);
     else if (e.data && e.data.type === "site") onSite(e.data);

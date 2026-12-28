@@ -10,6 +10,18 @@ turns them into the section of the new version; the JetBrains Marketplace
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-28
+
+### Added
+- Windows, fires and runes on a route's pictures shine at night: the author paints them at 99 % opacity, and the panel keeps them bright and spreads a glow around them (see `docs/routes.md`).
+
+### Fixed
+- Names of neighbouring stops no longer cover each other.
+- A route's picture in a tunnel is no longer tinted by the night outside, and mist, storms and the night hide pictures less.
+- Captions of pictures stay readable in tunnels.
+- Animals passing by no longer walk in front of a route's pictures.
+- The hiker's ship takes in its sails near a picture at sea instead of covering it.
+
 ## [2.0.0] - 2026-12-28
 
 ### Added

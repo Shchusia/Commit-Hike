@@ -7,6 +7,7 @@ a map, stories, facts and achievements.
 
 *In your language: [English](https://github.com/Shchusia/Commit-Hike/blob/master/README.md) · [Українська](https://github.com/Shchusia/Commit-Hike/blob/master/docs/README.uk.md) · [Polski](https://github.com/Shchusia/Commit-Hike/blob/master/docs/README.pl.md) · [Deutsch](https://github.com/Shchusia/Commit-Hike/blob/master/docs/README.de.md) · [Español](https://github.com/Shchusia/Commit-Hike/blob/master/docs/README.es.md) · [Čeština](https://github.com/Shchusia/Commit-Hike/blob/master/docs/README.cs.md)*
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/en-scenes.png" width="99%" alt="Four scenes: London at night, the Emerald City, a forest of giant mushrooms, Machu Picchu"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/en-hike.png" width="49%" alt="Hike view: a side-on scene of the trail">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/en-map.png" width="49%" alt="Map view: the real GPS track of the Chornohora ridge">

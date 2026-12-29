@@ -16,6 +16,7 @@ rzetelnej pracy to około dziesięciu kilometrów prawdziwym grzbietem górskim,
 przez pustynię albo przez baśń — ze sceną, która zmienia się po drodze, mapą,
 historiami, ciekawostkami i osiągnięciami.
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/pl-scenes.png" width="99%" alt="Cztery sceny: Londyn nocą, Szmaragdowe Miasto, las olbrzymich grzybów, Machu Picchu"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/pl-hike.png" width="49%" alt="Wędrówka: widok szlaku z boku">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/pl-map.png" width="49%" alt="Mapa: prawdziwy ślad GPS grzbietu Czarnohory">

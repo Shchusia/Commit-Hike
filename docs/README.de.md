@@ -16,6 +16,7 @@ Tag stetiger Arbeit führt dich etwa zehn Kilometer über einen echten
 Bergkamm, durch eine Wüste oder ein Märchen — mit einer Szene, die sich
 unterwegs verändert, einer Karte, Geschichten, Fakten und Erfolgen.
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/de-scenes.png" width="99%" alt="Vier Szenen: London bei Nacht, die Smaragdstadt, ein Wald aus Riesenpilzen, Machu Picchu"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/de-hike.png" width="49%" alt="Wanderung: der Weg in der Seitenansicht">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/de-map.png" width="49%" alt="Karte: der echte GPS-Track des Tschornohora-Kamms">

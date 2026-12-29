@@ -16,6 +16,7 @@
 пустелею чи казкою: зі сценою, що змінюється дорогою, картою, історіями,
 фактами й досягненнями.
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/uk-scenes.png" width="99%" alt="Чотири сцени: нічний Лондон, Смарагдове місто, ліс велетенських грибів, Мачу-Пікчу"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/uk-hike.png" width="49%" alt="Вкладка «Похід»: сцена стежки збоку">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/uk-map.png" width="49%" alt="Вкладка «Карта»: справжній GPS-трек Чорногірського хребта">

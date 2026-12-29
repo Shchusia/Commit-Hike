@@ -619,7 +619,7 @@ tasks:
   # ───────────────────────────── terminal: the core on its own ─────────────────────────────
 
   screenshots:
-    desc: "Remake docs/screenshots (README and marketplace pictures) from the real panel in every language (ARGS=uk or ARGS=uk-map for some)"
+    desc: "Remake docs/screenshots (README and marketplace pictures) from the real panel in every language (ARGS=uk, ARGS=map or ARGS=uk-map for some)"
     deps: [ui:deps, core:build]
     dir: ui
     env:

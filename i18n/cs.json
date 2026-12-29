@@ -666,6 +666,10 @@
     "level_hard": "Těžká"
   },
   "screenshots": {
+    "scenes": {
+      "title": "Místa, která stojí za *cestu*",
+      "text": "Známá místa stojí přímo u stezky, v jejím světle a počasí. V noci svítí okna a ohně."
+    },
     "hike": {
       "title": "Každý commit tě posune po *stezce*",
       "text": "Boční pohled sleduje skutečné převýšení trasy, počasí i denní dobu. Ohlédni se za ušlou cestou."

@@ -658,6 +658,10 @@
     "level_hard": "Schwer"
   },
   "screenshots": {
+    "scenes": {
+      "title": "Orte, die den *Weg* wert sind",
+      "text": "Sehenswürdigkeiten stehen direkt am Weg, in seinem Licht und Wetter. Nachts leuchten Fenster und Feuer."
+    },
     "hike": {
       "title": "Jeder Commit bringt dich den *Weg* entlang",
       "text": "Eine Seitenansicht folgt dem echten Höhenprofil, dem Wetter und deiner Uhrzeit. Schau zurück auf deinen Weg."

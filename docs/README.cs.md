@@ -16,6 +16,7 @@ práce tě zavede asi deset kilometrů po skutečném horském hřebeni, přes p
 nebo pohádkou — se scénou, která se cestou mění, mapou, příběhy,
 zajímavostmi a úspěchy.
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/cs-scenes.png" width="99%" alt="Čtyři scény: noční Londýn, Smaragdové město, les obřích hub, Machu Picchu"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/cs-hike.png" width="49%" alt="Túra: pohled na stezku z boku">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/cs-map.png" width="49%" alt="Mapa: skutečná GPS stopa hřebene Čornohory">

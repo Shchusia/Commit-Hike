@@ -16,6 +16,7 @@ A day of steady work takes you about ten kilometers along a real mountain
 ridge, a desert crossing or a fairy tale, with a scene that changes as you go,
 a map, stories, facts and achievements.
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/en-scenes.png" width="99%" alt="Four scenes: London at night, the Emerald City, a forest of giant mushrooms, Machu Picchu"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/en-hike.png" width="49%" alt="Hike view: a side-on scene of the trail">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/en-map.png" width="49%" alt="Map view: the real GPS track of the Chornohora ridge">

@@ -658,6 +658,10 @@
     "level_hard": "Difícil"
   },
   "screenshots": {
+    "scenes": {
+      "title": "Lugares que merecen el *camino*",
+      "text": "Lugares emblemáticos junto al sendero, con su luz y su tiempo. De noche brillan ventanas y hogueras."
+    },
     "hike": {
       "title": "Cada commit te lleva por el *sendero*",
       "text": "Una escena lateral sigue el relieve real de la ruta, el tiempo y tu hora. Mira atrás el camino recorrido."

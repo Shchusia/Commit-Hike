@@ -16,6 +16,7 @@ trabajo constante te lleva unos diez kilómetros por una cresta de montaña
 real, un desierto o un cuento, con una escena que cambia por el camino, un
 mapa, historias, datos curiosos y logros.
 
+<p><img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/es-scenes.png" width="99%" alt="Cuatro escenas: Londres de noche, la Ciudad Esmeralda, un bosque de setas gigantes, Machu Picchu"></p>
 <p>
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/es-hike.png" width="49%" alt="Travesía: el sendero en vista lateral">
   <img src="https://raw.githubusercontent.com/Shchusia/Commit-Hike/master/docs/screenshots/es-map.png" width="49%" alt="Mapa: el track GPS real de la cresta de Chornohora">

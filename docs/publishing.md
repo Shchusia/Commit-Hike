@@ -114,9 +114,21 @@ first with `task release:snapshot` (output in `dist/`, nothing published);
 **Actions → Core binaries → Run workflow** does the same dry run on GitHub.
 
 **Screenshots.** `task screenshots` remakes `docs/screenshots/` from the real
-panel in every language (1280×800, the size both marketplaces like). On
-JetBrains Marketplace upload `en-hike`, `en-map`, `en-places`, `en-stats` and
-`en-share` once in the plugin's **Media** tab; they don't come from the zip.
+panel in every language (1280×800, the size both marketplaces like); the four
+scenes come from routes it installs from commit-hike.dev. On JetBrains
+Marketplace upload `en-scenes`, `en-hike`, `en-map`, `en-places`, `en-stats` and
+`en-share` in the plugin's **Media** tab; they don't come from the zip.
+
+**The badge in the READMEs** is this repository's own hike. It's made on a copy
+of your progress, so your own journeys stay as they are (the core walks the
+whole history of commits by your addresses):
+
+```bash
+export COMMIT_HIKE_HOME=$(mktemp -d) && cp -r ~/.config/commit-hike/. "$COMMIT_HIKE_HOME"
+commit-hike locale --set en
+commit-hike journey --scope project --repo . --route frodo-journey --from-history
+commit-hike verify --repo . && commit-hike badge --repo . | jq -r .data.svg > docs/commit-hike-badge.svg
+```
 
 To publish from CI later, add a workflow that runs `task release:build` and the
 `*:publish` tasks on version tags, with the secrets from section 2.

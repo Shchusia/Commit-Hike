@@ -666,6 +666,10 @@
     "level_hard": "Trudny"
   },
   "screenshots": {
+    "scenes": {
+      "title": "Miejsca warte *drogi*",
+      "text": "Znane miejsca stoją tuż przy szlaku, w jego świetle i pogodzie. Nocą świecą okna i ogniska."
+    },
     "hike": {
       "title": "Każdy commit prowadzi cię *szlakiem*",
       "text": "Widok z boku odtwarza prawdziwe przewyższenia trasy, pogodę i porę dnia. Obejrzyj przebytą drogę."

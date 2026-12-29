@@ -658,6 +658,10 @@
     "level_hard": "Hard"
   },
   "screenshots": {
+    "scenes": {
+      "title": "Places worth the *walk*",
+      "text": "Landmarks stand right by the trail, in its own light and weather. Windows and fires shine at night."
+    },
     "hike": {
       "title": "Every commit moves you along the *trail*",
       "text": "A side-on scene that follows the route's real elevation, the weather and your clock. Look back at the way you came."

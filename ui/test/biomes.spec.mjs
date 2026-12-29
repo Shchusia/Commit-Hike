@@ -125,6 +125,23 @@ test("at sea the hiker stands on the deck of a ship, its sails high over the wat
   expect(ink.sea).toBeGreaterThan(ink.meadow * 1.5);
 });
 
+test("a ship takes in its sails where a picture of the route stands", async ({ page }) => {
+  const ink = [];
+  for (const px of [0, 2000]) {
+    const st = status("en"), g = st.global, r = g.route, pic = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="80"><rect width="40" height="80" fill="#f00"/></svg>');
+    r.biomes = [{ at_m: 0, type: "sea" }];
+    r.waypoints = r.waypoints.slice(0, 1);
+    r.objects = [{ id: "pic", at_m: g.distance_m + px / 0.19, asset: "assets/pic.svg", height_px: 80, fade_m: 1, layer: "trail" }];
+    const d = data(st, { assets: { [r.id]: { images: { "assets/pic.svg": pic }, html: {} } } }), p = await openPanel(page, d);
+    await page.clock.setFixedTime(new Date("2026-07-15T13:00:00Z"));
+    await p.update(d);
+    await page.waitForTimeout(150);
+    ink.push(await hikerInk(page));
+    expect(p.errors).toEqual([]);
+  }
+  expect(ink[0]).toBeLessThan(ink[1] * 0.75);
+});
+
 test("a river that widens into a lake is crossed in one boat, not on a raft and then a boat", async ({ page }) => {
   /** Ink of the raft's pole: left of the hiker, above the side of a rowing boat. */
   const pole = () => page.evaluate(() => {

@@ -95,7 +95,10 @@ on the trail. Twice `height_px` is sharp enough for any screen. Since 2.0.0 the
 panel paints them with the scene, so they darken at night, fade in the fog and
 get snow in winter (draw them by plain daylight), and a picture at a stop
 replaces the small landmark the panel draws there by itself. GIFs are shown as
-they are, for the sake of their movement. The scene is 270 px tall with about 190 px
+they are, for the sake of their movement. What shines by itself, such as a
+window, a fire or a rune, paint at 99 % opacity with nothing under it: since
+2.0.1 the panel leaves these parts bright at night and spreads a glow around
+them. The scene is 270 px tall with about 190 px
 above the trail and the hiker is 50 px; a picture that wouldn't fit is made
 smaller. In a tunnel pictures aren't dimmed: they bring their own light. With a
 negative `lift_px` a picture reaches down into the ground, e.g. a chasm under a
